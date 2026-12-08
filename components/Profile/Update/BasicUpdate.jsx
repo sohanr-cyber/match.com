@@ -1,4 +1,6 @@
+import InstituteField from './InstituteField'
 import ProfessionFields from './ProfessionFields'
+import { latestEducationOptions } from '@/utility/profile-education'
 import { getProfessionCategory } from '@/utility/professions'
 import React, { useEffect, useRef, useState } from 'react'
 import { showMissingRequiredFields } from '@/utility/profile-required-fields'
@@ -7,8 +9,6 @@ import {
   skinColors,
   bodyTypes,
   educationTypes,
-  educationalStatus,
-  institutes,
   sessions,
   maritalStatuses,
   categoriesBackFront
@@ -36,7 +36,7 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
   const update = async () => {
     if (showMissingRequiredFields(formRef.current, [
     {label:getText('name', ln),value:profile.name},{label:getText('brithdate', ln),value:profile.bornAt},
-    {label:ln === 'bn' ? 'কাজের ধরন' : 'Type of work',value:getProfessionCategory(profile)},{label:getText('education', ln),value:profile.education},
+    {label:ln === 'bn' ? 'কাজের ধরন' : 'Type of work',value:getProfessionCategory(profile)},{label:getText('latestEducation', ln),value:profile.education},
     {label:getText('educationType', ln),value:profile.educationType},{label:getText('color', ln),value:profile.skinColor},
     {label:getText('city', ln),value:profile.city},{label:getText('district', ln),value:profile.district},
     {label:getText('upazilla', ln),value:profile.upazilla},{label:getText('maritalStatus', ln),value:profile.maritalStatus},
@@ -224,16 +224,18 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
 
           <ProfessionFields value={profile} onChange={setProfile} ln={ln} id='basic-profession' />
           <div className={styles.field}>
-            <label>{getText('education', ln)}</label>
+            <label>{getText('latestEducation', ln)}</label>
             <div className={styles.options}>
-              {educationalStatus.map((item, index) => (
-                <span
+              {latestEducationOptions.map(item => (
+                <button
+                  type="button"
+                  aria-pressed={profile.education === item}
                   data-selected={Boolean(profile.education == item)}
                   onClick={() => setProfile({ ...profile, education: profile.education === item ? '' : item })}
-                  key={index}
+                  key={item}
                 >
                   <Ln item={item} />
-                </span>
+                </button>
               ))}
             </div>
           </div>
@@ -296,30 +298,12 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
               ))}
             </div>
           </div>
-          <div className={styles.field}>
-            <label>
-              {getText('uni', ln)} ({getText('optional', ln)})
-            </label>
-            <select
-              onChange={e =>
-                setProfile({ ...profile, institute: e.target.value })
-              }
-            >
-              {['Not Selected', ...institutes].map((item, index) => (
-                <option
-                  value={item}
-                  key={index}
-                  selected={item == profile.institute ? true : false}
-                >
-                  {item}
-                </option>
-              ))}
-            </select>
-          </div>
-          {/* <div className={styles.field}>
-            <label>University</label>
-            <SearchSelector options={institutes} />
-          </div> */}
+          <InstituteField
+            id="basic-institute"
+            ln={ln}
+            value={profile.institute}
+            onChange={institute => setProfile(previous => ({ ...previous, institute }))}
+          />
           <div className={styles.field}>
             <label>
               {getText('session', ln)} ({getText('optional', ln)})
