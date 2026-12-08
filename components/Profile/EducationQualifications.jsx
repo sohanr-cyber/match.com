@@ -17,7 +17,6 @@ export default function EducationQualifications({ education, profile, ln }) {
         ? educationGroupLabels[groupIndex] : entry.subject;
       const fields = [
         [bn ? 'শিক্ষার ধরন' : 'Education type', educationTypeLabel(entry.educationType, ln)],
-        [bn ? 'শিক্ষার স্তর' : 'Education level', educationLevelLabel(entry, ln)],
         [bn ? 'পড়াশোনার অবস্থা' : 'Study status', entry.studyStatus && (entry.studyStatus === 'in_progress'
           ? (bn ? 'চলমান' : 'In progress') : (bn ? 'সম্পন্ন' : 'Completed'))],
         [educationFocusLabels[config[3]]?.[bn ? 0 : 1] || (bn ? 'বিষয়' : 'Subject'), subject],
@@ -26,8 +25,7 @@ export default function EducationQualifications({ education, profile, ln }) {
         [bn ? 'পাসের বছর' : 'Passing year', entry.passingYear],
       ];
       return <section key={index} className={styles.qualification}>
-        <h3>{index === 0 ? (bn ? 'সাম্প্রতিক শিক্ষা' : 'Most recent education')
-          : (bn ? `অতিরিক্ত যোগ্যতা ${index}` : `Additional qualification ${index}`)}</h3>
+        <h3>{educationLevelLabel(entry, ln) || (bn ? 'শিক্ষা' : 'Education')}</h3>
         {fields.filter(([, value]) => value).map(([label, value]) => <div className={styles.flex} key={label}>
           <div className={styles.key}>{label}</div><div className={styles.value}>{value}</div>
         </div>)}

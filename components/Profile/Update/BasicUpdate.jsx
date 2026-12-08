@@ -48,7 +48,7 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
           { label: getText("maritalStatus", ln), value: profile.maritalStatus },
           {
             label: getText("height", ln),
-            value: profile.heightFeet && profile.heightInches,
+            value: profile.heightFeet && profile.heightInches !== '' && profile.heightInches != null,
           },
         ],
         ln,
@@ -67,7 +67,7 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
       !profile.upazilla ||
       !profile.maritalStatus ||
       !profile.heightFeet ||
-      !profile.heightInches
+      profile.heightInches === '' || profile.heightInches == null
     ) {
       dispatch(
         showSnackBar({

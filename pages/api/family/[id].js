@@ -12,7 +12,7 @@ handler.get(async (req, res) => {
     const { data: user } = await service.FindFamilyByUserId(userId)
     res.status(200).json(user)
   } catch (error) {
-    res.status(400)
+    return res.status(400).json({ error: 'Could not load family details.' })
   }
 })
 
@@ -26,7 +26,7 @@ handler.put(async (req, res) => {
     const user = await service.UpdateFamily(id, req.body)
     res.status(200).json(user)
   } catch (error) {
-    res.status(400)
+    return res.status(400).json({ error: 'Could not save family details.' })
   }
 })
 

@@ -19,7 +19,7 @@ const routes = [
   },
   { name: 'Expectation ', nameBn: 'প্রত্যাশা', query: 'expectation' },
   {
-    name: 'Others', nameBn: 'অন্যান্য',
+    name: 'Preferences', nameBn: 'পছন্দ',
     query: 'others'
   }
 ]

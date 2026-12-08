@@ -26,6 +26,7 @@ const educationSchema = mongoose.Schema(
       },
     ],
     entries: { type: [qualificationSchema], default: undefined },
+    additionalCareers: { type: [{ professionCategory: { type: String, required: true }, profession: { type: String, maxlength: 150 } }], default: undefined },
     institute: { type: String },
     profession: { type: String },
     educationType: { type: String },
@@ -46,6 +47,10 @@ const educationSchema = mongoose.Schema(
   },
   { timestamps: true },
 );
+
+if (mongoose.models.Education && !mongoose.models.Education.schema.path('additionalCareers')) {
+  mongoose.deleteModel('Education');
+}
 
 const Education =
   mongoose.models.Education || mongoose.model("Education", educationSchema);

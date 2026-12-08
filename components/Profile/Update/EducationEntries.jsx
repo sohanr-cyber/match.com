@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import {
   educationTypeOptions, educationTypeLabel, getEducationLevels, getEducationLevel,
   educationFocusLabels, educationGroups, educationGroupLabels, emptyEducationEntry,
@@ -43,8 +44,8 @@ export default function EducationEntries({ entries, onChange, ln }) {
         ? (bn ? 'শিক্ষা' : 'Education')
         : (bn ? `অতিরিক্ত যোগ্যতা ${index}` : `Additional qualification ${index}`);
       return <fieldset className={styles.educationEntry} key={key}>
-        <legend>{title}</legend>
-        {entries.length > 1 && <div className={styles.educationActions}>
+        <legend className={styles.educationLegend}><span className={styles.educationLegendRow}><span>{title}</span>
+        {entries.length > 1 && <span className={styles.educationActions}>
           {index > 0 && <button type="button" onClick={() => {
             const reordered = [...entries];
             const [selected] = reordered.splice(index, 1);
@@ -54,9 +55,9 @@ export default function EducationEntries({ entries, onChange, ln }) {
             onChange(reordered);
           }}>{bn ? 'সাম্প্রতিক শিক্ষা হিসেবে রাখুন' : 'Set as most recent'}</button>}
           <button type="button" aria-label={bn ? `${title} সরান` : `Remove ${title}`} onClick={() => remove(index)}>
-            {bn ? 'সরান' : 'Remove'}
+            <DeleteOutlineIcon fontSize="small" aria-hidden="true" />
           </button>
-        </div>}
+        </span>}</span></legend>
         <div className={styles.educationGrid}>
           <div className={styles.field}>
             <label htmlFor={`${prefix}-type`}>{bn ? 'শিক্ষার ধরন' : 'Education type'} *</label>

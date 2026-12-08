@@ -32,8 +32,9 @@ const nextConfig = {
     ]
   },
   i18n: {
-    locales: ['en-US', 'fr', 'bn', 'nl-NL'],
-    defaultLocale: 'en-US'
+    locales: ['bn', 'en-US', 'fr', 'nl-NL'],
+    defaultLocale: 'bn',
+    localeDetection: false
   },
   async rewrites () {
     return [

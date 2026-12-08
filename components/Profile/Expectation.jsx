@@ -1,3 +1,4 @@
+import SectionIcon from '@mui/icons-material/FavoriteBorderRounded'
 import { professionCategoryLabel } from '@/utility/professions'
 import React, { useState } from 'react'
 import styles from '../../styles/Profile/Personal.module.css'
@@ -18,7 +19,7 @@ const Expectation = ({ expectation, ln, myProfile }) => {
   return (
     <div className={styles.wrapper}>
       <div className={styles.heading}>
-        <div className={styles.title}>{getText('expectation', ln)} </div>
+        <div className={styles.title}><span className={styles.sectionIcon}><SectionIcon fontSize="small" /></span><span>{getText('expectation', ln)} </span></div>
         <div className={styles.flex}>
           {myProfile && (
             <div
@@ -33,9 +34,9 @@ const Expectation = ({ expectation, ln, myProfile }) => {
             </div>
           )}
 
-          <div className={styles.toggle} onClick={() => setOpen(prev => !prev)}>
-            {open ? '-' : '+'}
-          </div>
+          <button type="button" className={styles.toggle} onClick={() => setOpen(prev => !prev)} aria-expanded={open} aria-label={ln === "bn" ? (open ? "সেকশন বন্ধ করুন" : "সেকশন খুলুন") : (open ? "Close section" : "Open section")}>
+            {open ? "−" : "+"}
+          </button>
         </div>
       </div>
 

@@ -29,26 +29,20 @@ class FamilyRepository {
   }
 
   async UpdateFamily (Id, DataToUpdate) {
-    try {
-      await db.connect()
-
-      const UpdateFamily = await Family.findOneAndUpdate(
-        { user: Id },
-        {
-          ...DataToUpdate
-        },
-        {
-          new: true
-        }
-      )
-      if (UpdateFamily) {
-        return UpdateFamily
-      } else {
-        return { msg: 'Not Found!' }
+    await db.connect()
+    const fields = ['familyDescription', 'father', 'mother', 'brother', 'sister', 'rStatus', 'eStatus', 'agreement', 'more']
+    const update = {}
+    for (const field of fields) {
+      if (Object.prototype.hasOwnProperty.call(DataToUpdate, field)) {
+        if (typeof DataToUpdate[field] !== 'string') throw new Error('Invalid family field')
+        update[field] = DataToUpdate[field]
       }
-    } catch (error) {
-      console.log(error)
     }
+    return Family.findOneAndUpdate(
+      { user: Id },
+      { $set: update },
+      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+    )
   }
 
   async DeleteFamilyById (id) {

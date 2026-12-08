@@ -1,4 +1,5 @@
 import ProfessionFields from "./ProfessionFields";
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { getProfessionCategory } from "@/utility/professions";
 import { formatInstituteName } from "@/utility/institutes";
 import EducationEntries from "./EducationEntries";
@@ -34,7 +35,7 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
   const router = useRouter();
   const userInfo = useSelector((state) => state.user.userInfo);
   const formRef = useRef(null);
-  const [additionalCareers, setAdditionalCareers] = useState([]);
+  const [additionalCareers, setAdditionalCareers] = useState(() => (data.additionalCareers || []).map(career => ({ ...career, id: career._id || crypto.randomUUID() })));
   const update = async () => {
     if (!formRef.current.reportValidity()) return;
     if (showMissingRequiredFields(formRef.current, [{
@@ -48,6 +49,7 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
         {
           ...education,
           entries: validateEducationEntries(education.entries),
+          additionalCareers: additionalCareers.map(({ professionCategory, profession }) => ({ professionCategory, profession })),
           professionCategory: getProfessionCategory(education),
         },
         {
@@ -135,12 +137,12 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
             </div>
           </fieldset>
           {additionalCareers.map((career, index) => <fieldset className={styles.educationEntry} key={career.id}>
-            <legend>{ln === 'bn' ? `অতিরিক্ত কর্মজীবন ${index + 1}` : `Additional career ${index + 1}`}</legend>
-            <div className={styles.educationActions}>
-              <button type="button" onClick={() => setAdditionalCareers(items => items.filter(item => item.id !== career.id))}>
-                {ln === 'bn' ? 'সরান' : 'Remove'}
-              </button>
-            </div>
+            <legend className={styles.educationLegend}><span className={styles.educationLegendRow}>
+              <span>{ln === 'bn' ? `অতিরিক্ত কর্মজীবন ${index + 1}` : `Additional career ${index + 1}`}</span>
+              <span className={styles.educationActions}><button type="button" aria-label={ln === 'bn' ? `অতিরিক্ত কর্মজীবন ${index + 1} সরান` : `Remove additional career ${index + 1}`} onClick={() => setAdditionalCareers(items => items.filter(item => item.id !== career.id))}>
+                <DeleteOutlineIcon fontSize="small" aria-hidden="true" />
+              </button></span>
+            </span></legend>
             <div className={styles.educationGrid}>
               <ProfessionFields value={career} ln={ln} id={`additional-career-${career.id}`}
                 onChange={updated => setAdditionalCareers(items => items.map(item => item.id === career.id ? updated : item))} />
@@ -150,9 +152,6 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
             onClick={() => setAdditionalCareers(items => [...items, { id: crypto.randomUUID(), professionCategory: '', profession: '' }])}>
             {ln === 'bn' ? '+ আরও কর্মজীবন যোগ করুন' : '+ Add another career'}
           </button>
-          {additionalCareers.length > 0 && <p className={styles.professionHelp} role="status">
-            {ln === 'bn' ? 'অতিরিক্ত কর্মজীবনগুলো আপাতত শুধু প্রিভিউতে থাকবে, সংরক্ষণ হবে না।' : 'Additional careers are preview only and will not be saved yet.'}
-          </p>}
         </div>
         <div className={styles.field}>
           <label>{getText("skills", ln)}</label>

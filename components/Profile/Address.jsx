@@ -1,3 +1,4 @@
+import SectionIcon from '@mui/icons-material/PlaceRounded'
 import React, { useState } from 'react'
 import styles from '../../styles/Profile/Personal.module.css'
 import { getText } from '@/Translation/profile'
@@ -16,7 +17,7 @@ const Address = ({ address, ln, myProfile }) => {
         className={styles.heading}
         style={!isAddressValid(address) ? { background: 'red' } : {}}
       >
-        <div className={styles.title}>{getText('address', ln)}</div>
+        <div className={styles.title}><span className={styles.sectionIcon}><SectionIcon fontSize="small" /></span><span>{getText('address', ln)}</span></div>
         <div className={styles.flex}>
           {myProfile && (
             <div
@@ -28,9 +29,9 @@ const Address = ({ address, ln, myProfile }) => {
               <EditNoteIcon />
             </div>
           )}
-          <div className={styles.toggle} onClick={() => setOpen(prev => !prev)}>
-            {open ? '-' : '+'}
-          </div>
+          <button type="button" className={styles.toggle} onClick={() => setOpen(prev => !prev)} aria-expanded={open} aria-label={ln === "bn" ? (open ? "সেকশন বন্ধ করুন" : "সেকশন খুলুন") : (open ? "Close section" : "Open section")}>
+            {open ? "−" : "+"}
+          </button>
         </div>
       </div>
       {open && (

@@ -17,6 +17,9 @@ import { APP_SECRET } from '@/config'
 import { readProfile } from '@/services/profile-read-service'
 import Others from '@/components/Profile/Others'
 import { NextSeo } from 'next-seo'
+import Link from 'next/link'
+import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
+import ProfilePhotos from '@/components/Profile/ProfilePhotos'
 
 const ProfileDetails = ({
   user,
@@ -68,8 +71,13 @@ const ProfileDetails = ({
       />
 
       <div className={`${styles.wrapper} ${styles.profileDetails}`}>
+        <div className={styles.pageTop}>
+          <Link href='/profile' className={styles.backLink}><ArrowBackRoundedIcon fontSize='small' />{locale === 'bn' ? 'সকল প্রোফাইল' : 'All profiles'}</Link>
+          <span className={styles.pageLabel}>{locale === 'bn' ? 'প্রোফাইল বিস্তারিত' : 'Profile details'}</span>
+        </div>
         <div className={styles.detailsContent}>
           <Introduction data={user} ln={locale} />
+          {isClient && <ProfilePhotos profile={user} own={myProfile} ln={locale} />}
           <Physical physical={physical} ln={locale} myProfile={myProfile} />
           <Education
             education={education}

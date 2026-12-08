@@ -26,7 +26,7 @@ class FamilyService {
       console.log(existingFamily)
       return FormateData(existingFamily)
     } catch (error) {
-      console.log(error)
+      throw error
     }
   }
 }

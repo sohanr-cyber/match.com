@@ -1,3 +1,4 @@
+import Slider from '@mui/material/Slider'
 import { professionCategories } from '@/utility/professions'
 import React, { useRef, useState } from 'react'
 import { useProfileSection } from '@/utility/use-profile-section'
@@ -35,9 +36,17 @@ const Basic = ({ expectation: data, ln, onChange }) => {
   const userInfo = useSelector(state => state.user.userInfo)
   const [error, setError] = useState('')
   const formRef = useRef(null)
+  const ageBounds = [Math.min(18, Number(expectation.minAge) || 18, Number(expectation.maxAge) || 18), Math.max(80, Number(expectation.minAge) || 80, Number(expectation.maxAge) || 80)]
+  const ageRange = [Number(expectation.minAge) || 18, Number(expectation.maxAge) || 80].sort((a, b) => a - b)
+  const heightBounds = [Math.min(48, Number(expectation.minHeight) || 48, Number(expectation.maxHeight) || 48), Math.max(84, Number(expectation.minHeight) || 84, Number(expectation.maxHeight) || 84)]
+  const heightRange = [Number(expectation.minHeight) || 48, Number(expectation.maxHeight) || 84].sort((a, b) => a - b)
+  const formatHeight = value => ln === 'bn'
+    ? `${Math.floor(value / 12)} ফুট ${value % 12} ইঞ্চি`
+    : `${Math.floor(value / 12)} ft ${value % 12} in`
+
   const update = async () => {
     if (showMissingRequiredFields(formRef.current, [
- {label:getText('minAge', ln),value:expectation.minAge},{label:getText('maxAge', ln),value:expectation.maxAge},
+ {label:ln === 'bn' ? 'বয়সের সীমা *' : 'Age range *',value:expectation.minAge && expectation.maxAge},
  {label:getText('education', ln),value:expectation.educations},
  {label:getText('ocupation', ln),value:expectation.professionCategories?.length ? expectation.professionCategories : expectation.professions}
 ], ln)) return
@@ -46,13 +55,7 @@ const Basic = ({ expectation: data, ln, onChange }) => {
       const { data } = await axios.put(
         `/api/expectation/${router.query.id}`,
         {
-          ...expectation,
-          minHeight:
-            parseInt(parseInt(expectation.minHeightFeet) * 12) +
-            parseInt(expectation.minHeightInches),
-          maxHeight:
-            parseInt(parseInt(expectation.maxHeightFeet) * 12) +
-            parseInt(expectation.maxHeightInches)
+          ...expectation
         },
         {
           headers: {
@@ -114,85 +117,30 @@ const Basic = ({ expectation: data, ln, onChange }) => {
           )}
         </div>
         <form ref={formRef} className={styles.formContainer} onSubmit={e => { e.preventDefault(); update() }}>
-          <div className={styles.field}>
-            <label>{getText('minAge', ln)}</label>
-            <input
-              type='number'
-              value={expectation.minAge}
-              onChange={e =>
-                setExpectation({ ...expectation, minAge: e.target.value })
-              }
-            />
+          <div className={`${styles.field} ${styles.rangeCard}`}>
+            <label>{ln === 'bn' ? 'বয়সের সীমা' : 'Age range'} *</label>
+            <div className={styles.rangeValues}><span>{getText('minAge', ln)}: {expectation.minAge || '—'}</span><span>{getText('maxAge', ln)}: {expectation.maxAge || '—'}</span></div>
+            <Slider value={ageRange} min={ageBounds[0]} max={ageBounds[1]} disableSwap
+              getAriaLabel={index => index === 0 ? getText('minAge', ln) : getText('maxAge', ln)}
+              getAriaValueText={value => ln === 'bn' ? `${value} বছর` : `${value} years`}
+              onChange={(_, value) => setExpectation(previous => ({ ...previous, minAge: value[0], maxAge: value[1] }))} />
+            {(!expectation.minAge || !expectation.maxAge) && <button type='button' className={styles.rangeSelect}
+              onClick={() => setExpectation(previous => ({ ...previous, minAge: ageRange[0], maxAge: ageRange[1] }))}>
+              {ln === 'bn' ? 'এই সীমা নির্বাচন করুন' : 'Select this range'}</button>}
           </div>
-          <div className={styles.field}>
-            <label> {getText('maxAge', ln)}</label>
-            <input
-              type='number'
-              value={expectation.maxAge}
-              onChange={e =>
-                setExpectation({ ...expectation, maxAge: e.target.value })
-              }
-            />
-          </div>
-          <div className={styles.field}>
-            <label> {getText('minHeight', ln)}</label>
-            <div className={styles.flex}>
-              <input
-                type='number'
-                placeholder='5'
-                value={expectation.minHeightFeet}
-                onChange={e =>
-                  setExpectation({
-                    ...expectation,
-                    minHeightFeet: e.target.value
-                  })
-                }
-              />
-              <span> {getText('feet', ln)}</span>
-              <input
-                type='number'
-                placeholder='8'
-                value={expectation.minHeightInches}
-                onChange={e =>
-                  setExpectation({
-                    ...expectation,
-                    minHeightInches: e.target.value
-                  })
-                }
-              />
-              <span>{getText('inches', ln)}</span>
-            </div>
-          </div>
-          <div className={styles.field}>
-            <label> {getText('maxHeight', ln)}</label>
-            <div className={styles.flex}>
-              <input
-                type='number'
-                placeholder='5'
-                value={expectation.maxHeightFeet}
-                onChange={e =>
-                  setExpectation({
-                    ...expectation,
-                    maxHeightFeet: e.target.value
-                  })
-                }
-                // style={{ maxWidth: '45px', minWidth: '30px' }}
-              />
-              <span> {getText('feet', ln)}</span>
-              <input
-                type='number'
-                placeholder='8'
-                // style={{ maxWidth: '45px', minWidth: '30px' }}
-                value={expectation.maxHeightInches}
-                onChange={e =>
-                  setExpectation({
-                    ...expectation,
-                    maxHeightInches: e.target.value
-                  })
-                }
-              />
-              <span>{getText('inches', ln)}</span>
-            </div>
+          <div className={`${styles.field} ${styles.rangeCard}`}>
+            <label>{ln === 'bn' ? 'উচ্চতার সীমা (ঐচ্ছিক)' : 'Height range (optional)'}</label>
+            <div className={styles.rangeValues}><span>{getText('minHeight', ln)}: {expectation.minHeight != null ? formatHeight(expectation.minHeight) : '—'}</span><span>{getText('maxHeight', ln)}: {expectation.maxHeight != null ? formatHeight(expectation.maxHeight) : '—'}</span></div>
+            <Slider value={heightRange} min={heightBounds[0]} max={heightBounds[1]} disableSwap
+              getAriaLabel={index => index === 0 ? getText('minHeight', ln) : getText('maxHeight', ln)}
+              getAriaValueText={formatHeight}
+              onChange={(_, value) => setExpectation(previous => ({ ...previous, minHeight: value[0], maxHeight: value[1] }))} />
+            {(expectation.minHeight == null || expectation.maxHeight == null) && <button type='button' className={styles.rangeSelect}
+              onClick={() => setExpectation(previous => ({ ...previous, minHeight: heightRange[0], maxHeight: heightRange[1] }))}>
+              {ln === 'bn' ? 'এই সীমা নির্বাচন করুন' : 'Select this range'}</button>}
+            {(expectation.minHeight != null || expectation.maxHeight != null) && <button type='button' className={styles.rangeSelect}
+              onClick={() => setExpectation(previous => ({ ...previous, minHeight: null, maxHeight: null }))}>
+              {ln === 'bn' ? 'উচ্চতার পছন্দ সরান' : 'Clear height preference'}</button>}
           </div>
           <div className={styles.field}>
             <label>{getText('bodyType', ln)}</label>
@@ -210,7 +158,7 @@ const Basic = ({ expectation: data, ln, onChange }) => {
                     })
                   }
                 >
-                  {item}
+                  <Ln item={item} />
                 </span>
               ))}
             </div>
@@ -237,15 +185,28 @@ const Basic = ({ expectation: data, ln, onChange }) => {
             </div>
           </div>
           <div className={styles.field}>
-            <label>{getText('ocupation', ln)}</label>
+            <label htmlFor='expected-profession-category'>{getText('ocupation', ln)}</label>
+            <select id='expected-profession-category' value='' onChange={event => {
+              const selected = event.target.value
+              if (selected) setExpectation(previous => ({
+                ...previous,
+                professionCategories: [...(previous.professionCategories || []), selected]
+              }))
+            }}>
+              <option value=''>{ln === 'bn' ? 'কাজের ধরন বেছে নিন' : 'Choose a type of work'}</option>
+              {professionCategories.map(item => (
+                <option key={item.value} value={item.value} disabled={(expectation.professionCategories || []).includes(item.value)}>
+                  {ln === 'bn' ? item.bn : item.en}{(expectation.professionCategories || []).includes(item.value) ? (ln === 'bn' ? ' (নির্বাচিত)' : ' (selected)') : ''}
+                </option>
+              ))}
+            </select>
             <div className={styles.options}>
-              {professionCategories.map(item => {
-                const selected = (expectation.professionCategories || []).includes(item.value)
-                return <button type='button' key={item.value} aria-pressed={selected} data-selected={selected}
-                  onClick={() => setExpectation({ ...expectation, professionCategories: selected
-                    ? expectation.professionCategories.filter(value => value !== item.value)
-                    : [...(expectation.professionCategories || []), item.value] })}>
-                  {ln === 'bn' ? item.bn : item.en}
+              {professionCategories.filter(item => (expectation.professionCategories || []).includes(item.value)).map(item => {
+                const label = ln === 'bn' ? item.bn : item.en
+                return <button type='button' key={item.value} data-selected='true'
+                  aria-label={ln === 'bn' ? `${label} সরান` : `Remove ${label}`}
+                  onClick={() => setExpectation(previous => ({ ...previous, professionCategories: previous.professionCategories.filter(value => value !== item.value) }))}>
+                  {label} ×
                 </button>
               })}
             </div>

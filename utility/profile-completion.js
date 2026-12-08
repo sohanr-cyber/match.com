@@ -23,9 +23,9 @@ export function calculateProfileCompletion ({ user = {}, education = {}, physica
     education: [education.professionCategory || education.profession || user.professionCategory || user.profession,
       ...educationEntries.flatMap(entry => [entry.educationType, entry.level, entry.studyStatus])],
     physical: [hasValue(physicalHeight.feet) && hasInches(physicalHeight.inches), physical.mass, physical.issue, physical.skinColor, physical.blood],
-    religion: [religion.outfit, religion.mahram, religion.quranRecitation, religion.watch, religion.books, religion.missingPrayer, religion.scholars, religion.piety, religion.mahr, religion.sunnah, religion.dowry, religion.badHabit, religion.regularDeeds, religion.interest, ...(user.gender === 'Male' ? [religion.beard] : [])],
+    religion: [religion.prayer, religion.outfit, religion.mahram, religion.sunnah, religion.dowry],
     address: [address.city, address.district, address.upazilla, address.location, address.phone, address.phone2, address.email],
-    family: [family.father, family.mother, family.brother, family.sister, family.rStatus, family.eStatus, family.agreement],
+    family: [family.familyDescription ?? (String(family.father ?? '').startsWith('পরিবারের তথ্য:\n') ? family.father.slice('পরিবারের তথ্য:\n'.length) : [family.father, family.mother, family.brother, family.sister].filter(Boolean).join(' ')), family.eStatus, family.agreement],
     expectation: [expectation.minAge, expectation.maxAge, expectation.educations, expectation.professionCategories?.length ? expectation.professionCategories : expectation.professions],
     others: []
   }

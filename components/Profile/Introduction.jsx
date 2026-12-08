@@ -33,6 +33,7 @@ const Introduction = ({ data: profile, ln }) => {
     try {
       if (!userInfo) {
         router.push('/login')
+        return
       }
       dispatch(startLoading())
       const { data } = await axios.put(
@@ -134,30 +135,26 @@ const Introduction = ({ data: profile, ln }) => {
                   router.query.id == userInfo?.profileId ||
                   router.query.id == userInfo?.id
                 ) && (
-                  <div className={styles.icon} onClick={() => saveProfile()}>
+                  <button type='button' className={styles.icon} onClick={() => saveProfile()} aria-label={ln === 'bn' ? 'প্রোফাইল সংরক্ষণ করুন' : 'Save profile'}>
                     {saverIds?.find(i => i == userInfo?.id) ? (
                       <FavoriteIcon style={{ color: 'red' }} />
                     ) : (
                       <FavoriteBorderIcon style={{ color: 'red' }} />
                     )}
-                  </div>
+                  </button>
                 )}
                 {((isClient && userInfo?.profileId == router.query.id) ||
                   userInfo?.id == router.query.id) && (
-                  <div className={styles.icon}>
+                  <button type='button' className={styles.icon} aria-label={ln === 'bn' ? 'প্রোফাইল সম্পাদনা করুন' : 'Edit profile'} onClick={() => router.push(`/profile/update/${profile.profileId}?update=basic`)}>
                     <EditNoteIcon
                       style={{ color: 'green' }}
-                      onClick={() =>
-                        router.push(
-                          `/profile/update/${profile.profileId}?update=basic`
-                        )
-                      }
                     />
-                  </div>
+                  </button>
                 )}
               </div>
             )}
           </div>
+          <div className={styles.summaryGrid}>
           <div className={styles.flex}>
             <div className={styles.key}>{getText('name', ln)}</div>
             <div className={styles.value}>{profile?.name || '_____'}</div>
@@ -219,6 +216,7 @@ const Introduction = ({ data: profile, ln }) => {
               <Ln item={profile?.piety || '_____'} />
             </div>
           </div> */}
+          </div>
         </div>
       </div>
     </div>

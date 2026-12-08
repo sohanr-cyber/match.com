@@ -19,3 +19,34 @@
 .right .value { min-width: 0; color: #24493d; font-size: 14px; font-weight: 650; line-height: 1.55; overflow-wrap: anywhere; }
 @media (max-width: 760px) { .wrapper { padding: 20px; border-radius: 22px; } .flex { grid-template-columns: minmax(145px,190px) minmax(0,1fr); gap: 20px; } .left { max-width: 190px; border-radius: 23px; } }
 @media (max-width: 540px) { .wrapper { padding: 17px; } .wrapper::before { margin-bottom: 15px; } .flex { grid-template-columns: minmax(0,1fr); gap: 18px; } .left { width: min(170px,70%); max-width: none; } .right .flex { grid-template-columns: minmax(88px,.75fr) minmax(0,1.25fr); gap: 12px; padding: 10px 1px; } .right .value { font-size: 13px; } }
+
+.wrapper { padding: clamp(20px, 3vw, 32px); border: 1px solid #dcece4; background: linear-gradient(135deg, #fff 30%, #f3faf6 100%); box-shadow: 0 18px 46px rgba(12, 81, 66, .09); }
+.wrapper::before { width: 64px; height: 4px; margin-bottom: 22px; }
+.left { border-radius: 24px; background: linear-gradient(145deg, #edf8ef, #e1f5f5); }
+.right .top { padding-bottom: 18px; }
+.right .flex { padding: 11px 2px; }
+.id { color: #31665a; background: #edf8f2; letter-spacing: .04em; }
+.icon { background: rgba(255,255,255,.85); }
+@media (max-width: 540px) { .wrapper { padding: 18px; } .wrapper::before { margin-bottom: 16px; } .left { width: 128px; border-radius: 20px; } }
+
+/* Compact profile overview. */
+.wrapper { padding: 20px; border-radius: 20px; }
+.wrapper::before { width: 48px; margin-bottom: 14px; }
+.wrapper > .flex { grid-template-columns: minmax(110px, 150px) minmax(0, 1fr); align-items: start; gap: 20px; }
+.left { max-width: 150px; border-radius: 18px; }
+.right .top { padding-bottom: 10px; }
+.summaryGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; margin-top: 5px; }
+.right .summaryGrid .flex { grid-template-columns: minmax(65px, .75fr) minmax(0, 1.25fr); gap: 8px; padding: 8px 0; }
+.right .value { font-size: 13px; }
+.icon:focus-visible { outline: 3px solid #28a390; outline-offset: 2px; }
+@media (max-width: 540px) {
+  .wrapper { position: relative; padding: 15px; }
+  .wrapper::before { margin-bottom: 12px; }
+  .wrapper > .flex { display: block; }
+  .left { position: absolute; top: 29px; left: 15px; width: 60px; height: 60px; border-radius: 13px; }
+  .right .top { min-height: 60px; padding: 0 0 10px 70px; }
+  .summaryGrid { gap: 0 12px; margin-top: 8px; }
+  .right .summaryGrid .flex { display: block; min-width: 0; padding: 7px 0; }
+  .right .summaryGrid .key { font-size: 11px; }
+  .right .summaryGrid .value { margin-top: 2px; font-size: 13px; }
+}

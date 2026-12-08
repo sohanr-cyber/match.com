@@ -1,4 +1,10 @@
 const dict = {
+  Slim: 'পাতলা',
+  Athletic: 'সুঠাম',
+  Average: 'মাঝারি গড়ন',
+  Curvy: 'ভরাট গড়ন',
+  Muscular: 'পেশিবহুল',
+  Heavyset: 'ভারী গড়ন',
   'English Medium': 'ইংরেজি মাধ্যম',
   Technical: 'কারিগরি',
   Alim: 'আলিম',

@@ -55,8 +55,54 @@
 .careerForm .educationEntry legend{color:#166748}
 .careerForm .educationGrid{align-items:start;gap:14px 18px}
 .careerForm .educationActions{margin-bottom:10px}
+.careerForm .educationLegend{width:100%;padding:0 4px}
+.careerForm .educationLegendRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+.careerForm .educationLegendRow .educationActions{margin:0;gap:4px}
+.careerForm .educationLegendRow .educationActions button{padding:6px 9px}
 .careerForm .addEducation{justify-self:start;min-height:40px;padding:8px 14px}
 .careerForm .professionHelp{margin:0}
 .careerForm .careerFullWidth{grid-column:1/-1}
 .careerForm textarea{min-height:76px}
 @media(max-width:680px){.wrapper form.careerForm{padding:16px;gap:14px}.careerForm .educationEntry{padding:12px}.careerForm .educationGrid{gap:12px}.careerForm .addEducation{justify-self:stretch}}
+
+/* The shorter personal and religious form. */
+.wrapper form.religionForm{grid-template-columns:minmax(0,1fr);gap:22px}
+.religionIntro{margin:0;color:#6c8178;font-size:13px;line-height:1.7}
+.religionForm textarea{min-height:66px}
+.religionForm .quickChoices{margin:0}
+.religionForm .quickChoices button{min-height:40px}
+.optionalLabel{color:#7c8f84;font-size:11px;font-weight:400}
+.religionAbout{min-width:0;margin:0;padding:16px;border:1px solid #dce9e1;border-radius:12px;background:#fbfdfb}
+.religionQuestionGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.religionAbout legend{padding:0 6px;color:#166748;font-size:14px;font-weight:700}
+.religionOptional{min-width:0;border:1px solid #dce9e1;border-radius:12px;background:#fbfdfb}
+.religionOptional>summary{padding:15px 16px;color:#315748;font-size:14px;font-weight:700;cursor:pointer}
+.religionOptionalGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.religionOptional>.religionOptionalGrid{padding:4px 16px 18px}
+.prayerNote{margin-top:4px}
+.prayerNote>summary{color:#557966;font-size:12px;cursor:pointer}
+.prayerNote>.field{margin-top:12px}
+.religionOptional>summary:focus-visible,.prayerNote>summary:focus-visible{outline:3px solid #31946d;outline-offset:3px;border-radius:6px}
+@media(max-width:680px){.religionOptionalGrid{grid-template-columns:minmax(0,1fr)}.religionAbout{padding:14px}.religionForm .quickChoices button{min-height:44px}}
+
+
+.wrapper form.familyForm{grid-template-columns:minmax(0,1fr);gap:22px}
+.familyIntro{margin:0;color:#6c8178;font-size:13px;line-height:1.7}
+.familyGroup{min-width:0;margin:0;padding:16px;border:1px solid #dce9e1;border-radius:12px;background:#fbfdfb}
+.familyGroup legend{padding:0 6px;color:#166748;font-size:14px;font-weight:700}
+.familyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.familyForm textarea{min-height:66px}
+.familyForm .quickChoices button{min-height:40px}
+.familyFullWidth{grid-column:1/-1}
+.familyOptional{min-width:0;border:1px solid #dce9e1;border-radius:12px;background:#fbfdfb}
+.familyOptional>summary{padding:15px 16px;color:#315748;font-size:14px;font-weight:700;cursor:pointer}
+.familyOptional>.familyGrid{padding:4px 16px 18px}
+.familyOptional>summary:focus-visible{outline:3px solid #31946d;outline-offset:3px;border-radius:6px}
+@media(max-width:680px){.familyGrid{grid-template-columns:minmax(0,1fr)}.familyGroup{padding:14px}.familyForm .quickChoices button{min-height:44px}}
+
+.rangeCard{grid-column:1/-1;gap:4px;padding:10px 14px;border:1px solid #dce9e1;border-radius:12px;background:#fbfdfb}
+.rangeValues{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#315748;font-size:13px}
+.rangeCard :global(.MuiSlider-root){color:#198269;width:calc(100% - 16px);align-self:center;margin:0;padding:12px 0}
+.rangeCard :global(.MuiSlider-thumb){width:22px;height:22px}
+.rangeSelect{align-self:flex-start;min-height:36px;padding:5px 10px;border:1px solid #bcdcc9;border-radius:8px;background:#edf8f2;color:#166748;font:inherit;font-size:12px;cursor:pointer}
+.rangeSelect:focus-visible{outline:3px solid #31946d;outline-offset:2px}

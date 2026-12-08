@@ -39,6 +39,14 @@ class EducationRepository {
       ...educationFields
     } = DataToUpdate;
     validateProfessionCategory(professionCategory);
+    if (educationFields.additionalCareers !== undefined) {
+      if (!Array.isArray(educationFields.additionalCareers)) throw new Error('Invalid careers');
+      educationFields.additionalCareers = educationFields.additionalCareers.map((career) => {
+        validateProfessionCategory(career.professionCategory);
+        if (!career.professionCategory || typeof career.professionCategory !== 'string' || (career.profession != null && typeof career.profession !== 'string')) throw new Error('Invalid career');
+        return { professionCategory: career.professionCategory, profession: career.profession || '' };
+      });
+    }
     if (Object.prototype.hasOwnProperty.call(educationFields, "entries")) {
       educationFields.entries = validateEducationEntries(educationFields.entries);
       Object.assign(educationFields, educationSummary(educationFields.entries));

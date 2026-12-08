@@ -1,6 +1,10 @@
 import { isValidObjectId } from '@/utility/helper'
 import db from '../connection'
 import User from '../model/User'
+import Physical from '../model/Physical'
+import Address from '../model/Address'
+import Education from '../model/Education'
+import ProfilePhotos from '../model/ProfilePhotos'
 import AddressRepository from './address-repository'
 import EducationRepository from './education-repository'
 import ExpectationRepository from './expectation-repository'
@@ -176,18 +180,24 @@ class UserRepository {
   }
 
   async UpdateUser (dataToUpdate) {
-    try {
-      await db.connect()
-      const existingUser = await User.findOneAndUpdate(
-        { _id: dataToUpdate._id },
-        { ...dataToUpdate },
-        { new: true }
-      )
-      await db.disconnect()
-      return existingUser
-    } catch (error) {
-      console.log(error)
-    }
+    await db.connect()
+    const { _id, ...changes } = dataToUpdate
+    const sections = [
+      [Physical, ['height', 'skinColor']],
+      [Address, ['city', 'district', 'upazilla']],
+      [Education, ['profession']]
+    ]
+    return User.db.transaction(async session => {
+      const user = await User.findByIdAndUpdate(_id, { $set: changes }, { new: true, session, runValidators: true })
+      if (!user) throw new Error('Profile not found')
+      for (const [model, fields] of sections) {
+        const updates = Object.fromEntries(fields.filter(field => Object.prototype.hasOwnProperty.call(changes, field)).map(field => [field, changes[field]]))
+        if (Object.keys(updates).length) {
+          await model.findOneAndUpdate({ user: _id }, { $set: updates }, { upsert: true, session, runValidators: true })
+        }
+      }
+      return user
+    })
   }
 
   // request from saverId to savedId
@@ -344,6 +354,7 @@ class UserRepository {
     try {
       await db.connect()
       const deletedUser = await User.deleteOne({ _id: id })
+        await ProfilePhotos.deleteOne({ user: id })
       const deletedFamily = await this.family.DeleteFamilyById(id)
       const deletedEducation = await this.education.DeleteEducationById(id)
       const deletedAddress = await this.address.DeleteAddressById(id)

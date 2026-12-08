@@ -331,7 +331,7 @@ const dict = {
   },
 
   // .... others
-  others: { en: 'Others', bn: 'অন্যান্য' },
+  others: { en: 'Preferences', bn: 'পছন্দ' },
   student: {
     en: 'Interested In Marrying Student/Job Seeker?',
     bn: 'শিক্ষার্থী/চাকুরি সন্ধানে আছে এমন পাত্র/পাত্রী বিবাহ করতে আগ্রহী কিনা?'

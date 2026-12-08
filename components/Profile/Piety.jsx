@@ -1,3 +1,4 @@
+import SectionIcon from '@mui/icons-material/AutoStoriesRounded'
 import React, { useState } from 'react'
 import styles from '../../styles/Profile/Personal.module.css'
 import { getText } from '@/Translation/profile'
@@ -15,7 +16,7 @@ const Piety = ({ religion, ln, user, myProfile }) => {
         className={styles.heading}
         style={!isPersonalValid(religion) ? { background: 'red' } : {}}
       >
-        <div className={styles.title}>{getText('pr', ln)}</div>
+        <div className={styles.title}><span className={styles.sectionIcon}><SectionIcon fontSize="small" /></span><span>{getText('pr', ln)}</span></div>
         <div className={styles.flex}>
           {myProfile && (
             <div
@@ -32,9 +33,9 @@ const Piety = ({ religion, ln, user, myProfile }) => {
             </div>
           )}
 
-          <div className={styles.toggle} onClick={() => setOpen(prev => !prev)}>
-            {open ? '-' : '+'}
-          </div>
+          <button type="button" className={styles.toggle} onClick={() => setOpen(prev => !prev)} aria-expanded={open} aria-label={ln === "bn" ? (open ? "সেকশন বন্ধ করুন" : "সেকশন খুলুন") : (open ? "Close section" : "Open section")}>
+            {open ? "−" : "+"}
+          </button>
         </div>
       </div>
 

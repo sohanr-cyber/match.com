@@ -1,3 +1,4 @@
+import SectionIcon from '@mui/icons-material/SchoolRounded'
 import { professionCategoryLabel } from "@/utility/professions";
 import EducationQualifications from "./EducationQualifications";
 import React, { useState } from "react";
@@ -18,7 +19,7 @@ const Ecucation = ({ education, ln, profile, myProfile }) => {
         className={styles.heading}
         style={!isEducationValid(education) ? { background: "red" } : {}}
       >
-        <div className={styles.title}>{getText("ec", ln)}</div>
+        <div className={styles.title}><span className={styles.sectionIcon}><SectionIcon fontSize="small" /></span><span>{getText("ec", ln)}</span></div>
         <div className={styles.flex}>
           {myProfile && (
             <div
@@ -32,12 +33,11 @@ const Ecucation = ({ education, ln, profile, myProfile }) => {
               <EditNoteIcon />
             </div>
           )}
-          <div
+          <button type="button"
             className={styles.toggle}
-            onClick={() => setOpen((prev) => !prev)}
-          >
-            {open ? "-" : "+"}
-          </div>
+            onClick={() => setOpen((prev) => !prev)} aria-expanded={open} aria-label={ln === "bn" ? (open ? "সেকশন বন্ধ করুন" : "সেকশন খুলুন") : (open ? "Close section" : "Open section")}>
+            {open ? "−" : "+"}
+          </button>
         </div>
       </div>
       {open && (
@@ -57,9 +57,19 @@ const Ecucation = ({ education, ln, profile, myProfile }) => {
               />{" "}
             </div>
           </div>
+          {(education?.additionalCareers || []).map((career, index) => (
+            <div className={styles.flex} key={career._id || index}>
+              <div className={styles.key}>{ln === 'bn' ? 'অতিরিক্ত কর্মজীবন' : 'Additional career'}</div>
+              <div className={styles.value}>
+                {professionCategoryLabel(career.professionCategory, ln)}
+                {career.professionCategory && career.profession ? ' · ' : ''}
+                {career.profession && <Ln item={career.profession} />}
+              </div>
+            </div>
+          ))}
           <div className={styles.flex}>
             <div className={styles.key}>{getText("income", ln)}</div>
-            <div className={styles.value}> {education?.income || "_____"} </div>
+            <div className={styles.value}> {education?.income ?? "_____"} </div>
           </div>
 
           <div className={styles.flex}>

@@ -16,3 +16,28 @@
 .qualification{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
 .qualification h3{grid-column:1/-1;margin:0;color:#234838;font-size:14px}
 @media(max-width:900px){.qualification{grid-template-columns:minmax(0,1fr)}}
+
+/* Profile details use solid surfaces and subtle translucent accents. */
+.wrapper { border-color: #dcebe5; border-radius: 20px; background: #fff; box-shadow: 0 8px 24px rgba(15, 76, 64, .06); }
+.wrapper .heading { min-height: 70px; padding: 15px 20px; background: #fff !important; color: #173f35; border-bottom: 1px solid #e8f1ec; }
+.wrapper .title { display: flex; align-items: center; gap: 12px; min-width: 0; color: #173f35; font-size: 16px; font-weight: 750; }
+.sectionIcon { display: grid; flex: none; width: 40px; height: 40px; place-items: center; border: 1px solid #e1f0e8; border-radius: 13px; background: linear-gradient(140deg, #eef8f0, #edf9f9); color: #198269; }
+.wrapper .toggle:focus-visible { outline: 3px solid #28a390; outline-offset: 2px; }
+.heading .updateIcon, .wrapper .toggle { border-color: #d5e9df; background: #f1f8f4; color: #176b55; }
+.heading .updateIcon:hover, .wrapper .toggle:hover { background: #e1f2e9; }
+.wrapper .details { padding: 18px; gap: 10px; background: #fff; }
+.wrapper .details .flex { padding: 12px; background: #f8fbf9; border-color: #edf3ef; }
+.wrapper .details .key { color: #6c8178; font-size: 12px; }
+.wrapper .details .value, .wrapper .details .email, .wrapper .details .phone, .wrapper .details .phone1 { color: #1c4438; font-size: 13px; }
+.qualification { padding: 15px; border: 1px solid #e3eee7; border-radius: 14px; background: #fbfdfb; }
+.qualification h3 { padding-bottom: 4px; color: #12684c; font-size: 15px; }
+@media (max-width: 570px) { .wrapper .heading { min-height: 62px; padding: 12px 15px; } .wrapper .details { padding: 13px; } .wrapper .details .flex { padding: 10px; } .qualification { padding: 12px; } }
+
+.wrapper .details .familyText{white-space:pre-line}
+.wrapper .heading { min-height: 58px; padding: 10px 15px; }
+.wrapper .title { gap: 9px; font-size: 15px; }
+.sectionIcon { width: 34px; height: 34px; border-radius: 10px; }
+.wrapper .details { padding: 12px; gap: 7px; }
+.wrapper .details .flex { padding: 8px 10px; }
+.qualification { padding: 11px; gap: 7px; }
+@media (max-width: 570px) { .wrapper .heading { min-height: 54px; padding: 9px 12px; } .wrapper .details { padding: 10px; } .wrapper .details .flex { padding: 8px; } }

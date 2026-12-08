@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
 
 ::selection { background-color: rgba(0,128,0,.2); color: #064c31; }
 * { box-sizing: border-box; padding: 0; margin: 0; }
@@ -11,6 +11,10 @@
   --font-display: 'Lora', 'Noto Sans Bengali', Georgia, serif;
   --btn: linear-gradient(110deg, #008000, #00a8bf);
   --btn-shadow: 0 8px 20px rgba(0,128,0,.16);
+}
+html[lang='bn'] {
+  --font-body: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --font-display: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
 }
 html, body { max-width: 100vw; overflow-x: hidden; font-family: var(--font-body); background: #f5fbfa; color: #263f3b; }
 body { background-image: radial-gradient(ellipse at 8% 20%, rgba(0,183,255,.065), transparent 34%), radial-gradient(ellipse at 88% 48%, rgba(0,128,0,.055), transparent 30%); background-attachment: fixed; }
