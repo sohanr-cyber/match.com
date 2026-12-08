@@ -1,5 +1,6 @@
 import Drawer from "@mui/material/Drawer";
 import { professionCategories } from "@/utility/professions";
+import { getInstituteOptionLabel } from "@/utility/institutes";
 import React, { useEffect, useState } from "react";
 import styles from "../styles/Search.module.css";
 import CheckBoxOutlineBlankIcon from "@mui/icons-material/CheckBoxOutlineBlank";
@@ -827,7 +828,7 @@ const Search = ({ setOpenFilter, locationData }) => {
                   />
                 )}
               </div>
-              <div className={styles.value}>{item}</div>
+              <div className={styles.value}>{getInstituteOptionLabel(item)}</div>
             </div>
           ))}
         </div>

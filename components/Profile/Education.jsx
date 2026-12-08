@@ -1,4 +1,5 @@
 import { professionCategoryLabel } from "@/utility/professions";
+import { formatInstituteName } from "@/utility/institutes";
 import React, { useState } from "react";
 import styles from "../../styles/Profile/Personal.module.css";
 import { getText } from "@/Translation/profile";
@@ -99,7 +100,9 @@ const Ecucation = ({ education, ln, profile, myProfile }) => {
           <div className={styles.flex}>
             <div className={styles.key}>{getText("uni", ln)} </div>
             <div className={styles.value}>
-              {profile?.institute || education?.institute || "_____"}{" "}
+              {formatInstituteName(
+                profile?.institute || education?.institute || "_____",
+              )}{" "}
             </div>
           </div>
           <div className={styles.flex}>

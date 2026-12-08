@@ -1,5 +1,6 @@
 import ProfessionFields from "./ProfessionFields";
 import { getProfessionCategory } from "@/utility/professions";
+import { formatInstituteName, instituteOptions } from "@/utility/institutes";
 import React, { useEffect, useRef, useState } from "react";
 import { showMissingRequiredFields } from "@/utility/profile-required-fields";
 import styles from "@/styles/Profile/Update/Basic.module.css";
@@ -8,7 +9,6 @@ import {
   bodyTypes,
   educationTypes,
   educationalStatus,
-  institutes,
   sessions,
   maritalStatuses,
   categoriesBackFront,
@@ -349,7 +349,7 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
               id="profile-institute"
               type="text"
               list="profile-institute-options"
-              value={profile.institute || ""}
+              value={formatInstituteName(profile.institute || "")}
               maxLength={150}
               placeholder={
                 ln === "bn"
@@ -361,8 +361,8 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
               }
             />
             <datalist id="profile-institute-options">
-              {institutes.map((item) => (
-                <option key={item} value={item} />
+              {instituteOptions.map(({ name, label }) => (
+                <option key={name} value={label} />
               ))}
             </datalist>
           </div>

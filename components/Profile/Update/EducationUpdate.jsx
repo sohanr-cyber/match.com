@@ -1,5 +1,6 @@
 import ProfessionFields from "./ProfessionFields";
 import { getProfessionCategory } from "@/utility/professions";
+import { formatInstituteName, instituteOptions } from "@/utility/institutes";
 import React, { useRef, useState } from "react";
 import { useProfileSection } from "@/utility/use-profile-section";
 import { showMissingRequiredFields } from "@/utility/profile-required-fields";
@@ -9,7 +10,6 @@ import {
   bodyTypes,
   educationTypes,
   educationalStatus,
-  institutes,
 } from "@/pages/api/auth/data";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
@@ -247,7 +247,7 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
             id="education-institute"
             type="text"
             list="education-institute-options"
-            value={education.institute || ""}
+            value={formatInstituteName(education.institute || "")}
             maxLength={150}
             placeholder={
               ln === "bn"
@@ -259,8 +259,8 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
             }
           />
           <datalist id="education-institute-options">
-            {institutes.map((item) => (
-              <option key={item} value={item} />
+            {instituteOptions.map(({ name, label }) => (
+              <option key={name} value={label} />
             ))}
           </datalist>
         </div>
