@@ -116,7 +116,7 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
       </div>
       <form
         ref={formRef}
-        className={styles.formContainer}
+        className={styles.careerForm}
         onSubmit={(e) => {
           e.preventDefault();
           update();
@@ -200,7 +200,7 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
             </div>
           </>
         )}
-        <div className={styles.field}>
+        <div className={`${styles.field} ${styles.careerFullWidth}`}>
           <label>{getText("moreEC", ln)}</label>
           <textarea
             type="text"
