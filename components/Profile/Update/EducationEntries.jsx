@@ -6,6 +6,8 @@ import {
 import { instituteOptions } from '@/utility/institutes';
 import styles from '@/styles/Profile/Update/Basic.module.css';
 
+const selectableEducationTypes = educationTypeOptions.filter(([value]) => value !== 'English Medium');
+
 export default function EducationEntries({ entries, onChange, ln }) {
   const bn = ln === 'bn';
   const nextId = useRef(entries.length);
@@ -32,7 +34,11 @@ export default function EducationEntries({ entries, onChange, ln }) {
       const prefix = `qualification-${key}`;
       const config = getEducationLevel(entry);
       const levels = getEducationLevels(entry.educationType);
-      const focusLabel = educationFocusLabels[config[3]];
+      const focusLabel = config[3] === 'group'
+        ? ['বিভাগ বা সেকশন', 'Group / Section']
+        : config[3] === 'department'
+          ? ['বিভাগ / ডিপার্টমেন্ট', 'Department']
+          : educationFocusLabels[config[3]];
       const title = index === 0
         ? (bn ? 'সাম্প্রতিক শিক্ষা' : 'Most recent education')
         : (bn ? `অতিরিক্ত যোগ্যতা ${index}` : `Additional qualification ${index}`);
@@ -60,9 +66,11 @@ export default function EducationEntries({ entries, onChange, ln }) {
                 educationType: event.target.value, level: "", subject: "", session: "", passingYear: "",
               })}>
               <option value="">{bn ? 'বেছে নিন' : 'Choose one'}</option>
-              {entry.educationType && !educationTypeOptions.some(item => item[0] === entry.educationType) &&
-                <option value={entry.educationType}>{entry.educationType}</option>}
-              {educationTypeOptions.map(([value]) => <option key={value} value={value}>{educationTypeLabel(value, ln)}</option>)}
+              {entry.educationType && !selectableEducationTypes.some(item => item[0] === entry.educationType) &&
+                <option value={entry.educationType}>{educationTypeLabel(entry.educationType, ln)}</option>}
+              {selectableEducationTypes.map(([value]) => <option key={value} value={value}>
+                {bn && value === 'Alia' ? 'আলিয়া' : bn && value === 'Koumi' ? 'কওমি' : educationTypeLabel(value, ln)}
+              </option>)}
             </select>
           </div>
           <div className={styles.field}>
