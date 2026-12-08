@@ -1,28 +1,28 @@
-import React from 'react'
-import styles from '../styles/RegisterBanner.module.css'
-import { useRouter } from 'next/router'
-import { getText } from '@/Translation/banner'
-import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded'
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
-const RegisterBanner = () => {
-  const router = useRouter()
-  const ln = router.locale
+import React from "react";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import styles from "@/styles/RegisterBanner.module.css";
+
+export default function RegisterBanner() {
+  const bn = useRouter().locale === "bn";
   return (
     <section className={styles.section}>
       <div className={styles.wrapper}>
-        <div className={styles.copy}>
-          <span className={styles.icon}><FavoriteRoundedIcon /></span>
-          <div>
-            <span className={styles.kicker}>{ln === 'bn' ? 'আপনার গল্প এখান থেকে শুরু' : 'MAKE ROOM FOR SOMETHING REAL'}</span>
-            <h2>{getText('t', ln)}</h2>
-            <p>{ln === 'bn' ? 'একটি প্রোফাইল তৈরি করে আপনার যাত্রা শুরু করুন।' : 'Create a profile and begin your search for a meaningful connection.'}</p>
-          </div>
+        <div>
+          <h2>
+            {bn ? "আপনাকেও জানার সুযোগ দিন।" : "Let someone get to know you."}
+          </h2>
+          <p>
+            {bn
+              ? "আপনার পরিচয়, মূল্যবোধ ও প্রত্যাশা তুলে ধরুন নিজের প্রোফাইলে।"
+              : "Share your background, values and expectations in your own profile."}
+          </p>
         </div>
-        <button className={styles.btn} onClick={() => router.push('/register')}>
-          {getText('btn', ln)} <ArrowForwardRoundedIcon />
-        </button>
+        <Link href="/register">
+          {bn ? "প্রোফাইল তৈরি করুন" : "Create your profile"}{" "}
+          <span aria-hidden="true">↗</span>
+        </Link>
       </div>
     </section>
-  )
+  );
 }
-export default RegisterBanner

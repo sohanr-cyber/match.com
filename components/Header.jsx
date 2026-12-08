@@ -1,57 +1,55 @@
-import React from 'react'
-import styles from '../styles/Header.module.css'
-import Box from './utils/Box'
-import { useRouter } from 'next/router'
-import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded'
-import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded'
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded'
+import React from "react";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import Box from "./utils/Box";
+import styles from "@/styles/Header.module.css";
 
-const Header = ({ data }) => {
-  const router = useRouter()
-  const isBangla = router.locale === 'bn'
-
+export default function Header({ data }) {
+  const { locale } = useRouter();
+  const bn = locale === "bn";
   return (
-    <section className={styles.wrapper}>
-      <div className={styles.backdrop} aria-hidden='true' />
+    <section className={styles.wrapper} aria-labelledby="home-title">
       <div className={styles.heroContent}>
         <div className={styles.heroCopy}>
-          <div className={styles.eyebrow}>
-            <FavoriteRoundedIcon />
-            <span>{isBangla ? 'আপনার জীবনের সঙ্গী খুঁজুন' : 'A more meaningful way to meet'}</span>
-          </div>
-          {isBangla ? (
-            <h1 className={styles.heading1}>
-              আপনার পছন্দের <span>জীবনসঙ্গী</span><br />খুঁজে নিন
-            </h1>
-          ) : (
-            <h1 className={styles.heading1}>
-              Find someone who <span>shares your values.</span>
-            </h1>
-          )}
-          <p className={styles.heroDescription}>
-            {isBangla
-              ? 'আপনার বিশ্বাস, মূল্যবোধ ও ভবিষ্যৎ পরিকল্পনার সঙ্গে মানানসই মানুষ খুঁজুন।'
-              : 'Meet people who share your faith, values, and hopes for the future.'}
+          <p className={styles.eyebrow}>
+            {bn
+              ? "মুসলিম বিবাহের পরিচয়মাধ্যম"
+              : "Muslim matrimonial introductions"}
           </p>
-          <div className={styles.promiseRow}>
-            <span><VerifiedRoundedIcon />{isBangla ? 'মূল্যবোধকে গুরুত্ব দিন' : 'Values come first'}</span>
-            <span><FavoriteRoundedIcon />{isBangla ? 'সম্পর্ক গড়ুন নিজের গতিতে' : 'Meet at your own pace'}</span>
-          </div>
+          <h1 id="home-title">
+            {bn ? (
+              <>
+                একসঙ্গে জীবনের
+                <br />
+                শুরুটা হোক
+                <br />
+                <em>বোঝাপড়া থেকে।</em>
+              </>
+            ) : (
+              <>
+                A shared life
+                <br />
+                begins with
+                <br />
+                <em>understanding.</em>
+              </>
+            )}
+          </h1>
+          <p className={styles.heroDescription}>
+            {bn
+              ? "দ্বীনচর্চা, পরিবার ও ভবিষ্যৎ পরিকল্পনা সম্পর্কে জানুন। আপনার সঙ্গে মানানসই মানুষকে বিয়ের প্রস্তাব পাঠান।"
+              : "Get to know someone’s faith, family and plans for the future. Find a compatible partner and send a marriage proposal."}
+          </p>
+          <Link className={styles.joinLink} href="/register">
+            {bn ? "নিজের প্রোফাইল তৈরি করুন" : "Create your profile"}{" "}
+            <span aria-hidden="true">↗</span>
+          </Link>
         </div>
-        <div className={styles.searchWrap} id='home-search'>
-          <div className={styles.searchHeading}>
-            <div>
-              <span className={styles.searchKicker}>{isBangla ? 'শুরু করুন' : 'YOUR NEXT CHAPTER'}</span>
-              <h2>{isBangla ? 'আপনার পছন্দের মানুষ খুঁজুন' : 'Start your search'}</h2>
-              <p>{isBangla ? 'আপনার জন্য গুরুত্বপূর্ণ বিষয়গুলো বেছে নিন' : 'Choose what matters to you in a partner.'}</p>
-            </div>
-            <div className={styles.searchMark}><SearchRoundedIcon /></div>
-          </div>
+        <div className={styles.searchWrap} id="home-search">
+          <h2>{bn ? "কেমন সঙ্গী খুঁজছেন?" : "Who are you looking for?"}</h2>
           <Box data={data} />
         </div>
       </div>
     </section>
-  )
+  );
 }
-
-export default Header
