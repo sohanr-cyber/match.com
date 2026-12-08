@@ -1,19 +1,19 @@
-import mongoose from 'mongoose'
+import mongoose from "mongoose";
 
 const educationSchema = mongoose.Schema(
   {
     user: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
+      ref: "User",
       required: true,
-      unique: true
+      unique: true,
     },
     institutes: [
       {
         name: { type: String },
         start: { type: String },
-        end: { type: String }
-      }
+        end: { type: String },
+      },
     ],
     institute: { type: String },
     profession: { type: String },
@@ -27,12 +27,15 @@ const educationSchema = mongoose.Schema(
     current: { type: String },
     session: { type: String },
     subject: { type: String },
+    studyStatus: { type: String, enum: ["in_progress", "completed"] },
     skills: { type: String },
-    more: { type: String }
+    jobAfter: { type: String },
+    studyAfter: { type: String },
+    more: { type: String },
   },
-  { timestamps: true }
-)
+  { timestamps: true },
+);
 
 const Education =
-  mongoose.models.Education || mongoose.model('Education', educationSchema)
-export default Education
+  mongoose.models.Education || mongoose.model("Education", educationSchema);
+export default Education;

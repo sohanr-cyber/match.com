@@ -1,8 +1,8 @@
-import ProfessionFields from './ProfessionFields'
-import { getProfessionCategory } from '@/utility/professions'
-import React, { useEffect, useRef, useState } from 'react'
-import { showMissingRequiredFields } from '@/utility/profile-required-fields'
-import styles from '@/styles/Profile/Update/Basic.module.css'
+import ProfessionFields from "./ProfessionFields";
+import { getProfessionCategory } from "@/utility/professions";
+import React, { useEffect, useRef, useState } from "react";
+import { showMissingRequiredFields } from "@/utility/profile-required-fields";
+import styles from "@/styles/Profile/Update/Basic.module.css";
 import {
   skinColors,
   bodyTypes,
@@ -11,37 +11,55 @@ import {
   institutes,
   sessions,
   maritalStatuses,
-  categoriesBackFront
-} from '@/pages/api/auth/data'
-import InfoIcon from '@mui/icons-material/Info'
-import axios from 'axios'
-import { useRouter } from 'next/router'
-import { useDispatch, useSelector } from 'react-redux'
-import { finishLoading, startLoading } from '@/redux/stateSlice'
+  categoriesBackFront,
+} from "@/pages/api/auth/data";
+import InfoIcon from "@mui/icons-material/Info";
+import axios from "axios";
+import { useRouter } from "next/router";
+import { useDispatch, useSelector } from "react-redux";
+import { finishLoading, startLoading } from "@/redux/stateSlice";
 
-import Moment from 'react-moment'
-import { getText } from '@/Translation/profile'
-import Ln from '@/components/utils/Ln'
-import { showSnackBar } from '@/redux/notistackSlice'
-import { routes } from '@/utility/data'
+import Moment from "react-moment";
+import { getText } from "@/Translation/profile";
+import Ln from "@/components/utils/Ln";
+import { showSnackBar } from "@/redux/notistackSlice";
+import { routes } from "@/utility/data";
 
 const Basic = ({ profile, setProfile, locationData, ln }) => {
-  const router = useRouter()
-  const userInfo = useSelector(state => state.user.userInfo)
-  const [error, setError] = useState('')
-  const formRef = useRef(null)
-  const [districts, setDistricts] = useState([])
-  const dispatch = useDispatch()
+  const router = useRouter();
+  const userInfo = useSelector((state) => state.user.userInfo);
+  const [error, setError] = useState("");
+  const formRef = useRef(null);
+  const [districts, setDistricts] = useState([]);
+  const dispatch = useDispatch();
 
   const update = async () => {
-    if (showMissingRequiredFields(formRef.current, [
-    {label:getText('name', ln),value:profile.name},{label:getText('brithdate', ln),value:profile.bornAt},
-    {label:ln === 'bn' ? 'কাজের ধরন' : 'Type of work',value:getProfessionCategory(profile)},{label:getText('education', ln),value:profile.education},
-    {label:getText('educationType', ln),value:profile.educationType},{label:getText('color', ln),value:profile.skinColor},
-    {label:getText('city', ln),value:profile.city},{label:getText('district', ln),value:profile.district},
-    {label:getText('upazilla', ln),value:profile.upazilla},{label:getText('maritalStatus', ln),value:profile.maritalStatus},
-    {label:getText('height', ln),value:profile.heightFeet && profile.heightInches}
-], ln)) return
+    if (
+      showMissingRequiredFields(
+        formRef.current,
+        [
+          { label: getText("name", ln), value: profile.name },
+          { label: getText("brithdate", ln), value: profile.bornAt },
+          {
+            label: ln === "bn" ? "কাজের ধরন" : "Type of work",
+            value: getProfessionCategory(profile),
+          },
+          { label: getText("education", ln), value: profile.education },
+          { label: getText("educationType", ln), value: profile.educationType },
+          { label: getText("color", ln), value: profile.skinColor },
+          { label: getText("city", ln), value: profile.city },
+          { label: getText("district", ln), value: profile.district },
+          { label: getText("upazilla", ln), value: profile.upazilla },
+          { label: getText("maritalStatus", ln), value: profile.maritalStatus },
+          {
+            label: getText("height", ln),
+            value: profile.heightFeet && profile.heightInches,
+          },
+        ],
+        ln,
+      )
+    )
+      return;
 
     if (
       !profile.name ||
@@ -58,87 +76,86 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
       !profile.heightFeet ||
       !profile.heightInches
     ) {
-
-            dispatch(
+      dispatch(
         showSnackBar({
-          message: 'Fill All The Required Field !',
+          message: "Fill All The Required Field !",
           option: {
-            variant: 'error'
-          }
-        })
-      )
-      return
+            variant: "error",
+          },
+        }),
+      );
+      return;
     }
     try {
-      dispatch(startLoading())
+      dispatch(startLoading());
       const { data } = await axios.put(
-        '/api/auth/register',
+        "/api/auth/register",
         {
           ...profile,
           professionCategory: getProfessionCategory(profile),
           targetUserId: profile._id,
           height:
             parseInt(parseInt(profile.heightFeet) * 12) +
-            parseInt(profile.heightInches)
+            parseInt(profile.heightInches),
         },
         {
           headers: {
-            Authorization: 'Bearer ' + userInfo.token
-          }
-        }
-      )
+            Authorization: "Bearer " + userInfo.token,
+          },
+        },
+      );
 
       setProfile({
         ...data,
         heightFeet: parseInt(data.height / 12),
-        heightInches: data.height % 12
-      })
+        heightInches: data.height % 12,
+      });
       dispatch(
         showSnackBar({
-          message: 'Updated Successfully '
-        })
-      )
+          message: "Updated Successfully ",
+        }),
+      );
 
-      dispatch(finishLoading())
-      const index = routes.findIndex(i => i.query == router.query.update)
+      dispatch(finishLoading());
+      const index = routes.findIndex((i) => i.query == router.query.update);
       index + 1 >= routes.length
         ? router.push(`/profile/${router.query.id}`)
         : router.push(
             `/profile/update/${router.query.id}?update=${
               routes[index + 1]?.query
-            }`
-          )
+            }`,
+          );
     } catch (error) {
       dispatch(
         showSnackBar({
-          message: 'Something Went Wrong !',
+          message: "Something Went Wrong !",
           option: {
-            variant: 'error'
-          }
-        })
-      )
-      dispatch(finishLoading())
-      console.log(error)
+            variant: "error",
+          },
+        }),
+      );
+      dispatch(finishLoading());
+      console.log(error);
     }
-  }
+  };
 
-  const fetchDistrict = async city => {
-    if (!city) return
-    if (!city) return
+  const fetchDistrict = async (city) => {
+    if (!city) return;
+    if (!city) return;
     try {
       const { data } = await axios.get(
-        `/api/location/division/${encodeURIComponent(city)}`
-      )
-      console.log(data)
-      setDistricts(data.data)
+        `/api/location/division/${encodeURIComponent(city)}`,
+      );
+      console.log(data);
+      setDistricts(data.data);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
-  }
+  };
 
   useEffect(() => {
-    fetchDistrict(profile.city || locationData?.[0]?.division)
-  }, [profile.city])
+    fetchDistrict(profile.city || locationData?.[0]?.division);
+  }, [profile.city]);
 
   return (
     <>
@@ -159,60 +176,72 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
 
         <div className={styles.container}>
           <p>
-            <InfoIcon /> <span>{getText('hidden', ln)}</span>
-          </p>{' '}
+            <InfoIcon /> <span>{getText("hidden", ln)}</span>
+          </p>{" "}
         </div>
-        <form ref={formRef} className={styles.formContainer} onSubmit={e => { e.preventDefault(); update() }}>
+        <form
+          ref={formRef}
+          className={styles.formContainer}
+          onSubmit={(e) => {
+            e.preventDefault();
+            update();
+          }}
+        >
           <div className={styles.field}>
-            <label>{getText('name', ln)}</label>
+            <label>{getText("name", ln)}</label>
             <input
-              type='text'
+              type="text"
               value={profile?.name}
-              onChange={e => setProfile({ ...profile, name: e.target.value })}
+              onChange={(e) => setProfile({ ...profile, name: e.target.value })}
             />
           </div>
           <div className={styles.field}>
-            <label>{getText('brithdate', ln)}</label>
+            <label>{getText("brithdate", ln)}</label>
             <input
-              type='date'
+              type="date"
               value={
                 profile.bornAt &&
-                new Date(profile.bornAt).toISOString().split('T')[0]
+                new Date(profile.bornAt).toISOString().split("T")[0]
               }
-              onChange={e => setProfile({ ...profile, bornAt: e.target.value })}
+              onChange={(e) =>
+                setProfile({ ...profile, bornAt: e.target.value })
+              }
             />
           </div>
           <div className={styles.field}>
-            <label>{getText('height', ln)}</label>
+            <label>{getText("height", ln)}</label>
             <div className={styles.flex}>
               <input
-                type='number'
+                type="number"
                 value={profile?.heightFeet}
-                onChange={e =>
+                onChange={(e) =>
                   setProfile({ ...profile, heightFeet: e.target.value })
                 }
               />
-              <span> {getText('feet', ln)}</span>
+              <span> {getText("feet", ln)}</span>
               <input
-                type='number'
+                type="number"
                 value={profile?.heightInches}
-                onChange={e =>
+                onChange={(e) =>
                   setProfile({ ...profile, heightInches: e.target.value })
                 }
               />
-              <span>{getText('inches', ln)}</span>
+              <span>{getText("inches", ln)}</span>
             </div>
           </div>
           <div className={styles.field}>
-            <label>{getText('educationType', ln)}</label>
+            <label>{getText("educationType", ln)}</label>
 
             <div className={styles.options}>
-              {' '}
+              {" "}
               {educationTypes.map((item, index) => (
                 <span
                   data-selected={Boolean(profile.educationType == item)}
                   onClick={() =>
-                    setProfile({ ...profile, educationType: profile.educationType === item ? '' : item })
+                    setProfile({
+                      ...profile,
+                      educationType: profile.educationType === item ? "" : item,
+                    })
                   }
                   key={index}
                 >
@@ -222,14 +251,24 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
             </div>
           </div>
 
-          <ProfessionFields value={profile} onChange={setProfile} ln={ln} id='basic-profession' />
+          <ProfessionFields
+            value={profile}
+            onChange={setProfile}
+            ln={ln}
+            id="basic-profession"
+          />
           <div className={styles.field}>
-            <label>{getText('education', ln)}</label>
+            <label>{getText("education", ln)}</label>
             <div className={styles.options}>
               {educationalStatus.map((item, index) => (
                 <span
                   data-selected={Boolean(profile.education == item)}
-                  onClick={() => setProfile({ ...profile, education: profile.education === item ? '' : item })}
+                  onClick={() =>
+                    setProfile({
+                      ...profile,
+                      education: profile.education === item ? "" : item,
+                    })
+                  }
                   key={index}
                 >
                   <Ln item={item} />
@@ -238,12 +277,17 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
             </div>
           </div>
           <div className={styles.field}>
-            <label>{getText('color', ln)}</label>
+            <label>{getText("color", ln)}</label>
             <div className={styles.options}>
               {skinColors.map((item, index) => (
                 <span
                   data-selected={Boolean(profile.skinColor == item)}
-                  onClick={() => setProfile({ ...profile, skinColor: profile.skinColor === item ? '' : item })}
+                  onClick={() =>
+                    setProfile({
+                      ...profile,
+                      skinColor: profile.skinColor === item ? "" : item,
+                    })
+                  }
                   key={index}
                 >
                   <Ln item={item} />
@@ -281,76 +325,75 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
             </div>
           </div> */}
           <div className={styles.field}>
-            <label>{getText('maritalStatus', ln)}</label>
+            <label>{getText("maritalStatus", ln)}</label>
             <div className={styles.options}>
               {[...maritalStatuses].map((item, index) => (
                 <span
                   data-selected={Boolean(profile.maritalStatus == item)}
                   onClick={() =>
-                    setProfile({ ...profile, maritalStatus: profile.maritalStatus === item ? '' : item })
+                    setProfile({
+                      ...profile,
+                      maritalStatus: profile.maritalStatus === item ? "" : item,
+                    })
                   }
                   key={index}
                 >
-                  <Ln item={item} />{' '}
+                  <Ln item={item} />{" "}
                 </span>
               ))}
             </div>
           </div>
           <div className={styles.field}>
-            <label>
-              {getText('uni', ln)} ({getText('optional', ln)})
-            </label>
-            <select
-              onChange={e =>
-                setProfile({ ...profile, institute: e.target.value })
+            <label htmlFor="profile-institute">{getText("uni", ln)}</label>
+            <input
+              id="profile-institute"
+              type="text"
+              list="profile-institute-options"
+              value={profile.institute || ""}
+              maxLength={150}
+              placeholder={
+                ln === "bn"
+                  ? "প্রতিষ্ঠানের নাম লিখুন বা বেছে নিন"
+                  : "Type or choose an institution"
               }
-            >
-              {['Not Selected', ...institutes].map((item, index) => (
-                <option
-                  value={item}
-                  key={index}
-                  selected={item == profile.institute ? true : false}
-                >
-                  {item}
-                </option>
+              onChange={(event) =>
+                setProfile({ ...profile, institute: event.target.value })
+              }
+            />
+            <datalist id="profile-institute-options">
+              {institutes.map((item) => (
+                <option key={item} value={item} />
               ))}
-            </select>
+            </datalist>
           </div>
           {/* <div className={styles.field}>
             <label>University</label>
             <SearchSelector options={institutes} />
           </div> */}
           <div className={styles.field}>
-            <label>
-              {getText('session', ln)} ({getText('optional', ln)})
-            </label>{' '}
-            <select
-              onChange={e =>
-                setProfile({ ...profile, session: e.target.value })
+            <label htmlFor="profile-session">{getText("session", ln)}</label>
+            <input
+              id="profile-session"
+              type="text"
+              value={profile.session || ""}
+              maxLength={20}
+              placeholder={ln === "bn" ? "যেমন ২০১৯-২০" : "e.g. 2019-20"}
+              onChange={(event) =>
+                setProfile({ ...profile, session: event.target.value })
               }
-            >
-              {['Not Selected', ...sessions].map((item, index) => (
-                <option
-                  value={item}
-                  key={index}
-                  selected={item == profile.session ? true : false}
-                >
-                  {item}
-                </option>
-              ))}
-            </select>
+            />
           </div>
           <div className={styles.field}>
-            <label>{getText('city', ln)} </label>
+            <label>{getText("city", ln)} </label>
             <select
               className={styles.value}
-              onChange={e => setProfile({ ...profile, city: e.target.value })}
+              onChange={(e) => setProfile({ ...profile, city: e.target.value })}
             >
               {[
                 {
-                  division: 'Not Selected'
+                  division: "Not Selected",
                 },
-                ...locationData
+                ...locationData,
               ].map((item, index) => (
                 <option
                   key={index}
@@ -363,14 +406,14 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
             </select>
           </div>
           <div className={styles.field}>
-            <label>{getText('district', ln)}</label>
+            <label>{getText("district", ln)}</label>
             <select
               className={styles.value}
-              onChange={e =>
+              onChange={(e) =>
                 setProfile({ ...profile, district: e.target.value })
               }
             >
-              {[{ district: 'Not Selected' }, ...districts].map(
+              {[{ district: "Not Selected" }, ...districts].map(
                 (item, index) => (
                   <option
                     key={index}
@@ -379,26 +422,26 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
                   >
                     <Ln item={item.district} />
                   </option>
-                )
+                ),
               )}
             </select>
           </div>
           <div className={styles.field}>
-            <label>{getText('upazilla', ln)} </label>
+            <label>{getText("upazilla", ln)} </label>
             <select
               className={styles.value}
-              onChange={e =>
+              onChange={(e) =>
                 setProfile({
                   ...profile,
-                  upazilla: e.target.value
+                  upazilla: e.target.value,
                 })
               }
             >
               <option>
-                <Ln item={'Not Selected'} />
+                <Ln item={"Not Selected"} />
               </option>
               {districts
-                .find(i => i.district == profile.district)
+                .find((i) => i.district == profile.district)
                 ?.upazilla.map((item, index) => (
                   <option
                     key={index}
@@ -411,13 +454,13 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
             </select>
           </div>
         </form>
-        {error && <p style={{ color: 'red', fontSize: '90%' }}>{error}</p>}
+        {error && <p style={{ color: "red", fontSize: "90%" }}>{error}</p>}
         <button type="button" className={styles.save} onClick={() => update()}>
-          {getText('save', ln)}
+          {getText("save", ln)}
         </button>
       </div>
     </>
-  )
-}
+  );
+};
 
-export default Basic
+export default Basic;

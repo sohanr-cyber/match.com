@@ -1,63 +1,84 @@
-import db from '../connection'
-import Education from '../model/Education'
-import User from '../model/User'
-import { validateProfessionCategory } from '@/utility/professions'
+import db from "../connection";
+import Education from "../model/Education";
+import User from "../model/User";
+import { validateProfessionCategory } from "@/utility/professions";
 
 class EducationRepository {
-  async CreateEducation (DataToCreate) {
+  async CreateEducation(DataToCreate) {
     try {
       const instance = new Education({
-        ...DataToCreate
-      })
-      const instanceResult = await instance.save()
-      return instanceResult
+        ...DataToCreate,
+      });
+      const instanceResult = await instance.save();
+      return instanceResult;
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
   }
-  async FindEducationByUserId (userId) {
+  async FindEducationByUserId(userId) {
     try {
-      await db.connect()
-      const existingEducation = await Education.findOne({ user: userId })
-      return existingEducation
+      await db.connect();
+      const existingEducation = await Education.findOne({ user: userId });
+      return existingEducation;
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
   }
 
-  async UpdateEducation (Id, DataToUpdate) {
-    await db.connect()
-    const { profession, professionCategory, user, _id, __v, createdAt, updatedAt, ...educationFields } = DataToUpdate
-    validateProfessionCategory(professionCategory)
-    const occupation = {}
-    if (profession !== undefined) occupation.profession = profession
-    if (professionCategory !== undefined) occupation.professionCategory = professionCategory
+  async UpdateEducation(Id, DataToUpdate) {
+    await db.connect();
+    const {
+      profession,
+      professionCategory,
+      user,
+      _id,
+      __v,
+      createdAt,
+      updatedAt,
+      ...educationFields
+    } = DataToUpdate;
+    validateProfessionCategory(professionCategory);
+    const occupation = {};
+    if (profession !== undefined) occupation.profession = profession;
+    if (professionCategory !== undefined)
+      occupation.professionCategory = professionCategory;
 
-    return User.db.transaction(async session => {
+    for (const field of [
+      "education",
+      "educationType",
+      "institute",
+      "session",
+    ]) {
+      if (Object.prototype.hasOwnProperty.call(educationFields, field))
+        occupation[field] = educationFields[field];
+    }
+    return User.db.transaction(async (session) => {
       if (Object.keys(occupation).length) {
         const result = await User.updateOne(
-          { _id: Id }, { $set: occupation }, { session, runValidators: true }
-        )
-        if (!result.matchedCount) throw new Error('Profile not found')
+          { _id: Id },
+          { $set: occupation },
+          { session, runValidators: true },
+        );
+        if (!result.matchedCount) throw new Error("Profile not found");
       }
       const education = await Education.findOneAndUpdate(
         { user: Id },
         { $set: educationFields },
-        { session, new: true, upsert: true, runValidators: true }
-      )
-      return { ...education.toObject(), ...occupation }
-    })
+        { session, new: true, upsert: true, runValidators: true },
+      );
+      return { ...education.toObject(), ...occupation };
+    });
   }
 
-  async DeleteEducationById (id) {
+  async DeleteEducationById(id) {
     try {
-      await db.connect()
-      const deletedEducation = await Education.deleteOne({ _id: id })
-      return deletedEducation
+      await db.connect();
+      const deletedEducation = await Education.deleteOne({ _id: id });
+      return deletedEducation;
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
   }
 }
 
-export default EducationRepository
+export default EducationRepository;

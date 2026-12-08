@@ -44,6 +44,15 @@ assert.equal(expectation.toObject().professionCategories.length, 2)
 expectation.professionCategories = ['invalid']
 assert.ok(expectation.validateSync())
 
+const Education = loadModel('Education')
+const educationRecord = new Education({ user: new mongoose.Types.ObjectId(), education: 'Bachelors', studyStatus: 'in_progress', subject: 'Computer Science' })
+assert.equal(educationRecord.validateSync(), undefined)
+assert.equal(educationRecord.toObject().studyStatus, 'in_progress')
+educationRecord.studyStatus = 'unknown'
+assert.ok(educationRecord.validateSync())
+const legacyEducation = new Education({ user: new mongoose.Types.ObjectId(), ssc: 'Legacy school details' })
+assert.equal(legacyEducation.validateSync(), undefined)
+
 const compiled = babel.transformSync(fs.readFileSync('components/Profile/Update/ProfessionFields.jsx', 'utf8'), {
   filename: 'ProfessionFields.jsx', presets: ['next/babel'], babelrc: false, configFile: false,
   caller: { name: 'test', supportsStaticESM: false }
@@ -97,6 +106,7 @@ async function verifyEducationSave () {
   })
   assert.equal(userUpdate.professionCategory, 'government')
   assert.equal(userUpdate.profession, 'Teacher')
+  assert.equal(userUpdate.education, 'Bachelors')
   assert.equal(educationUpdate.changes.professionCategory, undefined)
   assert.equal(educationUpdate.changes.profession, undefined)
   assert.equal(educationUpdate.options.upsert, true)
