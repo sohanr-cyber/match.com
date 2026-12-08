@@ -182,9 +182,6 @@
   .heroCopy h1 {
     font-size: 39px;
   }
-  .heroCopy h1 br:nth-child(2) {
-    display: none;
-  }
   .heroDescription {
     font-size: 15px;
     margin: 18px 0;
