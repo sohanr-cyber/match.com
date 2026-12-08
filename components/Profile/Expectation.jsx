@@ -1,3 +1,4 @@
+import FieldIcon from './FieldIcon'
 import SectionIcon from '@mui/icons-material/FavoriteBorderRounded'
 import { professionCategoryLabel } from '@/utility/professions'
 import React, { useState } from 'react'
@@ -43,7 +44,7 @@ const Expectation = ({ expectation, ln, myProfile }) => {
       {open && (
         <div className={styles.details}>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('minAge', ln)} : </div>
+            <div className={styles.key}><FieldIcon field="minAge" />{getText('minAge', ln)} : </div>
             <div className={styles.value}>
               {profileExpectation.minAge
                 ? englishToBangla(profileExpectation.minAge)
@@ -51,7 +52,7 @@ const Expectation = ({ expectation, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('maxAge', ln)} : </div>
+            <div className={styles.key}><FieldIcon field="maxAge" />{getText('maxAge', ln)} : </div>
             <div className={styles.value}>
               {profileExpectation.maxAge
                 ? englishToBangla(profileExpectation.maxAge)
@@ -59,7 +60,7 @@ const Expectation = ({ expectation, ln, myProfile }) => {
             </div>{' '}
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('minHeight', ln)} : </div>
+            <div className={styles.key}><FieldIcon field="minHeight" />{getText('minHeight', ln)} : </div>
             <div className={styles.value}>
               {profileExpectation.minHeight
                 ? heightToFeet(profileExpectation.minHeight, ln)
@@ -67,7 +68,7 @@ const Expectation = ({ expectation, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('maxHeight', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="maxHeight" />{getText('maxHeight', ln)}: </div>
             <div className={styles.value}>
               {profileExpectation.maxHeight
                 ? heightToFeet(profileExpectation.maxHeight, ln)
@@ -75,11 +76,11 @@ const Expectation = ({ expectation, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('city', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="city" />{getText('city', ln)}: </div>
             <div className={styles.value}> any </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('color', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="color" />{getText('color', ln)}: </div>
             <div className={styles.value}>
               {' '}
               {['white', 'brown'].map((i, index) => (
@@ -90,7 +91,7 @@ const Expectation = ({ expectation, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('education', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="education" /> {getText('education', ln)}: </div>
             <div className={styles.value}>
               {educations.map((item, index) => (
                 <span key={index}>
@@ -100,7 +101,7 @@ const Expectation = ({ expectation, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('ocupation', ln)} </div>
+            <div className={styles.key}><FieldIcon field="ocupation" /> {getText('ocupation', ln)} </div>
             <div className={styles.value}>
               {' '}
               {(profileExpectation.professionCategories || []).map(item => <span key={item}>{professionCategoryLabel(item, ln)} &nbsp;</span>)}
@@ -111,13 +112,13 @@ const Expectation = ({ expectation, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('pr', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="pr" /> {getText('pr', ln)}: </div>
             <div className={styles.value}>
               {profileExpectation.description || '_____'}
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('moreE', ln)} </div>
+            <div className={styles.key}><FieldIcon field="moreE" /> {getText('moreE', ln)} </div>
             <div className={styles.value}>{profileExpectation.more || '_____'}</div>
           </div>
         </div>

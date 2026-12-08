@@ -1,3 +1,4 @@
+import FieldIcon from './FieldIcon'
 import SectionIcon from '@mui/icons-material/MoreHorizRounded'
 import React, { useState } from 'react'
 import styles from '../../styles/Profile/Personal.module.css'
@@ -33,7 +34,7 @@ const Others = ({ data, ln, myProfile }) => {
       {open && (
         <div className={styles.details}>
           <div className={styles.flex}>
-            <div className={styles.key}>
+            <div className={styles.key}><FieldIcon field="InterestedInDivorced" />
               {getText('InterestedInDivorced', ln)}
             </div>
             <div className={styles.value}>
@@ -43,7 +44,7 @@ const Others = ({ data, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>
+            <div className={styles.key}><FieldIcon field="InterestedInDivorcedChild" />
               {getText('InterestedInDivorcedChild', ln)}
             </div>
             <div className={styles.value}>
@@ -54,7 +55,7 @@ const Others = ({ data, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('student', ln)}</div>
+            <div className={styles.key}><FieldIcon field="student" />{getText('student', ln)}</div>
             <div className={styles.value}>
               {data?.categories?.find(i => i == 'Student')
                 ? getText('yes', ln)
@@ -62,7 +63,7 @@ const Others = ({ data, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('studentWithJob', ln)}</div>
+            <div className={styles.key}><FieldIcon field="studentWithJob" /> {getText('studentWithJob', ln)}</div>
             <div className={styles.value}>
               {' '}
               {data?.categories?.find(i => i == 'StudentWithJob')
@@ -71,7 +72,7 @@ const Others = ({ data, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('polynomy', ln)}</div>
+            <div className={styles.key}><FieldIcon field="polynomy" /> {getText('polynomy', ln)}</div>
             <div className={styles.value}>
               {data?.categories?.find(i => i == 'SecondWife')
                 ? getText('yes', ln)
@@ -81,6 +82,7 @@ const Others = ({ data, ln, myProfile }) => {
 
           <div className={styles.flex}>
             <div className={styles.key}>
+              <FieldIcon field='interestedInEmigrant' />
               {' '}
               {getText('interestedInEmigrant', ln)}
             </div>
@@ -92,7 +94,7 @@ const Others = ({ data, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('emigrant', ln)}</div>
+            <div className={styles.key}><FieldIcon field="emigrant" /> {getText('emigrant', ln)}</div>
             <div className={styles.value}>
               {data?.categories?.find(i => i == 'Emigrant')
                 ? getText('yes', ln)
@@ -100,7 +102,7 @@ const Others = ({ data, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('orphan', ln)}</div>
+            <div className={styles.key}><FieldIcon field="orphan" /> {getText('orphan', ln)}</div>
             <div className={styles.value}>
               {data?.categories?.find(i => i == 'Orphan')
                 ? getText('yes', ln)
@@ -108,7 +110,7 @@ const Others = ({ data, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('autism', ln)}</div>
+            <div className={styles.key}><FieldIcon field="autism" /> {getText('autism', ln)}</div>
             <div className={styles.value}>
               {data?.categories?.find(i => i == 'Autism')
                 ? getText('yes', ln)
@@ -116,7 +118,7 @@ const Others = ({ data, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('nulliparous', ln)}</div>
+            <div className={styles.key}><FieldIcon field="nulliparous" /> {getText('nulliparous', ln)}</div>
             <div className={styles.value}>
               {data?.categories?.find(i => i == 'Nulliparous')
                 ? getText('yes', ln)
@@ -124,7 +126,7 @@ const Others = ({ data, ln, myProfile }) => {
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('newMuslim', ln)}</div>
+            <div className={styles.key}><FieldIcon field="newMuslim" /> {getText('newMuslim', ln)}</div>
             <div className={styles.value}>
               {data?.categories?.find(i => i == 'NewMuslim')
                 ? getText('yes', ln)

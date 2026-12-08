@@ -1,3 +1,4 @@
+import FieldIcon from './FieldIcon'
 import SectionIcon from '@mui/icons-material/AutoStoriesRounded'
 import React, { useState } from 'react'
 import styles from '../../styles/Profile/Personal.module.css'
@@ -42,70 +43,70 @@ const Piety = ({ religion, ln, user, myProfile }) => {
       {open && (
         <div className={styles.details}>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('prayer', ln)} </div>
+            <div className={styles.key}><FieldIcon field="prayer" /> {getText('prayer', ln)} </div>
             <div className={styles.value}>{religion?.prayer || '_____'}</div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('missing', ln)} </div>
+            <div className={styles.key}><FieldIcon field="missing" />{getText('missing', ln)} </div>
             <div className={styles.value}>
               {religion?.missingPrayer || '_____'}{' '}
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('outfit', ln)}</div>
+            <div className={styles.key}><FieldIcon field="outfit" />{getText('outfit', ln)}</div>
             <div className={styles.value}>{religion?.outfit || '_____'}</div>
           </div>
           {user.gender == 'Male' && (
             <div className={styles.flex}>
-              <div className={styles.key}>{getText('beard', ln)}</div>
+              <div className={styles.key}><FieldIcon field="beard" />{getText('beard', ln)}</div>
               <div className={styles.value}>{religion?.beard || '_____'}</div>
             </div>
           )}
 
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('quran', ln)} </div>
+            <div className={styles.key}><FieldIcon field="quran" />{getText('quran', ln)} </div>
             <div className={styles.value}>
               {religion?.quranRecitation || '_____'}{' '}
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('books', ln)} </div>
+            <div className={styles.key}><FieldIcon field="books" />{getText('books', ln)} </div>
             <div className={styles.value}>{religion?.books || '_____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('scholars', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="scholars" />{getText('scholars', ln)}: </div>
             <div className={styles.value}>{religion?.scholars || '_____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('habit', ln)} </div>
-            <div className={styles.value}>{religion?.scholars || '_____'} </div>
+            <div className={styles.key}><FieldIcon field="habit" />{getText('habit', ln)} </div>
+            <div className={styles.value}>{religion?.badHabit || '_____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('mahram', ln)} </div>
+            <div className={styles.key}><FieldIcon field="mahram" />{getText('mahram', ln)} </div>
             <div className={styles.value}>{religion?.mahram || '_____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('mahr', ln)}</div>
+            <div className={styles.key}><FieldIcon field="mahr" />{getText('mahr', ln)}</div>
             <div className={styles.value}>{religion?.mahr || '_____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('dowry', ln)}</div>
+            <div className={styles.key}><FieldIcon field="dowry" />{getText('dowry', ln)}</div>
             <div className={styles.value}>{religion?.dowry || '_____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('sunnah', ln)}</div>
+            <div className={styles.key}><FieldIcon field="sunnah" />{getText('sunnah', ln)}</div>
             <div className={styles.value}>{religion?.sunnah || '_____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('good', ln)} </div>
+            <div className={styles.key}><FieldIcon field="good" /> {getText('good', ln)} </div>
             <div className={styles.value}>{religion?.piety || '_____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('deeds', ln)}: </div>
-            <div className={styles.value}>{religion?.deeds || '_____'} </div>
+            <div className={styles.key}><FieldIcon field="deeds" />{getText('deeds', ln)}: </div>
+            <div className={styles.value}>{religion?.regularDeeds || '_____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('interest', ln)}</div>
+            <div className={styles.key}><FieldIcon field="interest" />{getText('interest', ln)}</div>
             <div className={styles.value}>{religion?.interest || '_____'} </div>
           </div>
         </div>

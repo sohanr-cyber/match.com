@@ -41,3 +41,6 @@
 .wrapper .details .flex { padding: 8px 10px; }
 .qualification { padding: 11px; gap: 7px; }
 @media (max-width: 570px) { .wrapper .heading { min-height: 54px; padding: 9px 12px; } .wrapper .details { padding: 10px; } .wrapper .details .flex { padding: 8px; } }
+
+.wrapper .details .key{display:flex;align-items:flex-start;gap:6px}
+.wrapper .details .key :global(.profile-field-icon){flex:none;width:15px;height:15px;color:#198269;margin-top:1px}

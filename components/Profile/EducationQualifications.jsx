@@ -1,3 +1,4 @@
+import FieldIcon from './FieldIcon'
 import React from 'react';
 import {
   getEducationEntries, educationLevelLabel, educationTypeLabel, getEducationLevel,
@@ -27,7 +28,7 @@ export default function EducationQualifications({ education, profile, ln }) {
       return <section key={index} className={styles.qualification}>
         <h3>{educationLevelLabel(entry, ln) || (bn ? 'শিক্ষা' : 'Education')}</h3>
         {fields.filter(([, value]) => value).map(([label, value]) => <div className={styles.flex} key={label}>
-          <div className={styles.key}>{label}</div><div className={styles.value}>{value}</div>
+          <div className={styles.key}><FieldIcon field={label} />{label}</div><div className={styles.value}>{value}</div>
         </div>)}
       </section>;
     })}

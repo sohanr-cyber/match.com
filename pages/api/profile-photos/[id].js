@@ -11,7 +11,7 @@ import { connectedProposalStatuses } from '@/utility/proposal-timeline'
 import { isValidObjectId } from '@/utility/helper'
 import { isAuth } from '@/utils'
 
-export const config = { api: { bodyParser: { sizeLimit: '3mb' } } }
+export const config = { api: { bodyParser: { sizeLimit: '5mb' } } }
 const handler = nextConnect()
 
 async function getTarget (id) {
@@ -40,7 +40,9 @@ handler.get(async (req, res) => {
     }
     if (!viewer || !isValidObjectId(String(viewer))) return res.status(403).json({ error: 'Not authorized' })
     const own = String(viewer) === String(target._id)
-    const connected = own || await Proposal.exists({
+    const viewerAccount = own ? null : await User.findById(viewer).select('role').lean()
+    const admin = viewerAccount?.role === 'admin'
+    const connected = own || admin || await Proposal.exists({
       status: { $in: connectedProposalStatuses },
       $or: [{ sender: viewer, reciever: target._id }, { sender: target._id, reciever: viewer }]
     })
@@ -81,14 +83,14 @@ handler.post(async (req, res) => {
     if (!target) return res.status(404).json({ error: 'Profile not found' })
     if (String(target._id) !== String(req.user._id)) return res.status(403).json({ error: 'Not authorized' })
     const image = req.body?.image
-    if (typeof image !== 'string' || image.length > 1500000) return res.status(400).json({ error: 'Invalid image' })
+    if (typeof image !== 'string' || image.length > 4200000) return res.status(400).json({ error: 'Invalid image' })
     const match = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(image)
     if (!match) return res.status(400).json({ error: 'Invalid image' })
     const bytes = Buffer.from(match[2], 'base64')
     const jpeg = bytes.length > 3 && bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255
     const png = bytes.length > 8 && bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))
     const webp = bytes.length > 12 && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP'
-    if (!bytes.length || bytes.length > 1048576 || !({ jpeg, png, webp })[match[1]]) return res.status(400).json({ error: 'Invalid image' })
+    if (!bytes.length || bytes.length > 3 * 1024 * 1024 || !({ jpeg, png, webp })[match[1]]) return res.status(400).json({ error: 'Invalid image' })
     cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME, api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET, secure: true })
     await ProfilePhotos.updateOne({ user: target._id }, { $setOnInsert: { user: target._id, photos: [] } }, { upsert: true })
     uploaded = await cloudinary.uploader.upload(image, { resource_type: 'image', type: 'authenticated', folder: 'profile-photos' })
@@ -120,6 +122,7 @@ handler.delete(async (req, res) => {
     const existing = await ProfilePhotos.findOne({ user: target._id })
     const photo = existing?.photos.id(req.query.photo)
     if (photo?.publicId) {
+      cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME, api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET, secure: true })
       const result = await cloudinary.uploader.destroy(photo.publicId, { resource_type: 'image', type: 'authenticated' })
       if (!['ok', 'not found'].includes(result.result)) return res.status(502).json({ error: 'Could not remove photo' })
     }

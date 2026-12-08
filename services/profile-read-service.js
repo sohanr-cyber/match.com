@@ -20,7 +20,11 @@ export async function readProfile ({ id, viewerId, update }) {
 
   const userId = user._id
   const ownProfile = Boolean(viewerId && String(userId) === String(viewerId))
-  const connected = !ownProfile && viewerId
+  const viewerAccount = !ownProfile && viewerId && isValidObjectId(String(viewerId))
+    ? await User.findById(viewerId).select('role').lean()
+    : null
+  const admin = viewerAccount?.role === 'admin'
+  const connected = !ownProfile && !admin && viewerId
     ? Boolean(await Proposal.exists({
         status: { $in: connectedProposalStatuses },
         $or: [
@@ -45,7 +49,7 @@ export async function readProfile ({ id, viewerId, update }) {
     education.professionCategory = user.professionCategory
   }
 
-  if (!ownProfile) {
+  if (!ownProfile && !admin) {
     if (!connected) user.name = '*****'
     delete user.email
     delete user.phone

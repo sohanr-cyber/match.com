@@ -1,3 +1,4 @@
+import FieldIcon from './FieldIcon'
 import SectionIcon from '@mui/icons-material/FamilyRestroomRounded'
 import React, { useState } from 'react'
 import styles from '../../styles/Profile/Personal.module.css'
@@ -55,7 +56,7 @@ const Family = ({ family = {}, ln, myProfile }) => {
       {open && <div className={styles.details}>
         {rows.filter(([, , value]) => value !== undefined && value !== null && String(value).trim() !== '').map(([key, label, value]) => (
           <div className={styles.flex} key={key}>
-            <div className={styles.key}>{label}</div>
+            <div className={styles.key}><FieldIcon field={key} />{label}</div>
             <div className={`${styles.value} ${styles.familyText}`}>{value}</div>
           </div>
         ))}

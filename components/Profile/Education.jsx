@@ -1,3 +1,4 @@
+import FieldIcon from './FieldIcon'
 import SectionIcon from '@mui/icons-material/SchoolRounded'
 import { professionCategoryLabel } from "@/utility/professions";
 import EducationQualifications from "./EducationQualifications";
@@ -44,7 +45,7 @@ const Ecucation = ({ education, ln, profile, myProfile }) => {
         <div className={styles.details}>
           <EducationQualifications education={education || {}} profile={profile} ln={ln} />
           <div className={styles.flex}>
-            <div className={styles.key}>{getText("ocupation", ln)} </div>
+            <div className={styles.key}><FieldIcon field="ocupation" />{getText("ocupation", ln)} </div>
             <div className={styles.value}>
               {professionCategoryLabel(profile?.professionCategory, ln)}
               {profile?.professionCategory && profile?.profession ? " · " : ""}
@@ -59,7 +60,7 @@ const Ecucation = ({ education, ln, profile, myProfile }) => {
           </div>
           {(education?.additionalCareers || []).map((career, index) => (
             <div className={styles.flex} key={career._id || index}>
-              <div className={styles.key}>{ln === 'bn' ? 'অতিরিক্ত কর্মজীবন' : 'Additional career'}</div>
+              <div className={styles.key}><FieldIcon field='career' />{ln === 'bn' ? 'অতিরিক্ত কর্মজীবন' : 'Additional career'}</div>
               <div className={styles.value}>
                 {professionCategoryLabel(career.professionCategory, ln)}
                 {career.professionCategory && career.profession ? ' · ' : ''}
@@ -68,33 +69,33 @@ const Ecucation = ({ education, ln, profile, myProfile }) => {
             </div>
           ))}
           <div className={styles.flex}>
-            <div className={styles.key}>{getText("income", ln)}</div>
+            <div className={styles.key}><FieldIcon field="income" />{getText("income", ln)}</div>
             <div className={styles.value}> {education?.income ?? "_____"} </div>
           </div>
 
           <div className={styles.flex}>
-            <div className={styles.key}>{getText("skills", ln)} </div>
+            <div className={styles.key}><FieldIcon field="skills" />{getText("skills", ln)} </div>
             <div className={styles.value}> {education?.skills || "_____"} </div>
           </div>
           {education?.ssc && <div className={styles.flex}>
-            <div className={styles.key}>{getText("ssc", ln)}</div>
+            <div className={styles.key}><FieldIcon field="ssc" />{getText("ssc", ln)}</div>
             <div className={styles.value}>{education.ssc}</div>
           </div>}
           {education?.hsc && <div className={styles.flex}>
-            <div className={styles.key}>{getText("hsc", ln)}</div>
+            <div className={styles.key}><FieldIcon field="hsc" />{getText("hsc", ln)}</div>
             <div className={styles.value}>{education.hsc}</div>
           </div>}
 
           {education?.hons && (
             <div className={styles.flex}>
-              <div className={styles.key}>{getText("hons", ln)}: </div>
+              <div className={styles.key}><FieldIcon field="hons" />{getText("hons", ln)}: </div>
               <div className={styles.value}>{education?.hons || "_____"}</div>
             </div>
           )}
 
           {education?.masters && (
             <div className={styles.flex}>
-              <div className={styles.key}>{getText("master", ln)} </div>
+              <div className={styles.key}><FieldIcon field="master" />{getText("master", ln)} </div>
               <div className={styles.value}>
                 {education?.masters || "_____"}
               </div>
@@ -105,13 +106,13 @@ const Ecucation = ({ education, ln, profile, myProfile }) => {
             <>
               {" "}
               <div className={styles.flex}>
-                <div className={styles.key}>{getText("jobAfter", ln)} </div>
+                <div className={styles.key}><FieldIcon field="jobAfter" />{getText("jobAfter", ln)} </div>
                 <div className={styles.value}>
                   {education?.jobAfter || "_____"}
                 </div>
               </div>
               <div className={styles.flex}>
-                <div className={styles.key}>{getText("studyAfter", ln)} </div>
+                <div className={styles.key}><FieldIcon field="studyAfter" />{getText("studyAfter", ln)} </div>
                 <div className={styles.value}>
                   {education?.studyAfter || "_____"}
                 </div>
@@ -120,7 +121,7 @@ const Ecucation = ({ education, ln, profile, myProfile }) => {
           )}
 
           <div className={styles.flex}>
-            <div className={styles.key}>{getText("moreEC", ln)} </div>
+            <div className={styles.key}><FieldIcon field="moreEC" />{getText("moreEC", ln)} </div>
             <div className={styles.value}>{education?.more || "_____"}</div>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import FieldIcon from './FieldIcon'
 import SectionIcon from '@mui/icons-material/AccessibilityNewRounded'
 import React, { useEffect, useState } from 'react'
 import styles from '../../styles/Profile/Personal.module.css'
@@ -44,31 +45,31 @@ const Physical = ({ physical, ln, myProfile }) => {
       {open && (
         <div className={styles.details}>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('height', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="height" /> {getText('height', ln)}: </div>
             <div className={styles.value}>
               {physical?.height ? heightToFeet(physical.height, ln) : '_____'}{' '}
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('weight', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="weight" /> {getText('weight', ln)}: </div>
             <div className={styles.value}>{physical?.mass || '_____'} KG </div>
           </div>
           {/* <div className={styles.flex}>
-            <div className={styles.key}> {getText('hair', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="hair" /> {getText('hair', ln)}: </div>
             <div className={styles.value}>{physical?.hair || '_____'} </div>
           </div> */}
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('color', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="color" /> {getText('color', ln)}: </div>
             <div className={styles.value}>
               {physical?.skinColor || '_____'}{' '}
             </div>
           </div>
           {/* <div className={styles.flex}>
-            <div className={styles.key}> {getText('body', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="body" /> {getText('body', ln)}: </div>
             <div className={styles.value}>{physical?.bodyType || '_____'} </div>
           </div> */}
           <div className={styles.flex}>
-            <div className={styles.key}> {getText('blood', ln)}: </div>
+            <div className={styles.key}><FieldIcon field="blood" /> {getText('blood', ln)}: </div>
             <div className={styles.value}>{physical?.blood || '_____'} </div>
           </div>
         </div>

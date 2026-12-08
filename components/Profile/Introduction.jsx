@@ -13,12 +13,22 @@ import { getText } from '@/Translation/profile'
 import Ln from '../utils/Ln'
 import EditNoteIcon from '@mui/icons-material/EditNote'
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded'
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined'
+import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded'
+import WcRoundedIcon from '@mui/icons-material/WcRounded'
+import CakeOutlinedIcon from '@mui/icons-material/CakeOutlined'
+import StraightenRoundedIcon from '@mui/icons-material/StraightenRounded'
+import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined'
+import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined'
+import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded'
 import { showSnackBar } from '@/redux/notistackSlice'
 const Introduction = ({ data: profile, ln }) => {
   const router = useRouter()
   const userInfo = useSelector(state => state.user.userInfo)
   const [isClient, setIsClient] = useState(false)
   const dispatch = useDispatch()
+  const locationParts = [profile?.upazilla, profile?.district, profile?.city]
+    .filter(value => value && value !== 'Not Selected')
   const [saverIds, setSaverIds] = useState(profile?.saverIds)
 
   useEffect(() => {
@@ -122,7 +132,7 @@ const Introduction = ({ data: profile, ln }) => {
         <div className={styles.right}>
           <div className={styles.top}>
             <div className={styles.meta}>
-              <div className={styles.id}>ID {profile?.profileId || profile?._id}</div>
+              <div className={styles.id}><span className={styles.idLabel}>{ln === 'bn' ? 'প্রোফাইল আইডি' : 'PROFILE ID'}</span><strong>{profile?.profileId || profile?._id}</strong></div>
               {profile?.isVerified && (
                 <span className={styles.verified}>
                   <VerifiedRoundedIcon /> {ln === 'bn' ? 'যাচাইকৃত' : 'Verified'}
@@ -156,30 +166,30 @@ const Introduction = ({ data: profile, ln }) => {
           </div>
           <div className={styles.summaryGrid}>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('name', ln)}</div>
+            <div className={styles.key}><PersonOutlineRoundedIcon aria-hidden='true' />{getText('name', ln)}</div>
             <div className={styles.value}>{profile?.name || '_____'}</div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('gender', ln)}</div>
+            <div className={styles.key}><WcRoundedIcon aria-hidden='true' />{getText('gender', ln)}</div>
             <div className={styles.value}>
               {' '}
               <Ln item={profile?.gender || '_____'} />{' '}
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('age', ln)}</div>
+            <div className={styles.key}><CakeOutlinedIcon aria-hidden='true' />{getText('age', ln)}</div>
             <div className={styles.value}>
               {profile?.bornAt ? calculateAge(profile?.bornAt, ln) : '_____'}
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('height', ln)}</div>
+            <div className={styles.key}><StraightenRoundedIcon aria-hidden='true' />{getText('height', ln)}</div>
             <div className={styles.value}>
               {profile?.height ? heightToFeet(profile.height, ln) : '_____'}{' '}
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('color', ln)}</div>
+            <div className={styles.key}><PaletteOutlinedIcon aria-hidden='true' />{getText('color', ln)}</div>
             <div className={styles.value}>
               <Ln item={profile?.skinColor || '_____'} />{' '}
             </div>
@@ -191,23 +201,22 @@ const Introduction = ({ data: profile, ln }) => {
             </div>
           </div> */}
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('educationType', ln)}</div>
+            <div className={styles.key}><SchoolOutlinedIcon aria-hidden='true' />{getText('educationType', ln)}</div>
             <div className={styles.value}>
               <Ln item={profile?.educationType || '_____'} />
             </div>
           </div>
-          <div className={styles.flex}>
-            <div className={styles.key}>{getText('ocupation', ln)}</div>
+          <div className={`${styles.flex} ${styles.professionRow}`}>
+            <div className={styles.key}><WorkOutlineRoundedIcon aria-hidden='true' />{getText('ocupation', ln)}</div>
             <div className={styles.value}>
               {professionCategoryLabel(profile?.professionCategory, ln)}{profile?.professionCategory && profile?.profession ? ' · ' : ''}<Ln item={profile?.profession || (profile?.professionCategory ? '' : '_____')} />
             </div>
           </div>
-          <div className={styles.flex}>
+          <div className={`${styles.flex} ${styles.locationRow}`}>
             <div className={styles.key}>{getText('location', ln)}</div>
-            <div className={styles.value}>
-              <Ln item={profile?.city || '_____'} /> ||
-              <Ln item={profile?.district || '_____'} /> ||{' '}
-              <Ln item={profile?.upazilla || '_____'} />
+            <div className={`${styles.value} ${styles.locationValue}`}>
+              <PlaceOutlinedIcon aria-hidden='true' fontSize='small' />
+              <span>{locationParts.length ? locationParts.map((value, index) => <React.Fragment key={`${value}-${index}`}><Ln item={value} />{index < locationParts.length - 1 ? ', ' : ''}</React.Fragment>) : (ln === 'bn' ? 'অবস্থান দেওয়া হয়নি' : 'Location not provided')}</span>
             </div>
           </div>
           {/* <div className={styles.flex}>

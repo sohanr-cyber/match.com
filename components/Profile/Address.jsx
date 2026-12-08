@@ -1,3 +1,4 @@
+import FieldIcon from './FieldIcon'
 import SectionIcon from '@mui/icons-material/PlaceRounded'
 import React, { useState } from 'react'
 import styles from '../../styles/Profile/Personal.module.css'
@@ -37,39 +38,39 @@ const Address = ({ address, ln, myProfile }) => {
       {open && (
         <div className={styles.details}>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('city', ln)} : </div>
+            <div className={styles.key}><FieldIcon field="city" />{getText('city', ln)} : </div>
             <div className={styles.value}>
               <Ln item={address?.city || '____'} />{' '}
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('district', ln)} : </div>
+            <div className={styles.key}><FieldIcon field="district" />{getText('district', ln)} : </div>
             <div className={styles.value}>
               {' '}
               <Ln item={address?.district || '____'} />{' '}
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('upazilla', ln)} : </div>
+            <div className={styles.key}><FieldIcon field="upazilla" />{getText('upazilla', ln)} : </div>
             <div className={styles.value}>
               {' '}
               <Ln item={address?.upazilla || '____'} />{' '}
             </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('location', ln)} : </div>
+            <div className={styles.key}><FieldIcon field="location" />{getText('location', ln)} : </div>
             <div className={styles.value}> {address?.location || '____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('email', ln)} : </div>
+            <div className={styles.key}><FieldIcon field="email" />{getText('email', ln)} : </div>
             <div className={styles.email}> {address?.email || '____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('phone', ln)} : </div>
+            <div className={styles.key}><FieldIcon field="phone" />{getText('phone', ln)} : </div>
             <div className={styles.phone}> {address?.phone || '____'} </div>
           </div>
           <div className={styles.flex}>
-            <div className={styles.key}>{getText('phone2', ln)} : </div>
+            <div className={styles.key}><FieldIcon field="phone2" />{getText('phone2', ln)} : </div>
             <div className={styles.phone1}> {address?.phone2 || '____'} </div>
           </div>
         </div>
