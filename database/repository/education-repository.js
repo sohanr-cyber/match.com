@@ -27,7 +27,7 @@ class EducationRepository {
 
   async UpdateEducation (Id, DataToUpdate) {
     await db.connect()
-    const { profession, professionCategory, ...educationFields } = DataToUpdate
+    const { profession, professionCategory, user, _id, __v, createdAt, updatedAt, ...educationFields } = DataToUpdate
     validateProfessionCategory(professionCategory)
     const occupation = {}
     if (profession !== undefined) occupation.profession = profession

@@ -77,7 +77,7 @@ const Profile = ({ data = emptyData, locationData = divisions, dataError = false
 export async function getServerSideProps (context) {
   const query = context.query || {}
   const keys = [
-    'gender', 'maritalStatuses', 'city', 'district', 'upazilla', 'professions',
+    'gender', 'maritalStatuses', 'city', 'district', 'upazilla', 'professions', 'professionCategories',
     'feetFrom', 'inchesFrom', 'feetTo', 'inchesTo', 'educationTypes',
     'universityNames', 'educationalStatuses', 'bornAtFrom', 'bornAtTo',
     'categories', 'page', 'skinColors'

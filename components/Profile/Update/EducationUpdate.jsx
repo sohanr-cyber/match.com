@@ -25,7 +25,7 @@ import { isEducationValid } from '@/utility/validator'
 import { routes } from '@/utility/data'
 
 const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
-  const [education, setEducation] = useProfileSection({ ...data, profession: profile.profession || data.profession || '', professionCategory: getProfessionCategory(profile) }, onChange)
+  const [education, setEducation] = useProfileSection({ ...data, profession: profile.professionCategory ? profile.profession || '' : profile.profession || data.profession || '', professionCategory: getProfessionCategory(profile) }, onChange)
   const dispatch = useDispatch()
   const router = useRouter()
   const userInfo = useSelector(state => state.user.userInfo)

@@ -144,7 +144,7 @@ export async function getServerSideProps (context) {
     Promise.resolve(section === 'basic' || section === 'address' ? divisions.data : [])
   ])
   const sections = Object.fromEntries(sectionRecords.map(([key, value]) => [key, value || {}]))
-  sections.education.profession = user.profession || sections.education.profession
+  sections.education.profession = user.professionCategory ? user.profession || '' : user.profession || sections.education.profession
   sections.education.professionCategory = user.professionCategory
 
   return {

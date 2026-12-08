@@ -105,3 +105,21 @@ async function verifyEducationSave () {
   console.log('Passed education editor saving the canonical occupation and category, including missing legacy education sections.')
 }
 verifyEducationSave().catch(error => { console.error(error); process.exitCode = 1 })
+
+async function verifySearchForwarding () {
+  let requestedUrl
+  const sandbox = vm.createContext({
+    URLSearchParams,
+    BASE_URL: 'https://example.test',
+    divisions: {},
+    axios: { get: async url => { requestedUrl = url; return { data: { users: [] } } } }
+  })
+  const text = fs.readFileSync('pages/profile/index.js', 'utf8')
+  const start = text.indexOf('export async function getServerSideProps')
+  const end = text.indexOf('export default Profile', start)
+  vm.runInContext(text.slice(start, end).replace('export async', 'async'), sandbox)
+  await sandbox.getServerSideProps({ query: { professionCategories: 'government,private' } })
+  assert.equal(new URL(requestedUrl).searchParams.get('professionCategories'), 'government,private')
+  console.log('Passed category filters forwarded from the profile results page to the API.')
+}
+verifySearchForwarding().catch(error => { console.error(error); process.exitCode = 1 })

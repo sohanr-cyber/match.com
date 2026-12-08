@@ -41,7 +41,7 @@ export async function readProfile ({ id, viewerId, update }) {
   const [family, address, religion, physical, education, expectation] = await Promise.all(Object.values(sections))
 
   if (education) {
-    education.profession = user.profession || education.profession
+    education.profession = user.professionCategory ? user.profession || '' : user.profession || education.profession
     education.professionCategory = user.professionCategory
   }
 
