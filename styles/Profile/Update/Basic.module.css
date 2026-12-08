@@ -47,3 +47,16 @@
 .field select:disabled{color:#82968a;cursor:not-allowed}
 .educationLink{grid-column:1/-1;padding:12px 14px;border:1px solid #dbe8dd;border-radius:10px;color:#166d50;font-size:13px}
 @media(max-width:680px){.educationEntry{padding:14px}.educationGrid{grid-template-columns:1fr;gap:16px}}
+
+/* A compact layout for the education and career section only. */
+.wrapper form.careerForm{align-items:start;gap:16px 20px;padding:20px 24px 16px}
+.careerForm .educationEntries{gap:10px}
+.careerForm .educationEntry{padding:14px 16px 16px;border-color:#dce9e1;background:#fbfdfb}
+.careerForm .educationEntry legend{color:#166748}
+.careerForm .educationGrid{align-items:start;gap:14px 18px}
+.careerForm .educationActions{margin-bottom:10px}
+.careerForm .addEducation{justify-self:start;min-height:40px;padding:8px 14px}
+.careerForm .professionHelp{margin:0}
+.careerForm .careerFullWidth{grid-column:1/-1}
+.careerForm textarea{min-height:76px}
+@media(max-width:680px){.wrapper form.careerForm{padding:16px;gap:14px}.careerForm .educationEntry{padding:12px}.careerForm .educationGrid{gap:12px}.careerForm .addEducation{justify-self:stretch}}
