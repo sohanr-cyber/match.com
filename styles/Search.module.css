@@ -1,19 +1,187 @@
-.wrapper { position: fixed; z-index: 20; inset: 0 auto 0 0; width: min(380px,92vw); max-height: 100dvh; overflow-y: auto; border-right: 1px solid rgba(255,255,255,.8); background: rgba(250,254,252,.91); color: #264b45; box-shadow: 18px 0 55px rgba(4,72,55,.16); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
-.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid rgba(0,128,0,.1); background: rgba(255,255,255,.78); color: #183f38; font-family: var(--font-display); font-size: 20px; font-weight: 600; backdrop-filter: blur(15px); }
-.top .close { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(0,128,0,.16); border-radius: 10px; background: rgba(0,183,255,.08); color: #087247; font-family: var(--font-body); font-size: 15px; cursor: pointer; }
-.heading { display: flex; align-items: center; justify-content: space-between; margin: 12px 12px 0; padding: 12px 14px; border: 1px solid rgba(0,128,0,.09); border-radius: 12px; background: rgba(255,255,255,.57); color: #294b44; font-size: 13px; font-weight: 700; }
-.togle { min-width: 25px; padding: 2px 6px; border: 1px solid rgba(0,183,255,.25); border-radius: 7px; background: rgba(0,183,255,.09); color: #008000; text-align: center; cursor: pointer; }
-.options { padding: 10px 18px 16px; }
-.flex { display: flex; align-items: center; gap: 10px; margin: 7px 0; }
-.flex input, .flex label { margin: 3px 0; padding: 8px; border: 1px solid rgba(0,128,0,.13); border-radius: 8px; }
-.flex input { width: 100%; max-width: 100px; background: rgba(255,255,255,.72); }
-.flex input[type="checkbox"] { width: 17px; height: 17px; flex: none; accent-color: #166d50; }
-.icon { display: flex; align-items: center; color: #008000; cursor: pointer; }
-.value { color: #526d68; font-size: 13px; }
-.options .apply { margin-top: 12px; padding: 10px 12px; border-radius: 9px; background: var(--btn); color: #fff; text-align: center; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: var(--btn-shadow); }
-.location .flex { justify-content: space-between; gap: 12px; margin: 10px 0; }
-.location .flex .flex input[type="checkbox"] { width: 17px; height: 17px; flex: none; accent-color: #166d50; }
-.icon { flex: 0 0 82px; font-size: 12px; font-weight: 600; }
-.location .flex select { width: 100%; min-width: 0; max-width: 190px; padding: 8px 10px; border: 1px solid rgba(0,128,0,.14); border-radius: 9px; background: rgba(255,255,255,.73); color: #294b44; font-size: 12px; }
-.options svg { color: #008000; }
-@media (max-width: 570px) { .wrapper { width: min(360px,94vw); } .top { padding: 15px 16px; } }
+.wrapper {
+  position: fixed;
+  z-index: 1300;
+  inset: 0 auto 0 0;
+  width: min(380px, 92vw);
+  height: 100%;
+  max-height: 100dvh;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.8);
+  background: #fafefc;
+  color: #264b45;
+  box-shadow: 18px 0 55px rgba(4, 72, 55, 0.16);
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(0, 128, 0, 0.1);
+  background: #fff;
+  color: #183f38;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+.top .close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 128, 0, 0.16);
+  border-radius: 10px;
+  background: rgba(0, 183, 255, 0.08);
+  color: #087247;
+  font-family: var(--font-body);
+  font-size: 15px;
+  cursor: pointer;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 12px 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(0, 128, 0, 0.09);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.57);
+  color: #294b44;
+  font-size: 13px;
+  font-weight: 700;
+}
+.togle {
+  min-width: 25px;
+  padding: 2px 6px;
+  border: 1px solid rgba(0, 183, 255, 0.25);
+  border-radius: 7px;
+  background: rgba(0, 183, 255, 0.09);
+  color: #008000;
+  text-align: center;
+  cursor: pointer;
+}
+.options {
+  padding: 10px 18px 16px;
+}
+.flex {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 7px 0;
+}
+.flex input,
+.flex label {
+  margin: 3px 0;
+  padding: 8px;
+  border: 1px solid rgba(0, 128, 0, 0.13);
+  border-radius: 8px;
+}
+.flex input {
+  width: 100%;
+  max-width: 100px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.flex input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: #166d50;
+}
+.icon {
+  display: flex;
+  align-items: center;
+  color: #008000;
+  cursor: pointer;
+}
+.value {
+  color: #526d68;
+  font-size: 13px;
+}
+.options .apply {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--btn);
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+}
+.location .flex {
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0;
+}
+.location .flex .icon {
+  flex: 0 0 82px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.location .flex select {
+  width: 100%;
+  min-width: 0;
+  max-width: 190px;
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 128, 0, 0.14);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.73);
+  color: #294b44;
+  font-size: 12px;
+}
+.options svg {
+  color: #008000;
+}
+@media (max-width: 570px) {
+  .wrapper {
+    width: min(360px, 94vw);
+  }
+  .top {
+    padding: 15px 16px;
+  }
+}
+.flex input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: #166d50;
+}
+.reset {
+  margin: 14px 18px 0;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid #d8e4dc;
+  border-radius: 8px;
+  color: #24513d;
+  cursor: pointer;
+  min-height: 44px;
+}
+.error {
+  padding: 12px 18px;
+  color: #a32c26;
+  background: #fff1ed;
+  font-size: 14px;
+}
+.wrapper :is(button, input, select):focus-visible {
+  outline: 2px solid #166d50;
+  outline-offset: 3px;
+}
+
+.togle {
+  min-width: 44px;
+  min-height: 36px;
+  cursor: pointer;
+  font: inherit;
+}
+.apply {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
