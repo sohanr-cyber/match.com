@@ -1,8 +1,9 @@
+import ProfessionFields from './ProfessionFields'
+import { getProfessionCategory } from '@/utility/professions'
 import React, { useEffect, useRef, useState } from 'react'
 import { showMissingRequiredFields } from '@/utility/profile-required-fields'
 import styles from '@/styles/Profile/Update/Basic.module.css'
 import {
-  professions,
   skinColors,
   bodyTypes,
   educationTypes,
@@ -24,10 +25,6 @@ import Ln from '@/components/utils/Ln'
 import { showSnackBar } from '@/redux/notistackSlice'
 import { routes } from '@/utility/data'
 
-const excludedProfessionChoices = new Set(['BA', 'BSC', 'Fazel', 'Hafiz', 'MA', 'MSC', 'Other'])
-const occupationChoices = professions.filter(item => !excludedProfessionChoices.has(item))
-const popularOccupations = ['Student', 'Govt. Service Holder', 'Private Service Holder', 'Business', 'Teacher', 'Homemaker']
-
 const Basic = ({ profile, setProfile, locationData, ln }) => {
   const router = useRouter()
   const userInfo = useSelector(state => state.user.userInfo)
@@ -39,7 +36,7 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
   const update = async () => {
     if (showMissingRequiredFields(formRef.current, [
     {label:getText('name', ln),value:profile.name},{label:getText('brithdate', ln),value:profile.bornAt},
-    {label:getText('ocupation', ln),value:profile.profession},{label:getText('education', ln),value:profile.education},
+    {label:ln === 'bn' ? 'কাজের ধরন' : 'Type of work',value:getProfessionCategory(profile)},{label:getText('education', ln),value:profile.education},
     {label:getText('educationType', ln),value:profile.educationType},{label:getText('color', ln),value:profile.skinColor},
     {label:getText('city', ln),value:profile.city},{label:getText('district', ln),value:profile.district},
     {label:getText('upazilla', ln),value:profile.upazilla},{label:getText('maritalStatus', ln),value:profile.maritalStatus},
@@ -49,7 +46,7 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
     if (
       !profile.name ||
       !profile.bornAt ||
-      !profile.profession ||
+      !getProfessionCategory(profile) ||
       !profile.education ||
       !profile.educationType ||
       !profile.skinColor ||
@@ -78,6 +75,7 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
         '/api/auth/register',
         {
           ...profile,
+          professionCategory: getProfessionCategory(profile),
           targetUserId: profile._id,
           height:
             parseInt(parseInt(profile.heightFeet) * 12) +
@@ -224,35 +222,7 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
             </div>
           </div>
 
-          <div className={styles.field}>
-            <label htmlFor='profile-profession'>{getText('ocupation', ln)} ({getText('required', ln)})</label>
-            <div className={styles.quickChoices} role='group' aria-label={ln === 'bn' ? 'জনপ্রিয় পেশা' : 'Popular professions'}>
-              {popularOccupations.map(item => <button
-                type='button'
-                key={item}
-                data-selected={profile.profession === item}
-                aria-pressed={profile.profession === item}
-                onClick={() => setProfile({ ...profile, profession: item })}
-              ><Ln item={item} /></button>)}
-            </div>
-            <input
-              id='profile-profession'
-              type='text'
-              list='profile-profession-options'
-              value={profile.profession || ''}
-              onChange={event => setProfile({ ...profile, profession: event.target.value })}
-              placeholder={ln === 'bn' ? 'পেশা খুঁজুন বা লিখুন' : 'Search or type a profession'}
-              aria-describedby='profile-profession-help'
-              autoComplete='off'
-              required
-            />
-            <datalist id='profile-profession-options'>
-              {occupationChoices.map(item => <option value={item} key={item} />)}
-            </datalist>
-            <small id='profile-profession-help' className={styles.professionHelp}>
-              {ln === 'bn' ? 'তালিকা থেকে বেছে নিন অথবা নিজের পেশা লিখুন।' : 'Choose a suggestion or type your own profession.'}
-            </small>
-          </div>
+          <ProfessionFields value={profile} onChange={setProfile} ln={ln} id='basic-profession' />
           <div className={styles.field}>
             <label>{getText('education', ln)}</label>
             <div className={styles.options}>

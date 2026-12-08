@@ -1,3 +1,4 @@
+import { professionCategoryFilter, professionCategoryValues } from '@/utility/professions'
 import nextConnect from 'next-connect'
 import User from '@/database/model/User'
 import faker from 'faker'
@@ -44,6 +45,7 @@ handler.get(async (req, res) => {
       inchesTo,
       // Add more filters as needed
       professions,
+      professionCategories,
       maritalStatuses,
       educationTypes,
       universityNames,
@@ -84,6 +86,14 @@ handler.get(async (req, res) => {
         $gte: parseInt(feetFrom) * 12 + parseInt(inchesFrom),
         $lte: parseInt(feetTo) * 12 + parseInt(inchesTo)
       }
+    }
+
+    if (professionCategories) {
+      const values = String(professionCategories).split(',')
+      if (values.some(value => !professionCategoryValues.includes(value))) {
+        return res.status(400).json({ error: 'Invalid profession category.' })
+      }
+      Object.assign(filters, professionCategoryFilter(values))
     }
 
     if (professions && professions !== 'All')

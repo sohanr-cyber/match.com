@@ -1,9 +1,9 @@
+import { professionCategories } from '@/utility/professions'
 import React, { useEffect, useState } from 'react'
 import styles from '../styles/Search.module.css'
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank'
 import CheckBoxIcon from '@mui/icons-material/CheckBox'
 import {
-  professions,
   maritalStatuses,
   institutes,
   educationTypes,
@@ -567,41 +567,16 @@ const Search = ({ setOpenFilter, locationData }) => {
           className={styles.options}
           style={{ maxHeight: '30vh', overflow: 'scroll' }}
         >
-          {professions.map((item, index) => (
-            <div className={styles.flex} key={index}>
-              <div className={styles.icon}>
-                {router.query.professions
-                  ?.split(',')
-                  .find(each => each == item) ? (
-                  <CheckBoxIcon
-                    onClick={() =>
-                      updateRoute({
-                        professions: router.query.professions
-                          ?.split(',')
-                          .filter(i => i != item)
-                          .join(',')
-                      })
-                    }
-                  />
-                ) : (
-                  <CheckBoxOutlineBlankIcon
-                    onClick={() =>
-                      updateRoute({
-                        professions: router.query.professions
-                          ? [...router.query.professions.split(','), item].join(
-                              ','
-                            )
-                          : [item].join(',')
-                      })
-                    }
-                  />
-                )}
-              </div>
-              <div className={styles.value}>
-                <Ln item={item} />{' '}
-              </div>
-            </div>
-          ))}
+          {professionCategories.map(item => {
+            const selected = (router.query.professionCategories || '').split(',').includes(item.value)
+            return <label className={styles.flex} key={item.value}>
+              <input type='checkbox' checked={selected} onChange={() => {
+                const current = (router.query.professionCategories || '').split(',').filter(Boolean)
+                updateRoute({ professionCategories: (selected ? current.filter(value => value !== item.value) : [...current, item.value]).join(','), professions: '' })
+              }} />
+              <span className={styles.value}>{router.locale === 'bn' ? item.bn : item.en}</span>
+            </label>
+          })}
         </div>
       )}
       {/* Allow Chose Educational Type */}

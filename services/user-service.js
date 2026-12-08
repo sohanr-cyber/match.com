@@ -1,3 +1,4 @@
+import { validateProfessionCategory } from '@/utility/professions'
 import UserRepository from '@/database/repository/user-repository'
 import { generateVerificationCode } from '@/utility/helper'
 
@@ -169,9 +170,10 @@ class UserService {
   }
 
   async UpdateUser (userInputs) {
+    validateProfessionCategory(userInputs.professionCategory)
     const allowedFields = [
       'name', 'gender', 'maritalStatus', 'city', 'district', 'upazilla',
-      'educationType', 'education', 'institute', 'session', 'profession',
+      'educationType', 'education', 'institute', 'session', 'profession', 'professionCategory',
       'height', 'skinColor', 'bodyType', 'bornAt', 'averageMonthlyIncome',
       'categories', 'active'
     ]

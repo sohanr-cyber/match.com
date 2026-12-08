@@ -5,7 +5,7 @@ const isPhysicalValid = physical => {
 
 const isEducationValid = education => {
   const value = education || {}
-  return Boolean(value.educationType && value.profession && value.education)
+  return Boolean(value.educationType && (value.professionCategory || value.profession) && value.education)
 }
 
 const isAddressValid = address => {
@@ -28,7 +28,7 @@ const isExpectationValid = expectation => {
   return Boolean(
     value.minAge && value.maxAge &&
     Array.isArray(value.educations) && value.educations.length &&
-    Array.isArray(value.professions) && value.professions.length
+    ((value.professionCategories || []).length || (value.professions || []).length)
   )
 }
 

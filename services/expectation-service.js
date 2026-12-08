@@ -26,7 +26,7 @@ class ExpectationService {
       console.log(existingExpectation)
       return FormateData(existingExpectation)
     } catch (error) {
-      console.log(error)
+      throw error
     }
   }
 }
