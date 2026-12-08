@@ -3,7 +3,7 @@ import { getProfessionCategory } from "@/utility/professions";
 import { formatInstituteName } from "@/utility/institutes";
 import EducationEntries from "./EducationEntries";
 import { getEducationEntries, educationSummary, validateEducationEntries } from "@/utility/education";
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { useProfileSection } from "@/utility/use-profile-section";
 import { showMissingRequiredFields } from "@/utility/profile-required-fields";
 import styles from "@/styles/Profile/Update/Basic.module.css";
@@ -34,6 +34,7 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
   const router = useRouter();
   const userInfo = useSelector((state) => state.user.userInfo);
   const formRef = useRef(null);
+  const [additionalCareers, setAdditionalCareers] = useState([]);
   const update = async () => {
     if (!formRef.current.reportValidity()) return;
     if (showMissingRequiredFields(formRef.current, [{
@@ -126,12 +127,33 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
           onChange={entries => setEducation({ ...education, ...educationSummary(entries), entries })}
           ln={ln}
         />
-        <ProfessionFields
-          value={education}
-          onChange={setEducation}
-          ln={ln}
-          id="education-profession"
-        />
+        <div className={styles.educationEntries}>
+          <fieldset className={styles.educationEntry}>
+            <legend>{ln === 'bn' ? 'কর্মজীবন' : 'Career'}</legend>
+            <div className={styles.educationGrid}>
+              <ProfessionFields value={education} onChange={setEducation} ln={ln} id="education-profession" />
+            </div>
+          </fieldset>
+          {additionalCareers.map((career, index) => <fieldset className={styles.educationEntry} key={career.id}>
+            <legend>{ln === 'bn' ? `অতিরিক্ত কর্মজীবন ${index + 1}` : `Additional career ${index + 1}`}</legend>
+            <div className={styles.educationActions}>
+              <button type="button" onClick={() => setAdditionalCareers(items => items.filter(item => item.id !== career.id))}>
+                {ln === 'bn' ? 'সরান' : 'Remove'}
+              </button>
+            </div>
+            <div className={styles.educationGrid}>
+              <ProfessionFields value={career} ln={ln} id={`additional-career-${career.id}`}
+                onChange={updated => setAdditionalCareers(items => items.map(item => item.id === career.id ? updated : item))} />
+            </div>
+          </fieldset>)}
+          <button type="button" className={styles.addEducation}
+            onClick={() => setAdditionalCareers(items => [...items, { id: crypto.randomUUID(), professionCategory: '', profession: '' }])}>
+            {ln === 'bn' ? '+ আরও কর্মজীবন যোগ করুন' : '+ Add another career'}
+          </button>
+          {additionalCareers.length > 0 && <p className={styles.professionHelp} role="status">
+            {ln === 'bn' ? 'অতিরিক্ত কর্মজীবনগুলো আপাতত শুধু প্রিভিউতে থাকবে, সংরক্ষণ হবে না।' : 'Additional careers are preview only and will not be saved yet.'}
+          </p>}
+        </div>
         <div className={styles.field}>
           <label>{getText("skills", ln)}</label>
           <textarea
