@@ -1,4 +1,6 @@
+import InstituteField from './InstituteField'
 import ProfessionFields from './ProfessionFields'
+import { latestEducationOptions } from '@/utility/profile-education'
 import { getProfessionCategory } from '@/utility/professions'
 import React, { useRef, useState } from 'react'
 import { useProfileSection } from '@/utility/use-profile-section'
@@ -8,8 +10,6 @@ import {
   skinColors,
   bodyTypes,
   educationTypes,
-  educationalStatus,
-  institutes,
   sessions
 } from '@/pages/api/auth/data'
 import { useDispatch, useSelector } from 'react-redux'
@@ -35,7 +35,7 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
     if (showMissingRequiredFields(formRef.current, [
     {label:getText('educationType', ln),value:education.educationType},
     {label:ln === 'bn' ? 'কাজের ধরন' : 'Type of work',value:getProfessionCategory(education)},
-    {label:getText('education', ln),value:education.education}
+    {label:getText('latestEducation', ln),value:education.education}
 ], ln)) return
 
     if (!isEducationValid(education)) {
@@ -190,24 +190,12 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
           />
         </div>
 
-        <div className={styles.field}>
-          <label>{getText('uni', ln)}</label>
-          <select
-            onChange={e =>
-              setEducation({ ...education, institute: e.target.value })
-            }
-          >
-            {institutes.map((item, index) => (
-              <option
-                value={item}
-                key={index}
-                selected={education.institute == item ? true : false}
-              >
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
+        <InstituteField
+          id="education-institute"
+          ln={ln}
+          value={education.institute}
+          onChange={institute => setEducation(previous => ({ ...previous, institute }))}
+        />
         <div className={styles.field}>
           <label>{getText('session', ln)}</label>
           <select
@@ -228,17 +216,19 @@ const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
         </div>
         <div className={styles.field}>
           <label>
-            {getText('education', ln)} ({getText('required', ln)})
+            {getText('latestEducation', ln)} ({getText('required', ln)})
           </label>
           <div className={styles.options}>
-            {educationalStatus.map((item, index) => (
-              <span
+            {latestEducationOptions.map(item => (
+              <button
+                type="button"
+                aria-pressed={education.education === item}
                 onClick={() => setEducation({ ...education, education: education.education === item ? '' : item })}
                 data-selected={Boolean(item == education.education)}
-                key={index}
+                key={item}
               >
                 <Ln item={item} />{' '}
-              </span>
+              </button>
             ))}
           </div>
         </div>

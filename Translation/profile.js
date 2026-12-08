@@ -35,6 +35,7 @@ const dict = {
     en: 'Education',
     bn: 'শিক্ষা'
   },
+  latestEducation: { en: 'Latest Education', bn: 'সর্বশেষ শিক্ষা' },
   educationType: {
     en: 'Education Type',
     bn: 'শিক্ষার ধরন'
