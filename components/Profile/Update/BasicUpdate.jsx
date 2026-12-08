@@ -1,15 +1,12 @@
 import ProfessionFields from "./ProfessionFields";
 import { getProfessionCategory } from "@/utility/professions";
-import { formatInstituteName, instituteOptions } from "@/utility/institutes";
+import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { showMissingRequiredFields } from "@/utility/profile-required-fields";
 import styles from "@/styles/Profile/Update/Basic.module.css";
 import {
   skinColors,
   bodyTypes,
-  educationTypes,
-  educationalStatus,
-  sessions,
   maritalStatuses,
   categoriesBackFront,
 } from "@/pages/api/auth/data";
@@ -44,8 +41,6 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
             label: ln === "bn" ? "কাজের ধরন" : "Type of work",
             value: getProfessionCategory(profile),
           },
-          { label: getText("education", ln), value: profile.education },
-          { label: getText("educationType", ln), value: profile.educationType },
           { label: getText("color", ln), value: profile.skinColor },
           { label: getText("city", ln), value: profile.city },
           { label: getText("district", ln), value: profile.district },
@@ -65,8 +60,6 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
       !profile.name ||
       !profile.bornAt ||
       !getProfessionCategory(profile) ||
-      !profile.education ||
-      !profile.educationType ||
       !profile.skinColor ||
       // !profile.bodyType ||
       !profile.city ||
@@ -88,10 +81,11 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
     }
     try {
       dispatch(startLoading());
+      const { education, educationType, institute, session, studyStatus, ...basicDetails } = profile;
       const { data } = await axios.put(
         "/api/auth/register",
         {
-          ...profile,
+          ...basicDetails,
           professionCategory: getProfessionCategory(profile),
           targetUserId: profile._id,
           height:
@@ -229,27 +223,9 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
               <span>{getText("inches", ln)}</span>
             </div>
           </div>
-          <div className={styles.field}>
-            <label>{getText("educationType", ln)}</label>
-
-            <div className={styles.options}>
-              {" "}
-              {educationTypes.map((item, index) => (
-                <span
-                  data-selected={Boolean(profile.educationType == item)}
-                  onClick={() =>
-                    setProfile({
-                      ...profile,
-                      educationType: profile.educationType === item ? "" : item,
-                    })
-                  }
-                  key={index}
-                >
-                  <Ln item={item} />
-                </span>
-              ))}
-            </div>
-          </div>
+          <Link className={styles.educationLink} href={`/profile/update/${router.query.id}?update=education`}>
+            {ln === "bn" ? "শিক্ষাগত যোগ্যতা যোগ বা সম্পাদনা করুন →" : "Add or edit educational qualifications →"}
+          </Link>
 
           <ProfessionFields
             value={profile}
@@ -257,25 +233,6 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
             ln={ln}
             id="basic-profession"
           />
-          <div className={styles.field}>
-            <label>{getText("education", ln)}</label>
-            <div className={styles.options}>
-              {educationalStatus.map((item, index) => (
-                <span
-                  data-selected={Boolean(profile.education == item)}
-                  onClick={() =>
-                    setProfile({
-                      ...profile,
-                      education: profile.education === item ? "" : item,
-                    })
-                  }
-                  key={index}
-                >
-                  <Ln item={item} />
-                </span>
-              ))}
-            </div>
-          </div>
           <div className={styles.field}>
             <label>{getText("color", ln)}</label>
             <div className={styles.options}>
@@ -342,46 +299,6 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
                 </span>
               ))}
             </div>
-          </div>
-          <div className={styles.field}>
-            <label htmlFor="profile-institute">{getText("uni", ln)}</label>
-            <input
-              id="profile-institute"
-              type="text"
-              list="profile-institute-options"
-              value={formatInstituteName(profile.institute || "")}
-              maxLength={150}
-              placeholder={
-                ln === "bn"
-                  ? "প্রতিষ্ঠানের নাম লিখুন বা বেছে নিন"
-                  : "Type or choose an institution"
-              }
-              onChange={(event) =>
-                setProfile({ ...profile, institute: event.target.value })
-              }
-            />
-            <datalist id="profile-institute-options">
-              {instituteOptions.map(({ name, label }) => (
-                <option key={name} value={label} />
-              ))}
-            </datalist>
-          </div>
-          {/* <div className={styles.field}>
-            <label>University</label>
-            <SearchSelector options={institutes} />
-          </div> */}
-          <div className={styles.field}>
-            <label htmlFor="profile-session">{getText("session", ln)}</label>
-            <input
-              id="profile-session"
-              type="text"
-              value={profile.session || ""}
-              maxLength={20}
-              placeholder={ln === "bn" ? "যেমন ২০১৯-২০" : "e.g. 2019-20"}
-              onChange={(event) =>
-                setProfile({ ...profile, session: event.target.value })
-              }
-            />
           </div>
           <div className={styles.field}>
             <label>{getText("city", ln)} </label>

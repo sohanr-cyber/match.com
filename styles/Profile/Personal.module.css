@@ -12,3 +12,7 @@
 .wrapper .details .value span { padding: 3px 7px; border: 1px solid rgba(0,128,0,.1); border-radius: 999px; background: #edf6f0; color: #176d45; font-size: 11px; }
 @media (max-width: 900px) { .wrapper .details { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 570px) { .wrapper .heading { min-height: 58px; padding: 11px 13px; } .wrapper .details { gap: 7px; padding: 12px; } .wrapper .details .flex { grid-template-columns: minmax(84px,.72fr) minmax(0,1.28fr); gap: 8px; padding: 9px; } }
+.qualifications{grid-column:1/-1;display:grid;gap:15px;min-width:0}
+.qualification{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
+.qualification h3{grid-column:1/-1;margin:0;color:#234838;font-size:14px}
+@media(max-width:900px){.qualification{grid-template-columns:minmax(0,1fr)}}

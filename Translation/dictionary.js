@@ -1,4 +1,17 @@
 const dict = {
+  'English Medium': 'ইংরেজি মাধ্যম',
+  Technical: 'কারিগরি',
+  Alim: 'আলিম',
+  'O Level': 'ও লেভেল',
+  'A Level': 'এ লেভেল',
+  'SSC (Vocational)': 'এসএসসি (ভোকেশনাল)',
+  'HSC (Vocational)': 'এইচএসসি (ভোকেশনাল)',
+  Ibtidaiyyah: 'ইবতিদাইয়্যাহ',
+  Mutawassitah: 'মুতাওয়াসসিতাহ',
+  Sanabia: 'সানাবিয়া',
+  Fazilat: 'ফজিলত',
+  Takmil: 'তাকমিল / দাওরায়ে হাদিস',
+  Takhassus: 'তাখাসসুস',
   // Gender
   Male: 'পুরুষ',
   Female: 'মহিলা',

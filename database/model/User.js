@@ -31,6 +31,7 @@ const userSchema = mongoose.Schema(
 
     educationType: { type: String },
     education: { type: String },
+    studyStatus: { type: String, enum: ['in_progress', 'completed', ''] },
     institute: {
       type: String
     },

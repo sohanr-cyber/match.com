@@ -1,5 +1,15 @@
 import mongoose from "mongoose";
 
+const qualificationSchema = new mongoose.Schema({
+  educationType: { type: String, required: true, maxlength: 80 },
+  level: { type: String, required: true, maxlength: 100 },
+  studyStatus: { type: String, required: true, enum: ["in_progress", "completed"] },
+  subject: { type: String, maxlength: 150 },
+  institute: { type: String, maxlength: 150 },
+  session: { type: String, maxlength: 20 },
+  passingYear: { type: String, match: /^(?:[0-9০-৯]{4})?$/ },
+}, { _id: false });
+
 const educationSchema = mongoose.Schema(
   {
     user: {
@@ -15,6 +25,7 @@ const educationSchema = mongoose.Schema(
         end: { type: String },
       },
     ],
+    entries: { type: [qualificationSchema], default: undefined },
     institute: { type: String },
     profession: { type: String },
     educationType: { type: String },

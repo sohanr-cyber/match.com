@@ -1,3 +1,5 @@
+import { educationTypeOptions, getEducationLevels } from "@/utility/education"
+
 const cities = [
   'Dhaka',
   'Chittagong',
@@ -179,7 +181,7 @@ const professions = [
   'Other'
 ]
 
-const educationTypes = ['General', 'Koumi', 'Alia']
+const educationTypes = educationTypeOptions.map(([value]) => value)
 
 const marriageStatus = ['Never Married', 'Married', 'Widowed', 'Divorced']
 const averageMonthlyIncomes = [
@@ -393,7 +395,7 @@ const heights = [
 
 const maritalStatuses = ['Never Married', 'Divorced', 'Married', 'Widowed']
 
-const educationalStatus = [
+const legacyEducationalStatus = [
   'Associates',
   'B Pharm',
   'B.Com',
@@ -421,6 +423,11 @@ const educationalStatus = [
   'SSC',
   'Some College'
 ]
+
+const educationalStatus = [...new Set([
+  ...legacyEducationalStatus,
+  ...educationTypes.flatMap(type => getEducationLevels(type).map(([value]) => value)),
+])]
 
 const categories = [
   'Student',

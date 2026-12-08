@@ -1,3 +1,4 @@
+import { validateEducationEntries, educationSummary } from "@/utility/education";
 import db from "../connection";
 import Education from "../model/Education";
 import User from "../model/User";
@@ -38,6 +39,10 @@ class EducationRepository {
       ...educationFields
     } = DataToUpdate;
     validateProfessionCategory(professionCategory);
+    if (Object.prototype.hasOwnProperty.call(educationFields, "entries")) {
+      educationFields.entries = validateEducationEntries(educationFields.entries);
+      Object.assign(educationFields, educationSummary(educationFields.entries));
+    }
     const occupation = {};
     if (profession !== undefined) occupation.profession = profession;
     if (professionCategory !== undefined)
@@ -48,6 +53,7 @@ class EducationRepository {
       "educationType",
       "institute",
       "session",
+      "studyStatus",
     ]) {
       if (Object.prototype.hasOwnProperty.call(educationFields, field))
         occupation[field] = educationFields[field];

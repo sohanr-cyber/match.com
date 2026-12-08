@@ -5,7 +5,12 @@ const isPhysicalValid = physical => {
 
 const isEducationValid = education => {
   const value = education || {}
-  return Boolean(value.educationType && (value.professionCategory || value.profession) && value.education)
+  const occupation = value.professionCategory || value.profession
+  if (value.entries?.length) {
+    return Boolean(occupation && value.entries.every(entry =>
+      entry.educationType && entry.level && ['in_progress', 'completed'].includes(entry.studyStatus)))
+  }
+  return Boolean(value.educationType && occupation && value.education)
 }
 
 const isAddressValid = address => {

@@ -34,3 +34,16 @@
 .quickChoices button[data-selected="true"]{border-color:#1c6b4d;background:#1c6b4d;color:#fff}
 .quickChoices button:focus-visible{outline:2px solid #b49350;outline-offset:2px}
 .professionHelp{color:#82968a;font-size:11px;line-height:1.45}
+
+.educationEntries{grid-column:1/-1;min-width:0;display:grid;gap:16px}
+.educationEntry{min-width:0;margin:0;padding:18px;border:1px solid #dbe8dd;border-radius:12px;background:#fff}
+.educationEntry legend{padding:0 7px;color:#234838;font-size:14px;font-weight:750}
+.educationGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.educationActions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.educationActions button,.addEducation{min-height:44px;padding:9px 12px;border:1px solid #dbe8dd;border-radius:8px;background:#f6faf7;color:#234838;font:inherit;font-size:12px;cursor:pointer}
+.educationActions button:last-child{color:#93433a}
+.addEducation{text-align:left;background:#eaf5ee;font-weight:700}
+.educationActions button:focus-visible,.addEducation:focus-visible{outline:3px solid #31946d;outline-offset:2px}
+.field select:disabled{color:#82968a;cursor:not-allowed}
+.educationLink{grid-column:1/-1;padding:12px 14px;border:1px solid #dbe8dd;border-radius:10px;color:#166d50;font-size:13px}
+@media(max-width:680px){.educationEntry{padding:14px}.educationGrid{grid-template-columns:1fr;gap:16px}}
