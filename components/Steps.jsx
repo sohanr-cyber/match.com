@@ -1,53 +1,45 @@
-import React from "react";
-import { useRouter } from "next/router";
-import styles from "@/styles/Steps.module.css";
+import React from 'react'
+import styles from '../styles/Steps.module.css'
+import { useRouter } from 'next/router'
+import { getText } from '@/Translation/steps'
+import PersonAddAlt1RoundedIcon from '@mui/icons-material/PersonAddAlt1Rounded'
+import ManageSearchRoundedIcon from '@mui/icons-material/ManageSearchRounded'
+import HandshakeRoundedIcon from '@mui/icons-material/HandshakeRounded'
 
-export default function Steps() {
-  const bn = useRouter().locale === "bn";
-  const steps = bn
-    ? [
-        [
-          "নিজের পরিচয় দিন",
-          "পড়াশোনা, কাজ, পরিবার ও জীবনসঙ্গীর প্রত্যাশা নিয়ে আপনার প্রোফাইলটি পূরণ করুন।",
-        ],
-        [
-          "সময় নিয়ে জানুন",
-          "পছন্দের প্রোফাইলগুলো পড়ুন। গুরুত্বপূর্ণ বিষয়ে মিল আছে কি না দেখুন।",
-        ],
-        [
-          "প্রস্তাব পাঠান",
-          "উপযুক্ত মনে হলে বিয়ের প্রস্তাব পাঠিয়ে পরিচয়ের পরের ধাপে এগিয়ে যান।",
-        ],
-      ]
-    : [
-        [
-          "Introduce yourself",
-          "Share your education, work, family and expectations in your profile.",
-        ],
-        [
-          "Take time to learn",
-          "Read profiles and consider whether your values and plans align.",
-        ],
-        [
-          "Send a proposal",
-          "When someone seems compatible, send a marriage proposal to take the next step.",
-        ],
-      ];
+const Steps = () => {
+  const router = useRouter()
+  const ln = router.locale
+  const steps = [
+    { title: getText('c1h', ln), description: getText('c1p', ln), icon: <PersonAddAlt1RoundedIcon /> },
+    { title: getText('c2h', ln), description: getText('c2p', ln), icon: <ManageSearchRoundedIcon /> },
+    { title: getText('c3h', ln), description: getText('c3p', ln), icon: <HandshakeRoundedIcon /> }
+  ]
+
   return (
-    <section className={styles.wrapper} aria-labelledby="how-it-works">
+    <section className={styles.wrapper}>
       <div className={styles.inner}>
-        <h2 id="how-it-works">
-          {bn ? "পরিচয় থেকে প্রস্তাব" : "From introduction to proposal"}
-        </h2>
-        <div className={styles.grid}>
-          {steps.map(([title, description]) => (
-            <article key={title}>
-              <h3>{title}</h3>
-              <p>{description}</p>
+        <div className={styles.intro}>
+          <span className={styles.kicker}>{ln === 'bn' ? 'কীভাবে শুরু করবেন' : 'A SIMPLE, THOUGHTFUL PROCESS'}</span>
+          <h2>{getText('h1', ln)}</h2>
+          <p>{getText('p', ln)}</p>
+        </div>
+        <div className={styles.flex}>
+          {steps.map((item, index) => (
+            <article className={styles.item} key={item.title}>
+              <div className={styles.stepTop}>
+                <div className={styles.image__container}>{item.icon}</div>
+                <span className={styles.number}>0{index + 1}</span>
+              </div>
+              <div className={styles.rightItem}>
+                <h3 className={styles.title}>{item.title}</h3>
+                <p className={styles.description}>{item.description}</p>
+              </div>
             </article>
           ))}
         </div>
       </div>
     </section>
-  );
+  )
 }
+
+export default Steps
