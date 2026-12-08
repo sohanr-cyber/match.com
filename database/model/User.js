@@ -1,4 +1,5 @@
 import mongoose from 'mongoose'
+import { professionCategoryValues } from '@/utility/professions'
 
 const userSchema = mongoose.Schema(
   {
@@ -37,6 +38,7 @@ const userSchema = mongoose.Schema(
       type: String
     },
 
+    professionCategory: { type: String, enum: [...professionCategoryValues, ''] },
     profession: {
       type: String
     },

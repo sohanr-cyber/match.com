@@ -1,9 +1,10 @@
+import ProfessionFields from './ProfessionFields'
+import { getProfessionCategory } from '@/utility/professions'
 import React, { useRef, useState } from 'react'
 import { useProfileSection } from '@/utility/use-profile-section'
 import { showMissingRequiredFields } from '@/utility/profile-required-fields'
 import styles from '@/styles/Profile/Update/Basic.module.css'
 import {
-  professions,
   skinColors,
   bodyTypes,
   educationTypes,
@@ -23,8 +24,8 @@ import { showSnackBar } from '@/redux/notistackSlice'
 import { isEducationValid } from '@/utility/validator'
 import { routes } from '@/utility/data'
 
-const Education = ({ education: data, profile, ln, onChange }) => {
-  const [education, setEducation] = useProfileSection({ ...data }, onChange)
+const Education = ({ education: data, profile, setProfile, ln, onChange }) => {
+  const [education, setEducation] = useProfileSection({ ...data, profession: profile.profession || data.profession || '', professionCategory: getProfessionCategory(profile) }, onChange)
   const dispatch = useDispatch()
   const router = useRouter()
   const userInfo = useSelector(state => state.user.userInfo)
@@ -33,7 +34,7 @@ const Education = ({ education: data, profile, ln, onChange }) => {
   const update = async () => {
     if (showMissingRequiredFields(formRef.current, [
     {label:getText('educationType', ln),value:education.educationType},
-    {label:getText('ocupation', ln),value:education.profession},
+    {label:ln === 'bn' ? 'কাজের ধরন' : 'Type of work',value:getProfessionCategory(education)},
     {label:getText('education', ln),value:education.education}
 ], ln)) return
 
@@ -54,7 +55,8 @@ const Education = ({ education: data, profile, ln, onChange }) => {
       const { data } = await axios.put(
         `/api/education/${router.query.id}`,
         {
-          ...education
+          ...education,
+          professionCategory: getProfessionCategory(education)
         },
         {
           headers: {
@@ -64,6 +66,7 @@ const Education = ({ education: data, profile, ln, onChange }) => {
       )
       console.log(data)
       setEducation(data)
+      setProfile(previous => ({ ...previous, profession: data.profession, professionCategory: data.professionCategory }))
 
       dispatch(finishLoading())
 
@@ -130,18 +133,7 @@ const Education = ({ education: data, profile, ln, onChange }) => {
           </div>
         </div>
 
-        <div className={styles.field}>
-          <label>
-            {getText('ocupation', ln)}({getText('required', ln)})
-          </label>
-          <input
-            type='text'
-            value={education.profession}
-            onChange={e =>
-              setEducation({ ...education, profession: e.target.value })
-            }
-          />
-        </div>
+        <ProfessionFields value={education} onChange={setEducation} ln={ln} id='education-profession' />
         <div className={styles.field}>
           <label>{getText('skills', ln)}</label>
           <textarea

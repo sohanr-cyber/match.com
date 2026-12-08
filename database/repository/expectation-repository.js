@@ -33,7 +33,8 @@ class ExpectationRepository {
           ...DataToUpdate
         },
         {
-          new: true
+          new: true,
+          runValidators: true
         }
       )
       if (UpdatedExpectation) {
@@ -42,7 +43,7 @@ class ExpectationRepository {
         return { msg: 'Not Found!' }
       }
     } catch (error) {
-      console.log(error)
+      throw error
     }
   }
 

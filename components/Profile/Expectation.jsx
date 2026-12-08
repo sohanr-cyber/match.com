@@ -1,3 +1,4 @@
+import { professionCategoryLabel } from '@/utility/professions'
 import React, { useState } from 'react'
 import styles from '../../styles/Profile/Personal.module.css'
 import { getText } from '@/Translation/profile'
@@ -101,6 +102,8 @@ const Expectation = ({ expectation, ln, myProfile }) => {
             <div className={styles.key}> {getText('ocupation', ln)} </div>
             <div className={styles.value}>
               {' '}
+              {(profileExpectation.professionCategories || []).map(item => <span key={item}>{professionCategoryLabel(item, ln)} &nbsp;</span>)}
+              {profileExpectation.professionDetails && <p>{profileExpectation.professionDetails}</p>}
               {professions.map((item, index) => (
                 <span key={index}>{item} &nbsp;</span>
               ))}{' '}

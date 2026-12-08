@@ -7,11 +7,13 @@
 .flex { display: flex; align-items: center; gap: 10px; margin: 7px 0; }
 .flex input, .flex label { margin: 3px 0; padding: 8px; border: 1px solid rgba(0,128,0,.13); border-radius: 8px; }
 .flex input { width: 100%; max-width: 100px; background: rgba(255,255,255,.72); }
+.flex input[type="checkbox"] { width: 17px; height: 17px; flex: none; accent-color: #166d50; }
 .icon { display: flex; align-items: center; color: #008000; cursor: pointer; }
 .value { color: #526d68; font-size: 13px; }
 .options .apply { margin-top: 12px; padding: 10px 12px; border-radius: 9px; background: var(--btn); color: #fff; text-align: center; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: var(--btn-shadow); }
 .location .flex { justify-content: space-between; gap: 12px; margin: 10px 0; }
-.location .flex .icon { flex: 0 0 82px; font-size: 12px; font-weight: 600; }
+.location .flex .flex input[type="checkbox"] { width: 17px; height: 17px; flex: none; accent-color: #166d50; }
+.icon { flex: 0 0 82px; font-size: 12px; font-weight: 600; }
 .location .flex select { width: 100%; min-width: 0; max-width: 190px; padding: 8px 10px; border: 1px solid rgba(0,128,0,.14); border-radius: 9px; background: rgba(255,255,255,.73); color: #294b44; font-size: 12px; }
 .options svg { color: #008000; }
 @media (max-width: 570px) { .wrapper { width: min(360px,94vw); } .top { padding: 15px 16px; } }

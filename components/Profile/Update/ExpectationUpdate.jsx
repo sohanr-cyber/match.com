@@ -1,10 +1,10 @@
+import { professionCategories } from '@/utility/professions'
 import React, { useRef, useState } from 'react'
 import { useProfileSection } from '@/utility/use-profile-section'
 import { showMissingRequiredFields } from '@/utility/profile-required-fields'
 import { isExpectationValid } from '@/utility/validator'
 import styles from '@/styles/Profile/Update/Basic.module.css'
 import {
-  professions,
   skinColors,
   bodyTypes,
   educationTypes,
@@ -39,7 +39,7 @@ const Basic = ({ expectation: data, ln, onChange }) => {
     if (showMissingRequiredFields(formRef.current, [
  {label:getText('minAge', ln),value:expectation.minAge},{label:getText('maxAge', ln),value:expectation.maxAge},
  {label:getText('education', ln),value:expectation.educations},
- {label:getText('ocupation', ln),value:expectation.professions}
+ {label:getText('ocupation', ln),value:expectation.professionCategories?.length ? expectation.professionCategories : expectation.professions}
 ], ln)) return
     try {
       dispatch(startLoading())
@@ -237,25 +237,33 @@ const Basic = ({ expectation: data, ln, onChange }) => {
             </div>
           </div>
           <div className={styles.field}>
-            <label> {getText('ocupation', ln)}</label>
+            <label>{getText('ocupation', ln)}</label>
             <div className={styles.options}>
-              {professions.map((item, index) => (
-                <span
-                  data-selected={Boolean((expectation.professions || []).find(i => i == item))}
-                  onClick={() =>
-                    setExpectation({
-                      ...expectation,
-                      professions: (expectation.professions || []).find(i => i == item)
-                        ? (expectation.professions || []).filter(i => i != item)
-                        : [...(expectation.professions || []), item]
-                    })
-                  }
-                  key={index}
-                >
-                  <Ln item={item} />{' '}
-                </span>
-              ))}
+              {professionCategories.map(item => {
+                const selected = (expectation.professionCategories || []).includes(item.value)
+                return <button type='button' key={item.value} aria-pressed={selected} data-selected={selected}
+                  onClick={() => setExpectation({ ...expectation, professionCategories: selected
+                    ? expectation.professionCategories.filter(value => value !== item.value)
+                    : [...(expectation.professionCategories || []), item.value] })}>
+                  {ln === 'bn' ? item.bn : item.en}
+                </button>
+              })}
             </div>
+            {(expectation.professions || []).length > 0 && <>
+              <small>{ln === 'bn' ? 'আগের পেশার পছন্দগুলো' : 'Previously selected professions'}</small>
+              <div className={styles.options}>
+                {expectation.professions.map(item => <button type='button' key={item} aria-label={`${item} ×`}
+                  onClick={() => setExpectation({ ...expectation, professions: expectation.professions.filter(value => value !== item) })}>
+                  <Ln item={item} /> ×
+                </button>)}
+              </div>
+            </>}
+          </div>
+          <div className={styles.field}>
+            <label htmlFor='expected-profession-details'>{ln === 'bn' ? 'নির্দিষ্ট পেশার পছন্দ (ঐচ্ছিক)' : 'Specific profession preferences (optional)'}</label>
+            <input id='expected-profession-details' maxLength={500} value={expectation.professionDetails || ''}
+              placeholder={ln === 'bn' ? 'যেমন শিক্ষক, চিকিৎসক, ইঞ্জিনিয়ার' : 'e.g. Teacher, doctor, engineer'}
+              onChange={event => setExpectation({ ...expectation, professionDetails: event.target.value })} />
           </div>
           <div className={styles.field}>
             <label>{getText('educationType', ln)}</label>

@@ -1,3 +1,4 @@
+import { validateProfessionCategory } from '@/utility/professions'
 import EducationService from '@/services/education-service'
 import { isAuth } from '@/utils'
 import resolveProfileUpdateTarget from '@/utility/resolve-profile-update-target'
@@ -12,7 +13,7 @@ handler.get(async (req, res) => {
     const { data: user } = await service.FindEducationByUserId(userId)
     res.status(200).json(user)
   } catch (error) {
-    res.status(400)
+    return res.status(400).json({ error: 'Could not load or save education details.' })
   }
 })
 
@@ -24,10 +25,11 @@ handler.put(async (req, res) => {
     const id = await resolveProfileUpdateTarget(req, res, req.query.id)
     if (!id) return
 
+    validateProfessionCategory(req.body.professionCategory)
     const user = await service.UpdateEducation(id, req.body)
     res.status(200).json(user)
   } catch (error) {
-    res.status(400)
+    return res.status(400).json({ error: 'Could not load or save education details.' })
   }
 })
 

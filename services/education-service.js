@@ -26,7 +26,7 @@ class EducationService {
       console.log(existingEducation)
       return FormateData(existingEducation)
     } catch (error) {
-      console.log(error)
+      throw error
     }
   }
 }

@@ -16,13 +16,13 @@ export function calculateProfileCompletion ({ user = {}, education = {}, physica
   const physicalHeight = heightParts(physical)
   const hasInches = value => value !== '' && value !== null && value !== undefined && Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) < 12
   const definitions = {
-    basic: [user.name, user.bornAt, user.profession, user.education, user.educationType, user.skinColor, user.city, user.district, user.upazilla, user.maritalStatus, basicHeight.feet, hasInches(basicHeight.inches)],
-    education: [education.educationType, education.profession, education.education],
+    basic: [user.name, user.bornAt, user.professionCategory || user.profession, user.education, user.educationType, user.skinColor, user.city, user.district, user.upazilla, user.maritalStatus, basicHeight.feet, hasInches(basicHeight.inches)],
+    education: [education.educationType, education.professionCategory || education.profession, education.education],
     physical: [hasValue(physicalHeight.feet) && hasInches(physicalHeight.inches), physical.mass, physical.issue, physical.skinColor, physical.blood],
     religion: [religion.outfit, religion.mahram, religion.quranRecitation, religion.watch, religion.books, religion.missingPrayer, religion.scholars, religion.piety, religion.mahr, religion.sunnah, religion.dowry, religion.badHabit, religion.regularDeeds, religion.interest, ...(user.gender === 'Male' ? [religion.beard] : [])],
     address: [address.city, address.district, address.upazilla, address.location, address.phone, address.phone2, address.email],
     family: [family.father, family.mother, family.brother, family.sister, family.rStatus, family.eStatus, family.agreement],
-    expectation: [expectation.minAge, expectation.maxAge, expectation.educations, expectation.professions],
+    expectation: [expectation.minAge, expectation.maxAge, expectation.educations, expectation.professionCategories?.length ? expectation.professionCategories : expectation.professions],
     others: []
   }
   const sections = Object.fromEntries(Object.entries(definitions).map(([key, values]) => {

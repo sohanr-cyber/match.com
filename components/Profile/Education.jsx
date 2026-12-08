@@ -1,3 +1,4 @@
+import { professionCategoryLabel } from '@/utility/professions'
 import React, { useState } from 'react'
 import styles from '../../styles/Profile/Personal.module.css'
 import { getText } from '@/Translation/profile'
@@ -46,7 +47,7 @@ const Ecucation = ({ education, ln, profile, myProfile }) => {
           <div className={styles.flex}>
             <div className={styles.key}>{getText('ocupation', ln)} </div>
             <div className={styles.value}>
-              <Ln item={education?.profession || '_____'} />{' '}
+              {professionCategoryLabel(profile?.professionCategory, ln)}{profile?.professionCategory && profile?.profession ? ' · ' : ''}<Ln item={profile?.profession || education?.profession || '_____'} />{' '}
             </div>
           </div>
           <div className={styles.flex}>

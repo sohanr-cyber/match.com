@@ -48,7 +48,7 @@ const Update = ({ user, address, religion, physical, education, expectation, fam
   const requiredSteps = routes.filter(item => !completion.sections[item.query].optional).length
   const finishedSteps = Object.values(completion.sections).filter(section => section.complete).length
   const form = step.query === 'education'
-    ? <Education education={sectionDrafts.education} onChange={sectionChanges.education} profile={profile} ln={locale} />
+    ? <Education education={sectionDrafts.education} onChange={sectionChanges.education} profile={profile} setProfile={setProfile} ln={locale} />
     : step.query === 'religion'
       ? <Religion religion={sectionDrafts.religion} onChange={sectionChanges.religion} ln={locale} user={user} />
       : step.query === 'physical'
@@ -144,6 +144,8 @@ export async function getServerSideProps (context) {
     Promise.resolve(section === 'basic' || section === 'address' ? divisions.data : [])
   ])
   const sections = Object.fromEntries(sectionRecords.map(([key, value]) => [key, value || {}]))
+  sections.education.profession = user.profession || sections.education.profession
+  sections.education.professionCategory = user.professionCategory
 
   return {
     props: JSON.parse(JSON.stringify({ user, ...sections, locationData, locale }))

@@ -40,6 +40,11 @@ export async function readProfile ({ id, viewerId, update }) {
   }
   const [family, address, religion, physical, education, expectation] = await Promise.all(Object.values(sections))
 
+  if (education) {
+    education.profession = user.profession || education.profession
+    education.professionCategory = user.professionCategory
+  }
+
   if (!ownProfile) {
     if (!connected) user.name = '*****'
     delete user.email

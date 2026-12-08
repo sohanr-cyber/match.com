@@ -1,5 +1,7 @@
 import db from '../connection'
 import Education from '../model/Education'
+import User from '../model/User'
+import { validateProfessionCategory } from '@/utility/professions'
 
 class EducationRepository {
   async CreateEducation (DataToCreate) {
@@ -24,26 +26,27 @@ class EducationRepository {
   }
 
   async UpdateEducation (Id, DataToUpdate) {
-    try {
-      await db.connect()
+    await db.connect()
+    const { profession, professionCategory, ...educationFields } = DataToUpdate
+    validateProfessionCategory(professionCategory)
+    const occupation = {}
+    if (profession !== undefined) occupation.profession = profession
+    if (professionCategory !== undefined) occupation.professionCategory = professionCategory
 
-      const UpdateEducation = await Education.findOneAndUpdate(
-        { user: Id },
-        {
-          ...DataToUpdate
-        },
-        {
-          new: true
-        }
-      )
-      if (UpdateEducation) {
-        return UpdateEducation
-      } else {
-        return { msg: 'Not Found!' }
+    return User.db.transaction(async session => {
+      if (Object.keys(occupation).length) {
+        const result = await User.updateOne(
+          { _id: Id }, { $set: occupation }, { session, runValidators: true }
+        )
+        if (!result.matchedCount) throw new Error('Profile not found')
       }
-    } catch (error) {
-      console.log(error)
-    }
+      const education = await Education.findOneAndUpdate(
+        { user: Id },
+        { $set: educationFields },
+        { session, new: true, upsert: true, runValidators: true }
+      )
+      return { ...education.toObject(), ...occupation }
+    })
   }
 
   async DeleteEducationById (id) {

@@ -1,3 +1,4 @@
+import { professionCategoryLabel } from '@/utility/professions'
 import React from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -34,7 +35,7 @@ export default function Card ({ user, handleLike, variant }) {
     { label: getText('height', ln), value: user?.height ? heightToFeet(user.height, ln) : '—' },
     { label: getText('color', ln), value: <Ln item={user?.skinColor || '—'} /> },
     { label: bn ? 'অবস্থান' : 'Location', value: user?.city || '—' },
-    { label: getText('ocupation', ln), value: <Ln item={user?.profession || '—'} /> }
+    { label: getText('ocupation', ln), value: <>{professionCategoryLabel(user?.professionCategory, ln)}{user?.professionCategory && user?.profession ? ' · ' : ''}<Ln item={user?.profession || (user?.professionCategory ? '' : '—')} /></> }
   ]
   return <article className={styles.container + (variant === 'glass' ? ' ' + styles.glassCard : '')}>
     <Link href={profileHref} className={styles.profileLink} aria-label={(bn ? 'প্রোফাইল দেখুন ' : 'View profile ') + (user?.profileId || '')}>
