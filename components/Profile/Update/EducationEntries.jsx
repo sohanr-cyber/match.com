@@ -40,7 +40,7 @@ export default function EducationEntries({ entries, onChange, ln }) {
           ? ['বিভাগ / ডিপার্টমেন্ট', 'Department']
           : educationFocusLabels[config[3]];
       const title = index === 0
-        ? (bn ? 'সাম্প্রতিক শিক্ষা' : 'Most recent education')
+        ? (bn ? 'শিক্ষা' : 'Education')
         : (bn ? `অতিরিক্ত যোগ্যতা ${index}` : `Additional qualification ${index}`);
       return <fieldset className={styles.educationEntry} key={key}>
         <legend>{title}</legend>
