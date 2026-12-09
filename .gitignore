@@ -11,6 +11,7 @@
 
 # next.js
 /.next/
+/.next-bundle-analysis/
 /out/
 
 # production

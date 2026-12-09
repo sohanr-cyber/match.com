@@ -27,3 +27,5 @@
         padding: 10px;
     }
 } */
+/* Mobile app layout */
+@media(max-width:600px){.wrapper{padding:16px 12px;min-width:0}.flex{width:100%;gap:14px}.flex>*{min-width:0;max-width:100%}}

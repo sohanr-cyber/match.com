@@ -8,8 +8,8 @@ const Icon = ({ allowed, image, handleClick, title }) => {
       style={{
         padding: '10px 5px',
         borderRadius: '5px',
-        background: 'rgb(0, 0 , 0 ,0.1)',
-        border: '1px solid black',
+        background: 'rgba(var(--theme-ink-rgb), .1)',
+        border: '1px solid var(--brand-ink)',
         display: 'flex',
         alignContent: 'center',
         justifyContent: 'center',

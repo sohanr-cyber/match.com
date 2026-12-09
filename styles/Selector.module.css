@@ -13,7 +13,7 @@
 
 .wrapper .items {
     position: absolute;
-    background-color: rgb(255, 255, 255);
+    background-color: var(--palette-156);
     max-height: 180px;
     overflow-y: scroll;
     right: 0;

@@ -12,6 +12,7 @@ import { showSnackBar } from '@/redux/notistackSlice'
 import Link from 'next/link'
 import AuthFrame from '@/components/AuthFrame'
 import { normalizePhone } from '@/utility/phone'
+import { authMessage } from '@/utility/authMessages'
 
 const Login = () => {
   const router = useRouter()
@@ -26,21 +27,21 @@ const Login = () => {
   const handleLogin = async event => {
     event.preventDefault()
     if (!(legacyEmail ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) : normalizePhone(phone)) || !password) {
-      dispatch(showSnackBar({ message: 'Fill All The Field', option: { variant: 'error' } }))
+      dispatch(showSnackBar({ message: bn ? 'সঠিক ফোন নম্বর বা ইমেইল এবং পাসওয়ার্ড লিখুন।' : 'Enter a valid phone number or email and password.', option: { variant: 'error' } }))
       return
     }
     dispatch(startLoading())
     try {
       const { data } = await axios.post('/api/auth/login', legacyEmail ? { email, password } : { phone, password })
       if (data.error) {
-        dispatch(showSnackBar({ message: data.error, option: { variant: 'error' } }))
+        dispatch(showSnackBar({ message: authMessage(data.error, bn), option: { variant: 'error' } }))
       } else {
-        dispatch(showSnackBar({ message: 'Logged In Successfully', option: { variant: 'success' } }))
+        dispatch(showSnackBar({ message: bn ? 'সফলভাবে লগইন হয়েছে।' : 'Signed in successfully.', option: { variant: 'success' } }))
         dispatch(login(data))
         router.push(data.isVerified || data.legacyEmail ? '/profile/' + data.profileId : '/verify')
       }
     } catch (error) {
-      dispatch(showSnackBar({ message: 'Something Went Wrong!', option: { variant: 'error' } }))
+      dispatch(showSnackBar({ message: bn ? 'লগইন করা যায়নি। আবার চেষ্টা করুন।' : 'Could not sign in. Please try again.', option: { variant: 'error' } }))
       console.error(error)
     } finally {
       dispatch(finishLoading())

@@ -5,15 +5,15 @@ const dict = {
   },
   register: {
     en: 'Signup',
-    bn: 'রেজিস্ট্রেশন'
+    bn: 'অ্যাকাউন্ট তৈরি করুন'
   },
   signup: {
     en: 'Signup',
-    bn: 'রেজিস্ট্রেশন'
+    bn: 'অ্যাকাউন্ট তৈরি করুন'
   },
   email: {
     en: 'Enter Your Email',
-    bn: 'আপনার ইমেল লিখুন'
+    bn: 'আপনার ইমেইল লিখুন'
   },
   password: {
     en: 'Enter Your Password',
@@ -37,7 +37,7 @@ const dict = {
   },
   verify: {
     en: 'Verify',
-    bn: 'ভেরিফাই'
+    bn: 'যাচাই করুন'
   },
   rEmail: {
     en: 'Type Your Email',
@@ -57,7 +57,7 @@ const dict = {
   },
   submit: {
     en: 'Submit',
-    bn: 'সাবমিট'
+    bn: 'জমা দিন'
   },
   reset: {
     en: 'Reset',

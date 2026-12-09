@@ -9,6 +9,7 @@ import { NextSeo } from 'next-seo'
 import { getText as seoText } from '@/Translation/seo'
 import { showSnackBar } from '@/redux/notistackSlice'
 import AuthFrame from '@/components/AuthFrame'
+import { authMessage } from '@/utility/authMessages'
 
 const Verify = () => {
   const router = useRouter()
@@ -21,21 +22,21 @@ const Verify = () => {
   const verifyCode = async event => {
     event.preventDefault()
     if (!userInfo?.id || !/^\d{6}$/.test(code)) {
-      dispatch(showSnackBar({ message: 'Enter the six-digit code sent to your phone.', option: { variant: 'error' } }))
+      dispatch(showSnackBar({ message: bn ? 'ফোনে পাঠানো ৬ সংখ্যার কোডটি লিখুন।' : 'Enter the six-digit code sent to your phone.', option: { variant: 'error' } }))
       return
     }
     dispatch(startLoading())
     try {
       const { data } = await axios.post('/api/auth/verify', { code, userId: userInfo.id })
       if (data.error) {
-        dispatch(showSnackBar({ message: data.error, option: { variant: 'error' } }))
+        dispatch(showSnackBar({ message: authMessage(data.error, bn), option: { variant: 'error' } }))
       } else {
         dispatch(login(data))
-        dispatch(showSnackBar({ message: 'Phone number verified.', option: { variant: 'success' } }))
+        dispatch(showSnackBar({ message: bn ? 'ফোন নম্বর যাচাই হয়েছে।' : 'Phone number verified.', option: { variant: 'success' } }))
         router.push('/profile/' + data.profileId)
       }
     } catch (error) {
-      dispatch(showSnackBar({ message: 'Could not verify the code.', option: { variant: 'error' } }))
+      dispatch(showSnackBar({ message: bn ? 'কোড যাচাই করা যায়নি। আবার চেষ্টা করুন।' : 'Could not verify the code.', option: { variant: 'error' } }))
     } finally {
       dispatch(finishLoading())
     }
@@ -43,15 +44,15 @@ const Verify = () => {
 
   const resendCode = async () => {
     if (!userInfo?.phone) {
-      dispatch(showSnackBar({ message: 'Please sign in again to resend the code.', option: { variant: 'error' } }))
+      dispatch(showSnackBar({ message: bn ? 'নতুন কোড পেতে আবার লগইন করুন।' : 'Please sign in again to resend the code.', option: { variant: 'error' } }))
       return
     }
     dispatch(startLoading())
     try {
       const { data } = await axios.put('/api/auth/verify', { phone: userInfo.phone })
-      dispatch(showSnackBar({ message: data.error || data.message, option: { variant: data.error ? 'error' : 'success' } }))
+      dispatch(showSnackBar({ message: authMessage(data.error || data.message, bn), option: { variant: data.error ? 'error' : 'success' } }))
     } catch (error) {
-      dispatch(showSnackBar({ message: 'Could not send SMS. Please try again.', option: { variant: 'error' } }))
+      dispatch(showSnackBar({ message: bn ? 'এসএমএস পাঠানো যায়নি। আবার চেষ্টা করুন।' : 'Could not send SMS. Please try again.', option: { variant: 'error' } }))
     } finally {
       dispatch(finishLoading())
     }

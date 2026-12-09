@@ -1,11 +1,11 @@
 const dict = {
   h1: {
     en: 'How Muslim Match Maker Works',
-    bn: 'কিভাবে আমাদের সাথে সংযুক্ত হবেন'
+    bn: 'যেভাবে শুরু করবেন'
   },
   p: {
     en: 'Simple Steps to Start Connecting',
-    bn: '3 টি সহজ ধাপে শুরু করুন৷'
+    bn: '৩টি সহজ ধাপে শুরু করুন'
   },
   c1h: {
     en: 'Create Your Profile',
@@ -13,7 +13,7 @@ const dict = {
   },
   c1p: {
     en: 'Create your profile with required data',
-    bn: 'প্রয়োজনীয় ডেটা দিয়ে আপনার প্রোফাইল তৈরি করুন'
+    bn: 'প্রয়োজনীয় তথ্য দিয়ে আপনার প্রোফাইল তৈরি করুন'
   },
   c2h: {
     en: 'Search Your Partner',
@@ -21,7 +21,7 @@ const dict = {
   },
   c2p: {
     en: 'Browse to search your partne',
-    bn: 'আপনার জীবনসঙ্গী অনুসন্ধান করতে ব্রাউজ করুন'
+    bn: 'আপনার পছন্দ অনুযায়ী প্রোফাইল খুঁজুন'
   },
   c3h: {
     en: 'Start Communication',

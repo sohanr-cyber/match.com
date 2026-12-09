@@ -9,7 +9,7 @@
     margin: 25px 0;
     font-size: 0.9em;
     font-family: sans-serif;
-    /* box-shadow: 0 0 20px rgba(0, 0, 0, 0.15); */
+    /* box-shadow: 0 0 20px var(--palette-507); */
 }
 
 
@@ -54,3 +54,5 @@
         padding: 0 15px;
     }
 }
+/* Mobile app layout */
+@media(max-width:600px){.wrapper{padding:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}.wrapper table{margin:16px 0;font-family:var(--font-body)}.wrapper table tr td,.wrapper table tr th{min-width:140px;padding:12px}.action .left .btn,.action .right .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px}}

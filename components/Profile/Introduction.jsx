@@ -105,10 +105,10 @@ const Introduction = ({ data: profile, ln }) => {
   return (
     <div className={styles.wrapper}>
       {isClient && profile._id == userInfo?.id && !profile.isVerified && (
-        <p className={styles.error} style={{ color: 'red' }}>
+        <p className={styles.error} style={{ color: 'var(--status-error)' }}>
           You are not verified yet . To verify{' '}
           <span
-            style={{ color: 'blue', cursor: 'pointer' }}
+            style={{ color: 'var(--text-primary)', cursor: 'pointer' }}
             onClick={() => verify()}
           >
             Click Here{' '}
@@ -147,9 +147,9 @@ const Introduction = ({ data: profile, ln }) => {
                 ) && (
                   <button type='button' className={styles.icon} onClick={() => saveProfile()} aria-label={ln === 'bn' ? 'প্রোফাইল সংরক্ষণ করুন' : 'Save profile'}>
                     {saverIds?.find(i => i == userInfo?.id) ? (
-                      <FavoriteIcon style={{ color: 'red' }} />
+                      <FavoriteIcon style={{ color: 'var(--status-error)' }} />
                     ) : (
-                      <FavoriteBorderIcon style={{ color: 'red' }} />
+                      <FavoriteBorderIcon style={{ color: 'var(--status-error)' }} />
                     )}
                   </button>
                 )}
@@ -157,7 +157,7 @@ const Introduction = ({ data: profile, ln }) => {
                   userInfo?.id == router.query.id) && (
                   <button type='button' className={styles.icon} aria-label={ln === 'bn' ? 'প্রোফাইল সম্পাদনা করুন' : 'Edit profile'} onClick={() => router.push(`/profile/update/${profile.profileId}?update=basic`)}>
                     <EditNoteIcon
-                      style={{ color: 'green' }}
+                      style={{ color: 'var(--text-primary)' }}
                     />
                   </button>
                 )}

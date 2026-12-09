@@ -10,6 +10,11 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import FavoriteIcon from '@mui/icons-material/Favorite'
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye'
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded'
+import CakeOutlinedIcon from '@mui/icons-material/CakeOutlined'
+import StraightenRoundedIcon from '@mui/icons-material/StraightenRounded'
+import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined'
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined'
+import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded'
 import styles from '@/styles/Profile/Card.module.css'
 
 function ProfileSymbol () {
@@ -31,11 +36,11 @@ export default function Card ({ user, handleLike, variant }) {
   const count = value => bn ? englishToBangla(String(value || 0), ln) : value || 0
   const profileHref = '/profile/' + (user?.profileId || user?._id)
   const fields = [
-    { label: getText('age', ln), value: user?.bornAt ? calculateAge(user.bornAt, ln) : '—' },
-    { label: getText('height', ln), value: user?.height ? heightToFeet(user.height, ln) : '—' },
-    { label: getText('color', ln), value: <Ln item={user?.skinColor || '—'} /> },
-    { label: bn ? 'অবস্থান' : 'Location', value: user?.city || '—' },
-    { label: getText('ocupation', ln), value: <>{professionCategoryLabel(user?.professionCategory, ln)}{user?.professionCategory && user?.profession ? ' · ' : ''}<Ln item={user?.profession || (user?.professionCategory ? '' : '—')} /></> }
+    { label: getText('age', ln), icon: CakeOutlinedIcon, value: user?.bornAt ? calculateAge(user.bornAt, ln) : '—' },
+    { label: getText('height', ln), icon: StraightenRoundedIcon, value: user?.height ? heightToFeet(user.height, ln) : '—' },
+    { label: getText('color', ln), icon: PaletteOutlinedIcon, value: <Ln item={user?.skinColor || '—'} /> },
+    { label: bn ? 'অবস্থান' : 'Location', icon: PlaceOutlinedIcon, value: <Ln item={user?.city || '—'} /> },
+    { label: getText('ocupation', ln), icon: WorkOutlineRoundedIcon, value: <>{professionCategoryLabel(user?.professionCategory, ln)}{user?.professionCategory && user?.profession ? ' · ' : ''}<Ln item={user?.profession || (user?.professionCategory ? '' : '—')} /></> }
   ]
   return <article className={styles.container + (variant === 'glass' ? ' ' + styles.glassCard : '')}>
     <Link href={profileHref} className={styles.profileLink} aria-label={(bn ? 'প্রোফাইল দেখুন ' : 'View profile ') + (user?.profileId || '')}>
@@ -49,7 +54,7 @@ export default function Card ({ user, handleLike, variant }) {
         {user?.isVerified && <span className={styles.verified} title={bn ? 'যাচাইকৃত' : 'Verified'}><VerifiedRoundedIcon /><span className={styles.srOnly}>{bn ? 'যাচাইকৃত' : 'Verified'}</span></span>}
       </div>
       <dl className={styles.details}>
-        {fields.map(field => <div key={field.label} className={styles.fact}><dt>{field.label}</dt><dd>{field.value}</dd></div>)}
+        {fields.map(({ label, value, icon: Icon }) => <div key={label} className={styles.fact}><dt><Icon aria-hidden='true' /> <span>{label}</span></dt><dd>{value}</dd></div>)}
       </dl>
       <span className={styles.viewProfile}>{bn ? 'প্রোফাইল দেখুন' : 'View profile'}<span aria-hidden='true'>↗</span></span>
     </Link>

@@ -10,6 +10,7 @@ import ProfilePhotos from '@/database/model/ProfilePhotos'
 import { connectedProposalStatuses } from '@/utility/proposal-timeline'
 import { isValidObjectId } from '@/utility/helper'
 import { isAuth } from '@/utils'
+import { PUBLIC_PROFILE_PHOTOS_ENABLED, effectivePhotoVisibility } from '@/utility/photo-privacy'
 
 export const config = { api: { bodyParser: { sizeLimit: '5mb' } } }
 const handler = nextConnect()
@@ -38,17 +39,18 @@ handler.get(async (req, res) => {
     if (header) {
       try { viewer = jwt.verify(header[1], APP_SECRET)._id } catch { viewer = null }
     }
-    if (!viewer || !isValidObjectId(String(viewer))) return res.status(403).json({ error: 'Not authorized' })
+    if (viewer && !isValidObjectId(String(viewer))) viewer = null
     const own = String(viewer) === String(target._id)
-    const viewerAccount = own ? null : await User.findById(viewer).select('role').lean()
+    const viewerAccount = !viewer || own ? null : await User.findById(viewer).select('role').lean()
     const admin = viewerAccount?.role === 'admin'
-    const connected = own || admin || await Proposal.exists({
+    const record = await ProfilePhotos.findOne({ user: target._id }).lean()
+    const visibility = effectivePhotoVisibility(record)
+    const connected = visibility === 'public' || own || admin || (viewer && await Proposal.exists({
       status: { $in: connectedProposalStatuses },
       $or: [{ sender: viewer, reciever: target._id }, { sender: target._id, reciever: viewer }]
-    })
+    }))
     if (!connected) return res.status(403).json({ error: 'Not authorized' })
     res.setHeader('Cache-Control', 'private, no-store')
-    const record = await ProfilePhotos.findOne({ user: target._id }).lean()
     const photos = record?.photos || []
     if (req.query.photo) {
       if (!isValidObjectId(String(req.query.photo))) return res.status(404).end()
@@ -66,13 +68,30 @@ handler.get(async (req, res) => {
       const bytes = Buffer.isBuffer(photo.data) ? photo.data : photo.data.buffer
       return res.status(200).send(bytes)
     }
-    return res.status(200).json({ photos: photos.map(photo => ({ id: String(photo._id), createdAt: photo.createdAt })) })
+    return res.status(200).json({ visibility, photos: photos.map(photo => ({ id: String(photo._id), createdAt: photo.createdAt })) })
   } catch {
     return res.status(500).json({ error: 'Could not load photos' })
   }
 })
 
 handler.use(isAuth)
+
+handler.patch(async (req, res) => {
+  try {
+    if (!PUBLIC_PROFILE_PHOTOS_ENABLED) return res.status(403).json({ error: 'Public photo settings are currently disabled' })
+    const visibility = req.body?.visibility
+    if (!['accepted', 'public'].includes(visibility)) return res.status(400).json({ error: 'Invalid visibility' })
+    await db.connect()
+    const target = await getTarget(req.query.id)
+    if (!target) return res.status(404).json({ error: 'Profile not found' })
+    if (String(target._id) !== String(req.user._id)) return res.status(403).json({ error: 'Not authorized' })
+    await ProfilePhotos.updateOne({ user: target._id }, { $set: { visibility }, $setOnInsert: { user: target._id, photos: [] } }, { upsert: true, runValidators: true })
+    return res.status(200).json({ visibility })
+  } catch {
+    return res.status(500).json({ error: 'Could not update photo settings' })
+  }
+})
+
 
 handler.post(async (req, res) => {
   let uploaded

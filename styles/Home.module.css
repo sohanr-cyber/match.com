@@ -120,7 +120,7 @@
   transform: translateZ(0);
   border-radius: var(--border-radius);
   overflow: hidden;
-  box-shadow: 0px 2px 8px -1px #0000001a;
+  box-shadow: 0px 2px 8px -1px var(--palette-101);
 }
 
 .thirteen::before,
@@ -264,7 +264,7 @@
 
   .logo,
   .thirteen img {
-    filter: invert(1) drop-shadow(0 0 0.3rem #ffffff70);
+    filter: invert(1) drop-shadow(0 0 0.3rem var(--palette-102));
   }
 }
 

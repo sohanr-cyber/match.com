@@ -289,7 +289,7 @@ const Basic = ({ expectation: data, ln, onChange }) => {
             ></textarea>
           </div>
         </form>
-        {error && <p style={{ color: 'red', fontSize: '90%' }}>{error}</p>}
+        {error && <p style={{ color: 'var(--status-error)', fontSize: '90%' }}>{error}</p>}
         <button type="button" className={styles.save} onClick={() => update()}>
           {getText('save', ln)}
         </button>

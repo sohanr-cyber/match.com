@@ -21,15 +21,15 @@ const dict = {
   },
   color: {
     en: 'Skin Color',
-    bn: 'গায়ের  রঙ'
+    bn: 'গায়ের রঙ'
   },
   body: {
     en: 'Body Type',
-    bn: 'শারীরিক ধরণ '
+    bn: 'শারীরিক গঠন'
   },
   bodyType: {
     en: 'Body Type',
-    bn: 'শারীরিক ধরণ '
+    bn: 'শারীরিক গঠন'
   },
   education: {
     en: 'Education',
@@ -62,7 +62,7 @@ const dict = {
   },
   createdAt: {
     en: 'Biodate Created At',
-    bn: 'বায়োডাটা তৈরীর সময়'
+    bn: 'বায়োডাটা তৈরির সময়'
   },
   // ...Physical Attribute
   pa: {
@@ -88,7 +88,7 @@ const dict = {
   },
   issue: {
     en: 'Do you have any mental or physical illness?',
-    bn: 'আপনার মানসিক বা শারীরিক কোন রোগ আছে কিনা?'
+    bn: 'স্বাস্থ্য সম্পর্কে জানাতে চান এমন কিছু আছে কি?'
   },
 
   // ... education & career

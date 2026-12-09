@@ -1,7 +1,7 @@
 const dict = {
   t: {
     en: 'Why are you waiting for you dream Partner ?',
-    bn: 'কেন আপনি আপনার স্বপ্নের সঙ্গীর জন্য অপেক্ষা করছেন?'
+    bn: 'আপনার জীবনসঙ্গী খোঁজা শুরু করুন'
   },
   btn: {
     en: 'Register Here',
@@ -9,7 +9,7 @@ const dict = {
   },
   searchBy: {
     en: 'Search By Profile Id',
-    bn: 'প্রোফাইল আইডি দ্বারা অনুসন্ধান করুন'
+    bn: 'প্রোফাইল আইডি দিয়ে খুঁজুন'
   }
 }
 const getText = (key, ln) => {

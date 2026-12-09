@@ -1,7 +1,7 @@
 const dict = {
   c: {
     en: 'At MuslimMatchMaker.Life, we believe in fostering meaningful connections grounded in faith, culture, and shared values. Our platform is dedicated to helping individuals within the Muslim community find their ideal life partners while upholding the principles of Islam',
-    bn: 'MuslimMatchMaker.Life-এ, আমরা বিশ্বাস, সংস্কৃতি এবং ভাগ করা মূল্যবোধের ভিত্তিতে অর্থপূর্ণ সংযোগ গড়ে তুলতে বিশ্বাস করি। আমাদের প্ল্যাটফর্মটি ইসলামের নীতিগুলি সমুন্নত রেখে মুসলিম সম্প্রদায়ের মধ্যে ব্যক্তিদের তাদের আদর্শ জীবন সঙ্গী খুঁজে পেতে সহায়তা করার জন্য নিবেদিত'
+    bn: 'MuslimMatchMaker.Life বিশ্বাস ও পারস্পরিক মূল্যবোধকে গুরুত্ব দিয়ে জীবনসঙ্গী খুঁজতে সাহায্য করে।'
   },
   h1: {
     en: 'Our Site',

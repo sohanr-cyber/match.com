@@ -99,7 +99,7 @@ const Users = ({ title, dashboard, users }) => {
                     style={
                       user.active == true
                         ? { color: 'lightgreen' }
-                        : { color: 'red' }
+                        : { color: 'var(--status-error)' }
                     }
                   >
                     {user.profileId}

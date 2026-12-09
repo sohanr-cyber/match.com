@@ -24,3 +24,5 @@
         padding-top: 60px;
     }
 }
+/* Mobile app layout */
+@media(max-width:600px){.wrapper{padding:90px 18px 28px;line-height:1.8;overflow-wrap:anywhere}.wrapper .items{margin:20px 0}.wrapper .item{margin:14px 0}}

@@ -17,7 +17,7 @@ const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
   },
   [`& .${linearProgressClasses.bar}`]: {
     borderRadius: 5,
-    backgroundColor: theme.palette.mode === 'light' ? '#1a90ff' : '#308fe8'
+    backgroundColor: theme.palette.mode === 'light' ? 'var(--brand-green)' : 'var(--brand-accent)'
   }
 }))
 
@@ -41,7 +41,7 @@ function FacebookCircularProgress (props) {
         disableShrink
         sx={{
           color: theme =>
-            theme.palette.mode === 'light' ? '#1a90ff' : '#308fe8',
+            theme.palette.mode === 'light' ? 'var(--brand-green)' : 'var(--brand-accent)',
           animationDuration: '550ms',
           position: 'absolute',
           left: 0,
@@ -68,7 +68,7 @@ export default function Loading () {
         alignItems: 'center',
         justifyContent: 'center',
         zIndex: '4',
-        background: 'rgb(0 , 0 , 0 , 0.2)',
+        background: 'rgba(var(--theme-ink-rgb), .2)',
         top: '0',
         right: '0'
       }}

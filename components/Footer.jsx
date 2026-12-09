@@ -118,7 +118,7 @@ const Footer = () => {
           Design, Developed and Technical Supported by{' '}
           <span
             style={{
-              color: 'purple',
+              color: 'var(--text-primary)',
               fontSize: '110%',
               fontWeight: 'bold',
               borderBottom: '1px solid blue',

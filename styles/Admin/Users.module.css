@@ -1,6 +1,6 @@
 .wrapper {
     margin: 15px 0;
-    background: rgba(0, 187, 255, 0.1);
+    background: var(--palette-205);
     padding: 10px;
 
 }
@@ -139,3 +139,5 @@
         display: none;
     }
 }
+/* Mobile app layout */
+@media(max-width:600px){.wrapper{padding:12px;border-radius:14px;min-width:0}.wrapper .flex{flex-wrap:wrap;gap:10px}.flex .left{width:100%;min-width:0}.flex .left input{width:100%;min-height:48px}.right button{min-height:44px}.flex .plus__icon{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}}

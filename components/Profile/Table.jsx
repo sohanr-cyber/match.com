@@ -24,7 +24,7 @@ const Table = ({ proposals, acceptProposal, withdraw, decline, poke }) => {
         {proposals.map((item, index) => (
           <tr key={index}>
             <td
-              style={{ color: 'green', cursor: 'pointer' }}
+              style={{ color: 'var(--text-primary)', cursor: 'pointer' }}
               onClick={() =>
                 router.push(
                   `/profile/${

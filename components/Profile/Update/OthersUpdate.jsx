@@ -317,7 +317,7 @@ const OthersUpdate = ({ profile, setProfile, ln }) => {
           </div>
         </div>
       </form>
-      {error && <p style={{ fontSize: '80%', color: 'red' }}>{error}</p>}
+      {error && <p style={{ fontSize: '80%', color: 'var(--status-error)' }}>{error}</p>}
       <button type="button" className={styles.save} onClick={() => update()}>
         {getText('save', ln)}
       </button>

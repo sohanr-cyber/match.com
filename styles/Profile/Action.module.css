@@ -9,11 +9,11 @@
   min-height: 58px;
   max-width: calc(100vw - 32px);
   padding: 9px 18px 9px 10px;
-  border: 1px solid #b18b3f;
+  border: 1px solid var(--palette-206);
   border-radius: 999px;
-  background: linear-gradient(120deg, #e4c36f, #c99a3d);
-  box-shadow: 0 12px 30px rgba(92,65,14,.3), 0 3px 8px rgba(92,65,14,.18);
-  color: #173f32;
+  background: linear-gradient(120deg, var(--palette-207), var(--palette-208));
+  box-shadow: 0 12px 30px var(--palette-209), 0 3px 8px var(--palette-210);
+  color: var(--text-primary);
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -21,11 +21,11 @@
   cursor: pointer;
   transition: transform .2s, box-shadow .2s;
 }
-.proposalButton:hover:not(:disabled) { transform: translateY(-3px); background: linear-gradient(120deg, #edd27f, #d5a642); box-shadow: 0 16px 34px rgba(92,65,14,.36); }
-.proposalButton:focus-visible { outline: 3px solid #c7a45f; outline-offset: 4px; }
-.proposalButton:disabled { background: #edf5ef; border-color: #b9d5c3; color: #27644b; box-shadow: 0 6px 20px rgba(12,85,62,.12); cursor: default; }
-.proposalIcon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: rgba(23,63,50,.12); color: #173f32; }
+.proposalButton:hover:not(:disabled) { transform: translateY(-3px); background: linear-gradient(120deg, var(--palette-212), var(--palette-213)); box-shadow: 0 16px 34px var(--palette-214); }
+.proposalButton:focus-visible { outline: 3px solid var(--palette-215); outline-offset: 4px; }
+.proposalButton:disabled { background: var(--palette-216); border-color: var(--palette-217); color: var(--text-primary); box-shadow: 0 6px 20px var(--palette-219); cursor: default; }
+.proposalIcon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--palette-220); color: var(--text-primary); }
 .proposalIcon svg { width: 21px; height: 21px; }
-.proposalArrow { color: #173f32; font-size: 20px; }
+.proposalArrow { color: var(--text-primary); font-size: 20px; }
 @media(max-width:768px) { .proposalButton { right: 16px; bottom: calc(90px + env(safe-area-inset-bottom)); gap: 9px; min-height: 52px; padding: 7px 15px 7px 8px; font-size: 13px; }.proposalIcon { width: 36px; height: 36px; } }
 @media(prefers-reduced-motion:reduce) { .proposalButton { transition: none; } }

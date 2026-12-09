@@ -10,6 +10,7 @@ import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
 import styles from '@/styles/Profile/ProfilePhotos.module.css'
+import { PUBLIC_PROFILE_PHOTOS_ENABLED } from '@/utility/photo-privacy'
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024
 const UPLOAD_TARGET_SIZE = 3 * 1024 * 1024
@@ -47,6 +48,9 @@ export default function ProfilePhotos ({ profile, own, ln }) {
   const [photoToRemove, setPhotoToRemove] = useState(null)
   const [viewIndex, setViewIndex] = useState(null)
   const [open, setOpen] = useState(false)
+  const [visibility, setVisibility] = useState('accepted')
+  const [draftVisibility, setDraftVisibility] = useState('accepted')
+  const [confirmPublic, setConfirmPublic] = useState(false)
   const [photoSources, setPhotoSources] = useState({})
   const input = useRef(null)
   const bn = ln === 'bn'
@@ -58,9 +62,8 @@ export default function ProfilePhotos ({ profile, own, ln }) {
     let alive = true
     setVisible(false)
     setPhotos([])
-    if (!userInfo?.token) return () => { alive = false }
-    axios.get(url, { headers: { Authorization: 'Bearer ' + userInfo.token } })
-      .then(({ data }) => { if (alive) { setPhotos(data.photos); setVisible(true) } })
+    axios.get(url, { headers: userInfo?.token ? { Authorization: 'Bearer ' + userInfo.token } : {} })
+      .then(({ data }) => { if (alive) { setPhotos(data.photos); setVisibility(data.visibility || 'accepted'); setDraftVisibility(data.visibility || 'accepted'); setVisible(true) } })
       .catch(() => { if (alive) { setVisible(false); if (own) { setMessageIsError(true); setMessage(bn ? 'ছবিগুলো লোড করা যায়নি। পেজটি আবার খুলুন।' : 'Could not load photos. Reload the page.') } } })
     return () => { alive = false }
   }, [url, userInfo?.token, own, bn])
@@ -71,13 +74,13 @@ export default function ProfilePhotos ({ profile, own, ln }) {
     let active = true
     let next = 0
     setPhotoSources({})
-    if (!visible || !userInfo?.token || !photos.length) return () => controller.abort()
+    if (!visible || !open || !photos.length) return () => controller.abort()
     const load = async () => {
       while (active && next < photos.length) {
         const photo = photos[next++]
         try {
           const response = await axios.get(url, {
-            headers: { Authorization: 'Bearer ' + userInfo.token },
+            headers: userInfo?.token ? { Authorization: 'Bearer ' + userInfo.token } : {},
             params: { photo: photo.id },
             responseType: 'blob',
             signal: controller.signal
@@ -91,13 +94,13 @@ export default function ProfilePhotos ({ profile, own, ln }) {
         }
       }
     }
-    for (let i = 0; i < Math.min(3, photos.length); i++) load()
+    for (let i = 0; i < Math.min(2, photos.length); i++) load()
     return () => {
       active = false
       controller.abort()
       objectUrls.forEach(source => URL.revokeObjectURL(source))
     }
-  }, [photos, visible, url, userInfo?.token])
+  }, [photos, visible, open, url, userInfo?.token])
 
   const upload = async event => {
     const files = Array.from(event.target.files || [])
@@ -157,10 +160,27 @@ export default function ProfilePhotos ({ profile, own, ln }) {
     finally { setBusy(false); setPhotoToRemove(null) }
   }
 
+
+  const saveVisibility = async () => {
+    if (!PUBLIC_PROFILE_PHOTOS_ENABLED) return
+    setBusy(true)
+    try {
+      const { data } = await axios.patch(url, { visibility: draftVisibility }, { headers })
+      setVisibility(data.visibility)
+      setMessageIsError(false)
+      setMessage(text('ছবির গোপনীয়তা সেটিংস সংরক্ষিত হয়েছে।', 'Photo privacy settings saved.'))
+      setConfirmPublic(false)
+    } catch {
+      setMessageIsError(true)
+      setMessage(text('সেটিংস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।', 'Could not save settings. Try again.'))
+      setConfirmPublic(false)
+    } finally { setBusy(false) }
+  }
+
   if (!visible && !own) return null
   return <section className={styles.panel}>
     <div className={styles.header}>
-      <div className={styles.title}><span className={styles.icon}><PhotoLibraryOutlinedIcon /></span><div><h2>{text('প্রোফাইলের ছবি', 'Profile photos')}</h2><p>{text('গ্রহণ করা প্রস্তাবের সদস্য ও অ্যাডমিন দেখতে পারবেন', 'Visible to accepted matches and admins')}</p></div></div>
+      <div className={styles.title}><span className={styles.icon}><PhotoLibraryOutlinedIcon /></span><div><h2>{text('প্রোফাইলের ছবি', 'Profile photos')}</h2></div></div>
       <div className={styles.headerActions}>
         {own && visible && <span className={styles.photoCount} aria-label={text(`${photos.length}টি ছবি, সর্বোচ্চ ১০টি`, `${photos.length} of 10 photos`)}>{photos.length}/10</span>}
         {own && <button type='button' className={styles.addPhoto} disabled={!visible || busy || photos.length >= 10} onClick={() => { setOpen(true); input.current?.click() }} aria-label={text('ছবি যোগ করুন', 'Add photos')} title={text('ছবি যোগ করুন', 'Add photos')}>
@@ -173,6 +193,16 @@ export default function ProfilePhotos ({ profile, own, ln }) {
     </div>
     {own && <input ref={input} type='file' accept='image/jpeg,image/png,image/webp' multiple hidden onChange={upload} />}
     <div id='profile-photos-content' hidden={!open}>
+    {PUBLIC_PROFILE_PHOTOS_ENABLED && own && visible && <details className={styles.privacySettings}>
+      <summary>{text('ছবির গোপনীয়তা সেটিংস', 'Photo privacy settings')}</summary>
+      <label htmlFor='photo-visibility'>{text('কে আপনার ছবিগুলো দেখতে পারবেন?', 'Who can see your photos?')}</label>
+      <select id='photo-visibility' value={draftVisibility} disabled={busy} onChange={event => setDraftVisibility(event.target.value)}>
+        <option value='accepted'>{text('শুধু গৃহীত প্রস্তাবের সদস্য ও অ্যাডমিন', 'Accepted matches and admins')}</option>
+        <option value='public'>{text('সবার জন্য উন্মুক্ত (লগইন ছাড়াও)', 'Public (including visitors)')}</option>
+      </select>
+      <p>{text('এই সেটিং আপনার বর্তমান ও ভবিষ্যতে যোগ করা সব ছবির জন্য প্রযোজ্য।', 'This setting applies to all current and future photos.')}</p>
+      <button type='button' className={styles.settingsSave} disabled={busy || draftVisibility === visibility} onClick={() => draftVisibility === 'public' ? setConfirmPublic(true) : saveVisibility()}>{text('সেটিংস সংরক্ষণ করুন', 'Save settings')}</button>
+    </details>}
     {message && <p className={`${styles.message} ${messageIsError ? styles.error : ''}`} role={messageIsError ? 'alert' : 'status'}>{message}</p>}
     {uploading && <div className={styles.uploadPreview}>
       <Image src={uploading.image} alt={text('আপলোড হচ্ছে', 'Uploading')} width={800} height={800} unoptimized />
@@ -214,6 +244,14 @@ export default function ProfilePhotos ({ profile, own, ln }) {
           <button type='button' disabled={viewIndex === photos.length - 1} onClick={() => setViewIndex(index => index + 1)}>{text('পরের ছবি', 'Next')} <span aria-hidden='true'>→</span></button>
         </div>
       </>}
+    </Dialog>
+    <Dialog open={PUBLIC_PROFILE_PHOTOS_ENABLED && confirmPublic} onClose={() => { if (!busy) setConfirmPublic(false) }} aria-labelledby='public-photo-title' aria-describedby='public-photo-description' PaperProps={{ className: styles.dialog }}>
+      <DialogTitle id='public-photo-title' className={styles.dialogTitle}>{text('সব ছবি উন্মুক্ত করবেন?', 'Make all photos public?')}</DialogTitle>
+      <DialogContent id='public-photo-description' className={styles.dialogContent}>{text('আপনার বর্তমান ও ভবিষ্যতে যোগ করা ছবিগুলো লগইন ছাড়াই যে কেউ দেখতে ও সংরক্ষণ করতে পারবেন। পরে ব্যক্তিগত করলেও অন্যের সংরক্ষিত কপি সরানো যাবে না।', 'Anyone can view and save your current and future photos without signing in. Making them private later will not remove copies others have saved.')}</DialogContent>
+      <DialogActions className={styles.dialogActions}>
+        <button type='button' className={styles.dialogCancel} disabled={busy} onClick={() => setConfirmPublic(false)}>{text('বাতিল', 'Cancel')}</button>
+        <button type='button' className={styles.settingsSave} disabled={busy} onClick={saveVisibility}>{text(busy ? 'সংরক্ষণ হচ্ছে…' : 'উন্মুক্ত করুন', busy ? 'Saving…' : 'Make public')}</button>
+      </DialogActions>
     </Dialog>
     <Dialog open={Boolean(photoToRemove)} onClose={() => { if (!busy) setPhotoToRemove(null) }} aria-labelledby='remove-photo-title' aria-describedby='remove-photo-description' PaperProps={{ className: styles.dialog }}>
       <DialogTitle id='remove-photo-title' className={styles.dialogTitle}>{text('ছবিটি সরাতে চান?', 'Remove this photo?')}</DialogTitle>
