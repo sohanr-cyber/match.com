@@ -1,9 +1,11 @@
 import mongoose from 'mongoose'
 import { professionCategoryValues } from '@/utility/professions'
+import { FREE_CONNECTIONS } from '@/utility/connections'
 
 const userSchema = mongoose.Schema(
   {
     name: { type: String, required: true },
+    connectionCredits: { type: Number, default: FREE_CONNECTIONS, min: 0, validate: Number.isInteger, select: false },
     profileId: {
       type: String,
       required: true,
@@ -124,5 +126,6 @@ const userSchema = mongoose.Schema(
 userSchema.index({ active: 1, createdAt: -1 })
 userSchema.index({ active: 1, gender: 1, createdAt: -1 })
 
+if (mongoose.models.User && !mongoose.models.User.schema.path('connectionCredits')) mongoose.deleteModel('User')
 const User = mongoose.models.User || mongoose.model('User', userSchema)
 export default User

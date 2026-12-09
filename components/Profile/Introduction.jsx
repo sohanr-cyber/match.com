@@ -22,6 +22,7 @@ import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined'
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined'
 import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded'
 import { showSnackBar } from '@/redux/notistackSlice'
+import ConnectionWallet from '@/components/ConnectionWallet'
 const Introduction = ({ data: profile, ln }) => {
   const router = useRouter()
   const userInfo = useSelector(state => state.user.userInfo)
@@ -104,6 +105,7 @@ const Introduction = ({ data: profile, ln }) => {
   }
   return (
     <div className={styles.wrapper}>
+      {isClient && String(profile._id) === String(userInfo?.id) && <ConnectionWallet />}
       {isClient && profile._id == userInfo?.id && !profile.isVerified && (
         <p className={styles.error} style={{ color: 'var(--status-error)' }}>
           You are not verified yet . To verify{' '}

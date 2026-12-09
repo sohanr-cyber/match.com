@@ -4,6 +4,7 @@ import { useRouter } from 'next/router'
 import { useSelector } from 'react-redux'
 import axios from 'axios'
 import styles from '@/styles/Dashboard.module.css'
+import ConnectionWallet from '@/components/ConnectionWallet'
 
 const MemberDashboard = () => {
   const router = useRouter()
@@ -51,6 +52,7 @@ const MemberDashboard = () => {
           <Link href='/profile' className={styles.heroAction}>{bn ? 'মানুষ খুঁজুন' : 'Explore members'} ↗</Link>
         </header>
         {error && <div className={styles.notice} role='alert'>{error}</div>}
+        <ConnectionWallet />
         <div className={styles.stats}>
           {items.map(([label, value]) => <div className={styles.stat} key={label}><span>{label}</span><strong>{value}</strong><small>Muslim Match Maker</small></div>)}
         </div>

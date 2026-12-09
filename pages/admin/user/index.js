@@ -40,6 +40,7 @@ const AdminUsers = () => {
 
   return (
     <main className={styles.page}>
+      <Link href='/admin/connections' className={styles.updateAction}>কানেকশন পেমেন্ট যাচাই / Connection payments</Link>
       <div className={styles.inner}>
         <header className={styles.hero}>
           <div className={styles.heroCopy}>

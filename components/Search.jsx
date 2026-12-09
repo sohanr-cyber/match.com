@@ -1,4 +1,5 @@
 import Drawer from "@mui/material/Drawer";
+import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
 import { professionCategories } from "@/utility/professions";
 import { getInstituteOptionLabel } from "@/utility/institutes";
 import React, { useEffect, useState } from "react";
@@ -167,7 +168,7 @@ const Search = ({ setOpenFilter, locationData }) => {
       }}
     >
       <div className={styles.top}>
-        <div>{getText("filter", ln)}</div>
+        <div className={styles.topTitle}><span className={styles.topIcon}><TuneRoundedIcon aria-hidden='true' /></span><div><span>{getText("filter", ln)}</span><p>{ln === 'bn' ? 'আপনার পছন্দ অনুযায়ী খুঁজুন' : 'Find profiles that fit your preferences'}</p></div></div>
         <button
           type="button"
           aria-label={ln === "bn" ? "ফিল্টার বন্ধ করুন" : "Close filters"}

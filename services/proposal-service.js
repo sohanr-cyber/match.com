@@ -1,6 +1,7 @@
 import db from '@/database/connection'
 import Proposal from '@/database/model/Proposal'
 import User from '@/database/model/User'
+import { FREE_CONNECTIONS } from '@/utility/connections'
 import Message from './message-service'
 import { appendProposalEvent, proposalStages, connectedProposalStatuses } from '@/utility/proposal-timeline'
 
@@ -91,25 +92,29 @@ class ProposalService {
     ])
     if (!senderUser?.isVerified) return { error: 'Verify your account before sending proposals.' }
     if (!receiverUser?.active) return { error: 'This profile is not accepting proposals.' }
-    const duplicate = await Proposal.exists({
-      sender,
-      reciever,
-      status: { $in: proposalStages }
+    // Debit and proposal creation commit together. Concurrent requests cannot
+    // overspend, and a failed proposal does not consume a connection.
+    const result = await User.db.transaction(async session => {
+      const duplicate = await Proposal.exists({ sender, reciever, status: { $in: proposalStages } }).session(session)
+      if (duplicate) return { error: 'You already have an open proposal with this profile.' }
+      const account = await User.findOneAndUpdate(
+        { _id: sender, $expr: { $gt: [{ $ifNull: ['$connectionCredits', FREE_CONNECTIONS] }, 0] } },
+        [{ $set: { connectionCredits: { $subtract: [{ $ifNull: ['$connectionCredits', FREE_CONNECTIONS] }, 1] } } }],
+        { new: true, session }
+      ).select('+connectionCredits')
+      if (!account) return { error: 'No connections remaining.', code: 'NO_CONNECTIONS' }
+      const [proposal] = await Proposal.create([{
+        sender, reciever,
+        message: String(message || '').trim().slice(0, 1000),
+        timeline: [{ type: 'created', status: 'pending', actor: sender, actorRole: 'member', at: new Date() }]
+      }], { session })
+      await User.updateOne({ _id: sender }, { $addToSet: { proposalSent: reciever } }, { session })
+      await User.updateOne({ _id: reciever }, { $addToSet: { proposalRecieved: sender } }, { session })
+      return { ...proposal.toObject(), connectionCredits: account.connectionCredits }
     })
-    if (duplicate) return { error: 'You already have an open proposal with this profile.' }
-
-    const proposal = await Proposal.create({
-      sender,
-      reciever,
-      message: String(message || '').trim().slice(0, 1000),
-      timeline: [{ type: 'created', status: 'pending', actor: sender, actorRole: 'member', at: new Date() }]
-    })
-    await Promise.all([
-      User.updateOne({ _id: sender }, { $addToSet: { proposalSent: reciever } }),
-      User.updateOne({ _id: reciever }, { $addToSet: { proposalRecieved: sender } })
-    ])
+    if (result.error) return result
     await this.notify(reciever, 'You have a new marriage proposal. Sign in to review it.', 'new proposal', sender, 'From')
-    return proposal
+    return result
   }
 
   async UpdateProposal ({ Id, actorId }) {

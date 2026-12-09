@@ -191,3 +191,26 @@
 
 /* Mobile app layout */
 @media(max-width:600px){.wrapper{width:100vw;height:100dvh;max-height:100dvh;padding-bottom:calc(24px + env(safe-area-inset-bottom));box-shadow:none}.top{padding-top:calc(14px + env(safe-area-inset-top))}.close{min-height:44px;min-width:44px}}
+
+/* Shared theme colors, solid surfaces and generous touch targets. */
+.wrapper{width:min(430px,94vw);background:var(--filter-surface);border-right-color:var(--filter-border);border-radius:0 22px 22px 0}
+.top{gap:14px;padding:20px 18px;background:var(--filter-surface)}
+.topTitle{display:flex;align-items:center;gap:12px;min-width:0;font-size:21px;font-weight:700}
+.topTitle p{margin:4px 0 0;color:var(--text-secondary);font-family:var(--font-body);font-size:12px;font-weight:400;line-height:1.5}
+.topIcon{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--filter-border);border-radius:14px;background:var(--filter-section);color:var(--brand-green)}
+.top .close{flex:none;font-size:24px;background:var(--filter-surface);border-color:var(--filter-border)}
+.heading{margin:16px 16px 0;padding:10px 12px;border-color:var(--filter-border);border-radius:13px;background:var(--filter-section);font-size:14px}
+.togle{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border-color:var(--filter-border);background:var(--filter-surface);font:inherit;font-size:20px}
+.options{padding:12px 20px 18px}.flex{min-height:44px;gap:10px}.flex input:not([type='radio']):not([type='checkbox']){min-height:44px;border-color:var(--filter-border);background:var(--filter-surface)}
+.location .flex select{max-width:none;min-height:44px;border-color:var(--filter-border);background:var(--filter-surface);font:inherit;font-size:14px}
+.flex:has(input:checked){border-radius:9px;background:var(--filter-section)}
+.options .apply{display:flex;align-items:center;justify-content:center;min-height:46px;width:100%;border:0;font:inherit;font-weight:600}
+.reset{margin:16px 18px 2px;border-color:var(--filter-border);background:var(--filter-surface);color:var(--text-secondary);font:inherit;font-size:13px}
+.reset:hover,.top .close:hover,.togle:hover{background:var(--filter-section);border-color:var(--brand-green)}
+@media(max-width:600px){.wrapper{width:100vw;border-radius:0}.top{padding:calc(14px + env(safe-area-inset-top)) 16px 14px}.topTitle{font-size:19px}.topTitle p{font-size:11px}.heading{margin:12px 12px 0}.options{padding:12px 16px 16px}.topIcon{width:40px;height:40px;border-radius:12px}.location .flex .icon{flex-basis:76px}}
+/* Compact filter spacing and distinct destructive controls. */
+.top{gap:10px;padding:14px 16px}.heading{margin:8px 12px 0;padding:4px 10px;border-radius:11px;font-size:13px}.options{padding:6px 16px 10px}.flex{gap:8px;margin:3px 0}.location .flex{margin:6px 0}
+.reset{margin:10px 14px 2px;border-color:var(--status-error-border);background:var(--status-error-surface);color:var(--status-error);font-weight:600}
+.top .close{border-color:var(--status-error-border);background:var(--status-error-surface);color:var(--status-error)}
+.reset:hover,.top .close:hover{border-color:var(--status-error);background:var(--status-error-surface)}
+@media(max-width:600px){.top{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}.heading{margin:8px 10px 0}.options{padding:6px 14px 10px}}

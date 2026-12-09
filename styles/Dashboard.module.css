@@ -49,7 +49,10 @@
 .toolbar input { flex: 1; }
 .toolbar input:focus,.toolbar select:focus { border-color: var(--palette-055); }
 .pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; color: var(--text-primary); font-size: 12px; }
-.pager button { padding: 9px 15px; border: 1px solid var(--palette-053); border-radius: 9px; background: var(--palette-012); color: var(--text-primary); cursor: pointer; }
+.pager button { min-height:44px; padding:9px 15px; border:1px solid var(--pagination-border); border-radius:11px; background:var(--pagination-surface); color:var(--text-primary); font:inherit; font-weight:600; cursor:pointer; }
+.pager button:hover:not(:disabled){background:var(--pagination-hover);border-color:var(--brand-green)}
+.pager button:focus-visible{outline:2px solid var(--brand-accent-focus);outline-offset:2px}
+@media(max-width:420px){.pager{gap:8px;flex-wrap:wrap}.pager span{font-size:11px}.pager button{padding:9px 12px}}
 .pager button:disabled { opacity: .45; cursor: not-allowed; }
 .notice { margin: 22px 0; padding: 18px; border: 1px solid var(--palette-058); border-radius: 13px; background: var(--palette-059); color: var(--text-primary); }
 @media (max-width: 900px) { .stats { grid-template-columns: repeat(2,minmax(0,1fr)); } .grid { grid-template-columns: 1fr; } }

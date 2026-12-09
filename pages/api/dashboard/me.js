@@ -4,6 +4,7 @@ import User from '@/database/model/User'
 import Proposal from '@/database/model/Proposal'
 import { isAuth } from '@/utils'
 import nextConnect from 'next-connect'
+import { connectionBalance } from '@/utility/connections'
 
 const handler = nextConnect()
 handler.use(isAuth)
@@ -13,9 +14,10 @@ handler.get(async (req, res) => {
     await db.connect()
     const id = req.user._id
     const user = await User.findById(id)
-      .select('name profileId role isVerified active savedIds createdAt')
+      .select('name profileId role isVerified active savedIds createdAt +connectionCredits')
       .lean()
     if (!user) return res.status(404).json({ error: 'Account not found.' })
+    user.connectionCredits = connectionBalance(user.connectionCredits)
 
     const [incoming, outgoing, pending, accepted, recent] = await Promise.all([
       Proposal.countDocuments({ reciever: id }),

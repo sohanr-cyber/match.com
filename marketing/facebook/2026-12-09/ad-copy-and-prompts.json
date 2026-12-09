@@ -1,0 +1,32 @@
+{
+  "generation": "Built-in image generation; three separate reference-based redesigns.",
+  "prompts": [
+    "Use case: ads-marketing. Redesign the supplied reference advertisement as a NEW stronger Facebook feed ad for MuslimMatchMaker.Life. One finished square image, premium professional advertising art direction. Main purpose is much stronger immediate hook at phone size: massive Bengali headline, fewer words, excellent hierarchy, high contrast, restrained elegant details. Use deep purple #2E1748 and rich teal #0F766E, cream and lilac. The reference image is for subject and brand palette, not an invariant layout. Replace ALL old promotional text with the exact new Bengali text specified. Keep brand spelling ‘MuslimMatchMaker.Life’. Elegant correct Bengali typography. No fake success claims, no fake user stats, no testimonials, no extra text, no guarantees. Safe 7% margins. Reference has fictional adult couple, keep that same fictional couple, but crop closer and express a quiet warm candid moment, natural Bangladesh courtyard photographic atmosphere. Strong editorial asymmetry. Teal background panel and deep purple headline region, luxurious cream headline, small lilac accent stroke. Main headline dominating 45% of canvas, exactly two lines: ‘সারাজীবনের সঙ্গী,’ then ‘হোক মনের মতো।’ Supporting line much smaller: ‘নিজের পছন্দে খুঁজুন জীবনসঙ্গী’ . Clear CTA at bottom: ‘বায়োডাটা তৈরি করুন’ . Brand at bottom or top smaller than headline. Not a testimonial.",
+    "Use case: ads-marketing. Redesign the supplied reference advertisement as a NEW stronger Facebook feed ad for MuslimMatchMaker.Life. One finished square image, premium professional advertising art direction. Main purpose is much stronger immediate hook at phone size: massive Bengali headline, fewer words, excellent hierarchy, high contrast, restrained elegant details. Use deep purple #2E1748 and rich teal #0F766E, cream and lilac. The reference image is for subject and brand palette, not an invariant layout. Replace ALL old promotional text with the exact new Bengali text specified. Keep brand spelling ‘MuslimMatchMaker.Life’. Elegant correct Bengali typography. No fake success claims, no fake user stats, no testimonials, no extra text, no guarantees. Safe 7% margins. Preserve only the conceptual ribbons and doorway idea, refresh layout to feel like an intentional striking campaign. Deep purple background, architectural teal arch and warm glowing doorway lower half; lilac ribbon framing without crowding text. Headline huge in top half exactly: ‘বিয়ের আগে’ on first line, ‘মিলুক মূল্যবোধ।’ on second. Supporting line: ‘পছন্দ অনুযায়ী প্রোফাইল খুঁজুন’ . High contrast cream CTA: ‘প্রোফাইল দেখুন’ . Brand small at top. Modern, uncluttered, emotional but honest.",
+    "Use case: ads-marketing. Redesign the supplied reference advertisement as a NEW stronger Facebook feed ad for MuslimMatchMaker.Life. One finished square image, premium professional advertising art direction. Main purpose is much stronger immediate hook at phone size: massive Bengali headline, fewer words, excellent hierarchy, high contrast, restrained elegant details. Use deep purple #2E1748 and rich teal #0F766E, cream and lilac. The reference image is for subject and brand palette, not an invariant layout. Replace ALL old promotional text with the exact new Bengali text specified. Keep brand spelling ‘MuslimMatchMaker.Life’. Elegant correct Bengali typography. No fake success claims, no fake user stats, no testimonials, no extra text, no guarantees. Safe 7% margins. Redesign the warm cream notebook ad into a bold typographic campaign, rich dark purple type, large deep teal geometric block, subtle notebook with heart bookmark confined to lower right 30% canvas. Reduce ornamental border, much more modern bold and premium. Huge headline exactly three short lines: ‘একটি বায়োডাটা।’ then ‘নতুন সম্ভাবনার’ then ‘শুরু।’ Supporting line small: ‘নিজের কথা জানান, পরিচয় শুরু করুন’ . CTA high contrast deep teal: ‘আজই শুরু করুন’ . Brand small at top. Excellent spacing, text not overlapping objects."
+  ],
+  "creatives": [
+    {
+      "file": "01-life-partner-v2.png",
+      "headline": "সারাজীবনের সঙ্গী, হোক মনের মতো।",
+      "caption": "সারাজীবনের সঙ্গী, হোক মনের মতো।\nজীবনসঙ্গী বেছে নেওয়ার পথে পছন্দ, মূল্যবোধ ও ভবিষ্যৎ পরিকল্পনার মিল গুরুত্বপূর্ণ। MuslimMatchMaker.Life-এ নিজের বায়োডাটা তৈরি করুন, পছন্দ অনুযায়ী প্রোফাইল খুঁজুন।\nআজই শুরু হোক নতুন পরিচয়।",
+      "description": "নিজের পছন্দে জীবনসঙ্গী খোঁজার শুরু",
+      "cta": "বায়োডাটা তৈরি করুন",
+      "note": "AI-generated fictional adults; not actual members or a testimonial."
+    },
+    {
+      "file": "02-shared-values-v2.png",
+      "headline": "বিয়ের আগে মিলুক মূল্যবোধ।",
+      "caption": "বিয়ের আগে মিলুক মূল্যবোধ।\nশিক্ষা ও পেশার পাশাপাশি জীবনযাপন আর ভবিষ্যতের ভাবনাও জানার আছে। MuslimMatchMaker.Life-এ প্রোফাইল দেখুন, নিজের প্রত্যাশার সঙ্গে মিলিয়ে পরিচয় শুরু করুন।",
+      "description": "পছন্দ অনুযায়ী প্রোফাইল খুঁজুন",
+      "cta": "প্রোফাইল দেখুন"
+    },
+    {
+      "file": "03-biodata-v2.png",
+      "headline": "একটি বায়োডাটা। নতুন সম্ভাবনার শুরু।",
+      "caption": "একটি বায়োডাটা। নতুন সম্ভাবনার শুরু।\nনিজের পরিচয়, শিক্ষা, কর্মজীবন ও জীবনসঙ্গী নিয়ে প্রত্যাশা তুলে ধরুন। MuslimMatchMaker.Life-এ বায়োডাটা তৈরি করে শুরু করুন জীবনসঙ্গী খোঁজার পথচলা।",
+      "description": "নিজের কথা জানান, পরিচয় শুরু করুন",
+      "cta": "আজই শুরু করুন"
+    }
+  ]
+}

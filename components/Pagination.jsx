@@ -16,10 +16,16 @@ const Pages = ({ totalPages, currentPage }) => {
         <Pagination
           count={Math.max(1, Number(totalPages) || 1)}
           shape='rounded'
+          variant='outlined'
+          siblingCount={0}
+          boundaryCount={1}
           color='primary'
           page={Math.max(1, Number(router.query.page || currentPage) || 1)}
           onChange={(event, newPage) => updateRoute(newPage)}
-          aria-label='Profile result pages'
+          aria-label={router.locale === 'bn' ? 'প্রোফাইলের পৃষ্ঠা নির্বাচন' : 'Profile result pages'}
+          getItemAriaLabel={(type, page, selected) => router.locale === 'bn'
+            ? type === 'page' ? `${selected ? 'বর্তমান পৃষ্ঠা' : 'পৃষ্ঠা'} ${page}` : type === 'previous' ? 'আগের পৃষ্ঠা' : 'পরের পৃষ্ঠা'
+            : type === 'page' ? `${selected ? 'Current page' : 'Go to page'} ${page}` : type === 'previous' ? 'Previous page' : 'Next page'}
         />
       </Stack>
     </div>

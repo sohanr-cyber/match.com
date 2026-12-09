@@ -7,6 +7,13 @@
   --text-primary: #22252b;
   --text-secondary: #58616e;
   --text-inverse: #ffffff;
+  --pagination-border: rgba(var(--brand-green-rgb), .3);
+  --pagination-surface: rgba(var(--theme-white-rgb), 1);
+  --pagination-hover: rgba(var(--brand-green-rgb), .08);
+  --pagination-selected: var(--brand-cyan);
+  --filter-surface: rgba(var(--theme-white-rgb), 1);
+  --filter-section: rgba(var(--brand-green-rgb), .04);
+  --filter-border: rgba(var(--brand-green-rgb), .18);
   --mobile-gutter: 16px;
   --mobile-nav-space: calc(96px + env(safe-area-inset-bottom));
   --status-error: #b42318;
