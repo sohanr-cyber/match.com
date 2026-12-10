@@ -7,7 +7,6 @@ import Family from '@/components/Profile/Family'
 import Address from '@/components/Profile/Address'
 import Expectation from '@/components/Profile/Expectation'
 import Piety from '@/components/Profile/Piety'
-import BASE_URL from '@/config'
 import Action from '@/components/Activity/Action'
 import { useRouter } from 'next/router'
 import { useSelector } from 'react-redux'
@@ -39,8 +38,9 @@ const ProfileDetails = ({
     setIsClient(true)
   }, [])
 
-  const imageUrl =
-    user.gender == 'Male' ? '/images/muslimboy.png' : '/images/muslimgirl.png'
+  const profileUrl = `https://muslimmatchmaker.life${locale === 'en-US' ? '/en-US' : ''}/profile/${encodeURIComponent(user.profileId)}/`
+  const profileTitle = locale === 'bn' ? `বায়োডাটা ${user.profileId} | Muslim Match Maker` : `Biodata ${user.profileId} | Muslim Match Maker`
+  const profileDescription = locale === 'bn' ? 'Muslim Match Maker-এ এই বিয়ের বায়োডাটার বিস্তারিত ও জীবনসঙ্গীর প্রত্যাশা দেখুন।' : 'Explore this marriage biodata and partner preferences on Muslim Match Maker.'
 
   const myProfile = isClient && Boolean(
     userInfo && (
@@ -52,21 +52,14 @@ const ProfileDetails = ({
   return (
     <>
       <NextSeo
-        title={`Profile ${user?.profileId} - Muslim Match Maker`}
+        title={profileTitle}
+        description={profileDescription}
+        canonical={profileUrl}
         openGraph={{
           type: 'website',
-          url: BASE_URL,
-          title: `Profile ${user?.profileId} - Muslim Match Maker`,
-          description: `Profile ${user?.profileId} - Muslim Match Maker`,
-          images: [
-            {
-              url: imageUrl,
-
-              width: 1200,
-              height: 630,
-              alt: 'MuslimMatchMaker'
-            }
-          ]
+          url: profileUrl,
+          title: profileTitle,
+          description: profileDescription
         }}
       />
 

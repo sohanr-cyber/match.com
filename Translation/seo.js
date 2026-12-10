@@ -1,34 +1,34 @@
 const dict = {
   title: {
-    en: 'Muslim Match Maker  | Find Your Ideal Islamic  Partner',
-    bn: 'Muslim Match Maker | আপনার আদর্শ ইসলামিক বিবাহ সঙ্গী খুঁজুন'
+    en: 'Muslim Match Maker | Muslim Matrimony in Bangladesh',
+    bn: 'Muslim Match Maker | মুসলিম বিয়ের বায়োডাটা ও জীবনসঙ্গী'
   },
   desc: {
-    en: "Welcome to Muslim Match Maker, your trusted platform for Islamic matrimony. Finding a life partner who shares your faith, values, and cultural background is now easier than ever. Our platform is designed to connect Muslim singles worldwide, facilitating meaningful connections that lead to lifelong companionship and happiness. Whether you're looking for love, companionship, or marriage, Muslim Match Maker is here to help you find your perfect match.",
-    bn: 'Muslim Match Maker এ স্বাগতম, ইসলামিক বিবাহের জন্য আপনার বিশ্বস্ত প্ল্যাটফর্ম। আপনার বিশ্বাস, মূল্যবোধ এবং সাংস্কৃতিক পটভূমি শেয়ার করে এমন একজন জীবনসঙ্গী খুঁজে পাওয়া এখন আগের চেয়ে সহজ। আমাদের প্ল্যাটফর্মটি বিশ্বব্যাপী মুসলিম এককদের সংযোগ করার জন্য ডিজাইন করা হয়েছে, অর্থপূর্ণ সংযোগগুলিকে সহজতর করে যা আজীবন সাহচর্য এবং সুখের দিকে নিয়ে যায়। আপনি প্রেম, সাহচর্য বা বিবাহ খুঁজছেন কিনা, Muslim Match Maker আপনাকে আপনার নিখুঁত মিল খুঁজে পেতে সহায়তা করার জন্য এখানে।'
+    en: 'Create a marriage biodata, explore Muslim profiles in Bangladesh and connect with someone who shares your values on Muslim Match Maker.',
+    bn: 'বিয়ের বায়োডাটা তৈরি করুন, পাত্র-পাত্রীর প্রোফাইল দেখুন এবং আপনার মূল্যবোধের সঙ্গে মানানসই জীবনসঙ্গী খুঁজুন Muslim Match Maker-এ।'
   },
   loginTitle: {
     en: 'Login - Muslim Match Maker',
     bn: 'লগইন - Muslim Match Maker'
   },
   loginDesc: {
-    en: 'Log in to your Muslim Match Maker account to connect with like-minded individuals and find your perfect match',
-    bn: 'সমমনা ব্যক্তিদের সাথে সংযোগ করতে এবং আপনার নিখুঁত মিল খুঁজে পেতে আপনার Muslim Match Maker অ্যাকাউন্টে লগ ইন করুন।'
+    en: 'Log in to your Muslim Match Maker account to manage your biodata and explore profiles.',
+    bn: 'আপনার বায়োডাটা পরিচালনা করতে ও প্রোফাইল দেখতে Muslim Match Maker-এ লগইন করুন।'
   },
   registerTitle: {
     en: 'Register - Muslim Match Maker',
     bn: 'রেজিস্টার - Muslim Match Maker'
   },
   registerDesc: {
-    en: 'Join thousands of Muslims worldwide who trust Muslim Match Maker to find their life partner. Create your account today and start your journey towards finding love and companionship.',
-    bn: 'বিশ্বব্যাপী হাজার হাজার মুসলিমদের সাথে যোগ দিন যারা তাদের জীবনসঙ্গী খুঁজে পেতে মুসলিম ম্যাচ মেকারকে বিশ্বাস করে। আজই আপনার অ্যাকাউন্ট তৈরি করুন এবং প্রেম এবং সাহচর্য খোঁজার দিকে আপনার যাত্রা শুরু করুন'
+    en: 'Create your Muslim Match Maker account and marriage biodata to explore profiles and connect with potential life partners.',
+    bn: 'Muslim Match Maker-এ অ্যাকাউন্ট খুলে বিয়ের বায়োডাটা তৈরি করুন এবং পছন্দের পাত্র-পাত্রীর প্রোফাইল দেখুন।'
   }
 }
 const getText = (key, ln) => {
   if (ln == 'en-US') {
     ln = 'en'
   }
-  if (ln == 'fr') {
+  if (ln !== 'bn' && ln !== 'en') {
     ln = 'bn'
   }
   return dict[key] ? dict[key][ln] : key

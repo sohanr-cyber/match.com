@@ -1,4 +1,5 @@
 .wrapper {
+  display: block;
   position: fixed;
   z-index: 1300;
   inset: 0 auto 0 0;
@@ -13,6 +14,11 @@
   color: var(--text-primary);
   box-shadow: 18px 0 55px var(--palette-146);
 }
+.wrapper > * { flex-shrink: 0; }
+.range { padding: 8px 12px 0; }
+.rangeLabels { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; }
+.range :global(.MuiSlider-root) { color: var(--brand-green); }
+.range :global(.MuiSlider-thumb) { width: 22px; height: 22px; border: 2px solid var(--filter-surface); }
 .top {
   position: sticky;
   top: 0;

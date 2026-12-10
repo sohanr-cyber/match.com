@@ -37,5 +37,5 @@ const icons = {
 
 export default function FieldIcon ({ field }) {
   const Icon = icons[field] || InfoOutlined
-  return <Icon aria-hidden='true' className='profile-field-icon' />
+  return <Icon aria-hidden='true' className='profile-field-icon' style={{ color: ['height', 'weight', 'city', 'district', 'upazilla', 'location', 'phone', 'phone2', 'ocupation', 'career'].includes(field) ? 'var(--icon-teal)' : 'var(--icon-purple)' }} />
 }

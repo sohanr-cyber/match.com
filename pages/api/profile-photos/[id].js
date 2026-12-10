@@ -11,6 +11,7 @@ import { connectedProposalStatuses } from '@/utility/proposal-timeline'
 import { isValidObjectId } from '@/utility/helper'
 import { isAuth } from '@/utils'
 import { PUBLIC_PROFILE_PHOTOS_ENABLED, effectivePhotoVisibility } from '@/utility/photo-privacy'
+import { configurePhotoStorage } from '@/utility/cloudinary-storage'
 
 export const config = { api: { bodyParser: { sizeLimit: '5mb' } } }
 const handler = nextConnect()
@@ -30,7 +31,6 @@ function cookieViewer (req) {
 
 handler.get(async (req, res) => {
   try {
-    cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME, api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET, secure: true })
     await db.connect()
     const target = await getTarget(req.query.id)
     if (!target) return res.status(404).json({ error: 'Profile not found' })
@@ -49,7 +49,7 @@ handler.get(async (req, res) => {
       status: { $in: connectedProposalStatuses },
       $or: [{ sender: viewer, reciever: target._id }, { sender: target._id, reciever: viewer }]
     }))
-    if (!connected) return res.status(403).json({ error: 'Not authorized' })
+    if (!connected) return res.status(viewer ? 403 : 401).json({ error: viewer ? 'Not authorized' : 'Sign in again to view photos' })
     res.setHeader('Cache-Control', 'private, no-store')
     const photos = record?.photos || []
     if (req.query.photo) {
@@ -59,8 +59,9 @@ handler.get(async (req, res) => {
       res.setHeader('Content-Type', photo.contentType)
       res.setHeader('X-Content-Type-Options', 'nosniff')
       if (photo.publicId) {
+        configurePhotoStorage()
         const download = cloudinary.utils.private_download_url(photo.publicId, photo.format, { resource_type: 'image', type: 'authenticated', expires_at: Math.floor(Date.now() / 1000) + 60 })
-        const response = await fetch(download)
+        const response = await fetch(download, { signal: AbortSignal.timeout(20000), cache: 'no-store' })
         if (!response.ok) return res.status(502).json({ error: 'Could not load photo' })
         return res.status(200).send(Buffer.from(await response.arrayBuffer()))
       }
@@ -69,7 +70,8 @@ handler.get(async (req, res) => {
       return res.status(200).send(bytes)
     }
     return res.status(200).json({ visibility, photos: photos.map(photo => ({ id: String(photo._id), createdAt: photo.createdAt })) })
-  } catch {
+  } catch (error) {
+    if (error.code === 'PHOTO_STORAGE_NOT_CONFIGURED') return res.status(503).json({ error: 'Photo storage not configured' })
     return res.status(500).json({ error: 'Could not load photos' })
   }
 })
@@ -96,7 +98,7 @@ handler.patch(async (req, res) => {
 handler.post(async (req, res) => {
   let uploaded
   try {
-    if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) return res.status(503).json({ error: 'Photo storage not configured' })
+    configurePhotoStorage()
     await db.connect()
     const target = await getTarget(req.query.id)
     if (!target) return res.status(404).json({ error: 'Profile not found' })
@@ -110,7 +112,6 @@ handler.post(async (req, res) => {
     const png = bytes.length > 8 && bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))
     const webp = bytes.length > 12 && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP'
     if (!bytes.length || bytes.length > 3 * 1024 * 1024 || !({ jpeg, png, webp })[match[1]]) return res.status(400).json({ error: 'Invalid image' })
-    cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME, api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET, secure: true })
     await ProfilePhotos.updateOne({ user: target._id }, { $setOnInsert: { user: target._id, photos: [] } }, { upsert: true })
     uploaded = await cloudinary.uploader.upload(image, { resource_type: 'image', type: 'authenticated', folder: 'profile-photos' })
     const record = await ProfilePhotos.findOneAndUpdate(
@@ -125,8 +126,9 @@ handler.post(async (req, res) => {
     }
     uploaded = null
     return res.status(201).json({ photos: record.photos.map(photo => ({ id: String(photo._id), createdAt: photo.createdAt })) })
-  } catch {
+  } catch (error) {
     if (uploaded) await cloudinary.uploader.destroy(uploaded.public_id, { resource_type: 'image', type: 'authenticated' }).catch(() => {})
+    if (error.code === 'PHOTO_STORAGE_NOT_CONFIGURED') return res.status(503).json({ error: 'Photo storage not configured' })
     return res.status(500).json({ error: 'Could not save photo' })
   }
 })
@@ -141,7 +143,7 @@ handler.delete(async (req, res) => {
     const existing = await ProfilePhotos.findOne({ user: target._id })
     const photo = existing?.photos.id(req.query.photo)
     if (photo?.publicId) {
-      cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME, api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET, secure: true })
+      configurePhotoStorage()
       const result = await cloudinary.uploader.destroy(photo.publicId, { resource_type: 'image', type: 'authenticated' })
       if (!['ok', 'not found'].includes(result.result)) return res.status(502).json({ error: 'Could not remove photo' })
     }

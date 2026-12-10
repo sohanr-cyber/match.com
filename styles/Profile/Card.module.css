@@ -28,6 +28,15 @@
 .saved svg{color: var(--text-primary)}
 .profileLink:focus-visible,.save:focus-visible{outline:2px solid var(--palette-113);outline-offset:-3px;border-radius:16px}
 .srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.gender{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:7px;border:1px solid var(--filter-border);background:var(--filter-section);font-size:11px;font-weight:700;line-height:1.5}
+.gender svg{font-size:17px}
+.male{color:var(--icon-teal);background:var(--gender-male-surface);border-color:var(--gender-male-border)}
+.female{color:var(--icon-purple);background:var(--gender-female-surface);border-color:var(--gender-female-border)}
+.symbol{color:var(--icon-teal)}.warm{color:var(--icon-purple)}
+.verified{color:var(--icon-teal)}
+.fact:nth-child(odd) dt svg{color:var(--icon-purple)}
+.fact:nth-child(even) dt svg{color:var(--icon-teal)}
+.metric svg,.save svg{color:var(--icon-purple)}.saved svg{color:var(--status-error)}
 @media(max-width:760px){.profileLink{padding:15px}.heading{gap:9px}.symbol{flex-basis:54px;width:54px;height:54px;border-radius:16px}.profileId{font-size:21px}.eyebrow{font-size:7px}.interactions{padding:9px 15px}}
 @media(max-width:520px){.container{width:100%;border-radius:17px}.profileLink{padding:16px}.heading{margin-bottom:14px}.symbol{flex-basis:60px;width:60px;height:60px}.eyebrow{font-size:9px}.profileId{font-size:25px}.gender{font-size:12px}.details{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.fact{display:block;padding:8px 10px;border:0;border-radius:9px;background:var(--palette-278);font-size:12px}.fact dd{text-align:left;margin-top:3px}.fact:last-child{grid-column:1/-1}.viewProfile{font-size:13px;min-height:44px}.interactions{padding:8px 16px}.metric,.save{font-size:11px}.save{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.container,.viewProfile{transition:none}}

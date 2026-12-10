@@ -12,6 +12,7 @@ import { divisions } from '@/utility/divisions'
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded'
 import SearchOffRoundedIcon from '@mui/icons-material/SearchOffRounded'
 import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded'
+import { NextSeo } from 'next-seo'
 
 const emptyData = { users: [], totalPages: 1, totalUsers: 0, currentPage: 1 }
 
@@ -25,6 +26,7 @@ const Profile = ({ data = emptyData, locationData = divisions, dataError = false
 
   return (
     <main className={styles.wrapper}>
+      <NextSeo title={isBangla ? 'পাত্র-পাত্রীর বায়োডাটা | Muslim Match Maker' : 'Browse Muslim Marriage Biodata | Muslim Match Maker'} description={isBangla ? 'বিয়ের জন্য পাত্র-পাত্রীর বায়োডাটা দেখুন এবং আপনার পছন্দ অনুযায়ী প্রোফাইল খুঁজুন।' : 'Explore Muslim marriage biodata and filter profiles to find a compatible life partner.'} />
       {openfilter && <Search setOpenFilter={setOpenFilter} locationData={locationData?.data || []} />}
       <div className={styles.inner}>
         <header className={styles.pageHeading}>

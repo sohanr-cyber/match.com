@@ -1,4 +1,5 @@
 import Drawer from "@mui/material/Drawer";
+import Slider from "@mui/material/Slider";
 import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
 import { professionCategories } from "@/utility/professions";
 import { getInstituteOptionLabel } from "@/utility/institutes";
@@ -30,13 +31,13 @@ const Search = ({ setOpenFilter, locationData }) => {
     "gender",
     "age",
     "height",
-    "meritalStatus",
+    "maritalStatus",
   ]);
   const [age, setAge] = useState({
     min:
       router.query.minAge ||
       (router.query.bornAtTo && calculateAge(router.query.bornAtTo, "en-US")) ||
-      15,
+      18,
     max:
       router.query.maxAge ||
       (router.query.bornAtFrom &&
@@ -162,6 +163,7 @@ const Search = ({ setOpenFilter, locationData }) => {
       onClose={() => setOpenFilter(false)}
       PaperProps={{
         className: styles.wrapper,
+        sx: { display: "block" },
         role: "dialog",
         "aria-modal": true,
         "aria-label": getText("filter", ln),
@@ -188,7 +190,7 @@ const Search = ({ setOpenFilter, locationData }) => {
         className={styles.reset}
         onClick={() => {
           setLocation({ city: "All", district: "All", upazilla: "All" });
-          setAge({ min: 15, max: 50 });
+          setAge({ min: 18, max: 50 });
           setHeight({ feetFrom: 4, inchesFrom: 0, feetTo: 6, inchesTo: 11 });
           setError("");
           router.push("/profile");
@@ -346,43 +348,12 @@ const Search = ({ setOpenFilter, locationData }) => {
       </div>
       {filters.find((i) => i == "age") && (
         <div className={styles.options}>
-          <div
-            className={styles.flex}
-            style={{
-              justifyContent: "space-between",
-              gap: "10px",
-              alignItems: "center",
-            }}
-          >
-            <label>
-              {" "}
-              <Ln item={"Minimum"} />
-            </label>{" "}
-            <input
-              type="number"
-              value={age.min}
-              onChange={(e) => setAge({ ...age, min: e.target.value })}
-            />{" "}
-            <Ln item={"year"} />
-          </div>
-          <div
-            className={styles.flex}
-            style={{
-              justifyContent: "space-between",
-              gap: "10px",
-              alignItems: "center",
-            }}
-          >
-            <label>
-              {" "}
-              <Ln item={"Maximum"} />
-            </label>
-            <input
-              type="number"
-              value={age.max}
-              onChange={(e) => setAge({ ...age, max: e.target.value })}
-            />{" "}
-            <Ln item={"year"} />
+          <div className={styles.range}>
+            <div className={styles.rangeLabels}><span>{ln === 'bn' ? 'সর্বনিম্ন' : 'Minimum'}: {age.min}</span><span>{ln === 'bn' ? 'সর্বোচ্চ' : 'Maximum'}: {age.max}</span></div>
+            <Slider min={18} max={80} step={1} disableSwap value={[Number(age.min), Number(age.max)]} valueLabelDisplay="auto"
+              getAriaLabel={index => ln === 'bn' ? (index ? 'সর্বোচ্চ বয়স' : 'সর্বনিম্ন বয়স') : (index ? 'Maximum age' : 'Minimum age')}
+              getAriaValueText={value => `${value} ${ln === 'bn' ? 'বছর' : 'years'}`}
+              onChange={(_, values) => setAge({ min: values[0], max: values[1] })} />
           </div>
           <button
             type="button"
@@ -420,64 +391,14 @@ const Search = ({ setOpenFilter, locationData }) => {
       </div>
       {filters.find((i) => i == "height") && (
         <div className={styles.options}>
-          <label>
-            <Ln item={"From"} />{" "}
-          </label>{" "}
-          <div
-            className={styles.flex}
-            style={{
-              justifyContent: "space-between",
-              gap: "10px",
-              alignItems: "center",
-            }}
-          >
-            <input
-              type="number"
-              style={{ width: "60px" }}
-              value={height.feetFrom}
-              onChange={(e) =>
-                setHeight({ ...height, feetFrom: e.target.value })
-              }
-            />{" "}
-            <Ln item={"feet"} />{" "}
-            <input
-              type="number"
-              style={{ width: "60px" }}
-              value={height.inchesFrom}
-              onChange={(e) =>
-                setHeight({ ...height, inchesFrom: e.target.value })
-              }
-            />
-            <Ln item={"inches"} />{" "}
-          </div>
-          <label>
-            {" "}
-            <Ln item={"To"} />{" "}
-          </label>{" "}
-          <div
-            className={styles.flex}
-            style={{
-              justifyContent: "space-between",
-              gap: "10px",
-              alignItems: "center",
-            }}
-          >
-            <input
-              type="number"
-              style={{ width: "60px" }}
-              value={height.feetTo}
-              onChange={(e) => setHeight({ ...height, feetTo: e.target.value })}
-            />
-            <Ln item={"feet"} />{" "}
-            <input
-              type="number"
-              style={{ width: "60px" }}
-              value={height.inchesTo}
-              onChange={(e) =>
-                setHeight({ ...height, inchesTo: e.target.value })
-              }
-            />
-            <Ln item={"inches"} />{" "}
+          <div className={styles.range}>
+            <div className={styles.rangeLabels}><span>{ln === 'bn' ? 'সর্বনিম্ন' : 'Minimum'}: {height.feetFrom}′ {height.inchesFrom}″</span><span>{ln === 'bn' ? 'সর্বোচ্চ' : 'Maximum'}: {height.feetTo}′ {height.inchesTo}″</span></div>
+            <Slider min={48} max={84} step={1} disableSwap
+              value={[Number(height.feetFrom) * 12 + Number(height.inchesFrom), Number(height.feetTo) * 12 + Number(height.inchesTo)]}
+              valueLabelDisplay="auto" valueLabelFormat={value => `${Math.floor(value / 12)}′ ${value % 12}″`}
+              getAriaLabel={index => ln === 'bn' ? (index ? 'সর্বোচ্চ উচ্চতা' : 'সর্বনিম্ন উচ্চতা') : (index ? 'Maximum height' : 'Minimum height')}
+              getAriaValueText={value => `${Math.floor(value / 12)} feet ${value % 12} inches`}
+              onChange={(_, values) => setHeight({ feetFrom: Math.floor(values[0] / 12), inchesFrom: values[0] % 12, feetTo: Math.floor(values[1] / 12), inchesTo: values[1] % 12 })} />
           </div>
           <button
             type="button"

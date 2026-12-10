@@ -1,5 +1,4 @@
 import Layout from '@/components/Layout'
-import BASE_URL from '@/config'
 import { store } from '@/redux/store'
 import '@/styles/globals.css'
 import { DefaultSeo } from 'next-seo'
@@ -9,16 +8,19 @@ import Script from 'next/script'
 import { getText } from '@/Translation/seo'
 import { useRouter } from 'next/router'
 import { SnackbarProvider } from 'notistack'
-import { useEffect } from 'react'
+import { notificationComponents } from '@/components/Notification'
 
-const site = BASE_URL
+const site = 'https://muslimmatchmaker.life'
 
 export default function App ({ Component, pageProps }) {
   const router = useRouter()
   const ln = router.locale
   const title = getText('title', ln)
   const description = getText('desc', ln)
-  const imageUrl = '/images/muslim.png'
+  const imageUrl = `${site}/images/seo-share.png`
+  const path = router.asPath.split('?')[0].split('#')[0]
+  const localePrefix = ln === 'en-US' ? '/en-US' : ''
+  const canonical = `${site}${localePrefix}${path === '/' ? '/' : path.replace(/\/$/, '') + '/'}`
 
   
 
@@ -62,31 +64,26 @@ export default function App ({ Component, pageProps }) {
       <DefaultSeo
         title={title}
         description={description}
+        canonical={canonical}
         openGraph={{
           type: 'website',
-          url: site,
-          title: title,
-          description: description,
+          url: canonical,
+          siteName: 'Muslim Match Maker',
           images: [
             {
               url: imageUrl,
-              width: 1200,
-              height: 630,
+              width: 1734,
+              height: 907,
               alt: 'MuslimMatchMaker'
             }
           ]
         }}
         twitter={{
-          handle: '@MuslimMatchMaker',
-          site: '@MuslimMatchMaker',
-          cardType: 'summary_large_image',
-          title: title,
-          description: description,
-          image: imageUrl
+          cardType: 'summary_large_image'
         }}
       />
       <Provider store={store}>
-        <SnackbarProvider>
+        <SnackbarProvider maxSnack={3} autoHideDuration={6500} preventDuplicate anchorOrigin={{ vertical: 'top', horizontal: 'center' }} Components={notificationComponents} style={{ zIndex: 1500 }}>
           {' '}
           <Layout>
             <>

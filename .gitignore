@@ -12,6 +12,7 @@
 # next.js
 /.next/
 /.next-bundle-analysis/
+/.next-review/
 /out/
 
 # production

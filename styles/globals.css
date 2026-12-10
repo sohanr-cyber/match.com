@@ -7,6 +7,12 @@
   --text-primary: #22252b;
   --text-secondary: #58616e;
   --text-inverse: #ffffff;
+  --icon-teal: var(--brand-green);
+  --icon-purple: var(--brand-cyan);
+  --gender-male-surface: rgba(var(--brand-green-rgb), .08);
+  --gender-male-border: rgba(var(--brand-green-rgb), .3);
+  --gender-female-surface: rgba(var(--brand-cyan-rgb), .08);
+  --gender-female-border: rgba(var(--brand-cyan-rgb), .3);
   --pagination-border: rgba(var(--brand-green-rgb), .3);
   --pagination-surface: rgba(var(--theme-white-rgb), 1);
   --pagination-hover: rgba(var(--brand-green-rgb), .08);

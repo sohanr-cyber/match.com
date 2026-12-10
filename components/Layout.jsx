@@ -15,7 +15,7 @@ const Layout = ({ children }) => {
   const router = useRouter()
   useEffect(() => {
     if (notistack) {
-      enqueueSnackbar(notistack.message, notistack.option || 'default')
+      enqueueSnackbar(notistack.message, notistack.option || {})
     }
   }, [notistack, enqueueSnackbar])
 

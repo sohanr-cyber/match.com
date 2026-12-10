@@ -70,3 +70,5 @@
 
 .error { color: var(--status-error) !important; background: var(--status-error-surface); border-color: var(--status-error-border); }
 .error span { color: var(--status-error) !important; }
+.right .summaryGrid .key svg[class],.icon svg[class]{color:var(--icon-teal)}
+.right .summaryGrid .flex:nth-child(odd) .key svg,.verified svg[class]{color:var(--icon-purple)}

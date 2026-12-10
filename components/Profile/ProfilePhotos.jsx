@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 import axios from 'axios'
 import Image from 'next/image'
+import Link from 'next/link'
 import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined'
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded'
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined'
@@ -52,6 +53,8 @@ export default function ProfilePhotos ({ profile, own, ln }) {
   const [draftVisibility, setDraftVisibility] = useState('accepted')
   const [confirmPublic, setConfirmPublic] = useState(false)
   const [photoSources, setPhotoSources] = useState({})
+  const [retry, setRetry] = useState(0)
+  const [sessionExpired, setSessionExpired] = useState(false)
   const input = useRef(null)
   const bn = ln === 'bn'
   const text = (bangla, english) => bn ? bangla : english
@@ -62,11 +65,21 @@ export default function ProfilePhotos ({ profile, own, ln }) {
     let alive = true
     setVisible(false)
     setPhotos([])
+    setSessionExpired(false)
     axios.get(url, { headers: userInfo?.token ? { Authorization: 'Bearer ' + userInfo.token } : {} })
       .then(({ data }) => { if (alive) { setPhotos(data.photos); setVisibility(data.visibility || 'accepted'); setDraftVisibility(data.visibility || 'accepted'); setVisible(true) } })
-      .catch(() => { if (alive) { setVisible(false); if (own) { setMessageIsError(true); setMessage(bn ? 'ছবিগুলো লোড করা যায়নি। পেজটি আবার খুলুন।' : 'Could not load photos. Reload the page.') } } })
+      .catch(error => { if (alive) {
+        setVisible(false)
+        setSessionExpired(error.response?.status === 401)
+        if (own) {
+          setMessageIsError(true)
+          setMessage(error.response?.status === 401
+            ? (bn ? 'সেশনের মেয়াদ শেষ হয়েছে। আবার লগইন করুন।' : 'Your session has expired. Please sign in again.')
+            : (bn ? 'ছবিগুলো লোড করা যায়নি। আবার চেষ্টা করুন।' : 'Could not load photos. Please retry.'))
+        }
+      } })
     return () => { alive = false }
-  }, [url, userInfo?.token, own, bn])
+  }, [url, userInfo?.token, own, bn, retry])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -83,6 +96,7 @@ export default function ProfilePhotos ({ profile, own, ln }) {
             headers: userInfo?.token ? { Authorization: 'Bearer ' + userInfo.token } : {},
             params: { photo: photo.id },
             responseType: 'blob',
+            timeout: 30000,
             signal: controller.signal
           })
           if (!active) return
@@ -90,7 +104,14 @@ export default function ProfilePhotos ({ profile, own, ln }) {
           objectUrls.push(source)
           setPhotoSources(previous => ({ ...previous, [photo.id]: source }))
         } catch (error) {
-          if (active && !controller.signal.aborted) setPhotoSources(previous => ({ ...previous, [photo.id]: null }))
+          if (active && !controller.signal.aborted) {
+            setPhotoSources(previous => ({ ...previous, [photo.id]: null }))
+            setMessageIsError(true)
+            setSessionExpired(error.response?.status === 401)
+            setMessage(error.response?.status === 503
+              ? (bn ? 'ছবির সেবা সাময়িকভাবে চালু নেই। কিছুক্ষণ পর আবার চেষ্টা করুন।' : 'Photo storage is temporarily unavailable. Please try again later.')
+              : (bn ? 'ছবি লোড হয়নি। আবার চেষ্টা করুন।' : 'Photo could not load. Please retry.'))
+          }
         }
       }
     }
@@ -100,7 +121,7 @@ export default function ProfilePhotos ({ profile, own, ln }) {
       controller.abort()
       objectUrls.forEach(source => URL.revokeObjectURL(source))
     }
-  }, [photos, visible, open, url, userInfo?.token])
+  }, [photos, visible, open, url, userInfo?.token, bn])
 
   const upload = async event => {
     const files = Array.from(event.target.files || [])
@@ -191,6 +212,10 @@ export default function ProfilePhotos ({ profile, own, ln }) {
         </button>
       </div>
     </div>
+    {own && !visible && message && <p className={`${styles.message} ${styles.error}`} role='alert'>{message}</p>}
+    {messageIsError && (own || visible) && <div className={styles.recovery}>
+      {sessionExpired ? <Link href='/login'>{text('আবার লগইন করুন', 'Sign in again')}</Link> : <button type='button' disabled={busy} onClick={() => { setMessage(''); setMessageIsError(false); setRetry(value => value + 1) }}>{text('আবার চেষ্টা করুন', 'Retry loading photos')}</button>}
+    </div>}
     {own && <input ref={input} type='file' accept='image/jpeg,image/png,image/webp' multiple hidden onChange={upload} />}
     <div id='profile-photos-content' hidden={!open}>
     {PUBLIC_PROFILE_PHOTOS_ENABLED && own && visible && <details className={styles.privacySettings}>

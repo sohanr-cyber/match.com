@@ -54,7 +54,7 @@ const Login = () => {
       <AuthFrame mode='login' locale={ln}>
         <div className={styles.heading}>
           <span className={styles.kicker}>{bn ? 'আবার স্বাগতম' : 'WELCOME BACK'}</span>
-          <h2 id='auth-title'>{bn ? 'আপনার অ্যাকাউন্টে লগইন করুন' : 'Welcome back'}</h2>
+          <h2 id='auth-title'>{legacyEmail ? (bn ? 'ইমেইল দিয়ে লগইন করুন' : 'Log in with email') : (bn ? 'ফোন নম্বর দিয়ে লগইন করুন' : 'Log in with phone number')}</h2>
           <p>{bn ? 'আপনার যাত্রা যেখানে থেমেছিল, সেখান থেকেই শুরু করুন।' : 'Pick up where your journey left off.'}</p>
         </div>
         <form className={styles.form} onSubmit={handleLogin}>

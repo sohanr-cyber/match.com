@@ -10,6 +10,8 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import FavoriteIcon from '@mui/icons-material/Favorite'
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye'
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded'
+import MaleRoundedIcon from '@mui/icons-material/MaleRounded'
+import FemaleRoundedIcon from '@mui/icons-material/FemaleRounded'
 import CakeOutlinedIcon from '@mui/icons-material/CakeOutlined'
 import StraightenRoundedIcon from '@mui/icons-material/StraightenRounded'
 import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined'
@@ -49,7 +51,10 @@ export default function Card ({ user, handleLike, variant }) {
         <div className={styles.identity}>
           <span className={styles.eyebrow}>{bn ? 'সদস্য প্রোফাইল' : 'MEMBER PROFILE'}</span>
           <h3 className={styles.profileId}>#{user?.profileId || '—'}</h3>
-          <span className={styles.gender}><Ln item={user?.gender || '—'} /></span>
+          <span className={`${styles.gender} ${user?.gender === 'Male' ? styles.male : user?.gender === 'Female' ? styles.female : ''}`}>
+            {user?.gender === 'Male' ? <MaleRoundedIcon aria-hidden='true' /> : user?.gender === 'Female' ? <FemaleRoundedIcon aria-hidden='true' /> : null}
+            {user?.gender === 'Male' ? (bn ? 'পাত্র' : 'Groom') : user?.gender === 'Female' ? (bn ? 'পাত্রী' : 'Bride') : (bn ? 'লিঙ্গ উল্লেখ নেই' : 'Gender not specified')}
+          </span>
         </div>
         {user?.isVerified && <span className={styles.verified} title={bn ? 'যাচাইকৃত' : 'Verified'}><VerifiedRoundedIcon /><span className={styles.srOnly}>{bn ? 'যাচাইকৃত' : 'Verified'}</span></span>}
       </div>

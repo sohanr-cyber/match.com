@@ -18,13 +18,13 @@ function generateSiteMap (posts) {
         <loc>${BASE_URL}/register</loc>
         </url>
         <url>
-        <loc>${BASE_URL}/bn</loc>
+        <loc>${BASE_URL}/profile/</loc>
         </url>
         <url>
-        <loc>${BASE_URL}/bn/login</loc>
+        <loc>${BASE_URL}/en-US/</loc>
         </url>
         <url>
-        <loc>${BASE_URL}/bn/register</loc>
+        <loc>${BASE_URL}/en-US/profile/</loc>
         </url>
          ${posts
            .map(({ _id }) => {
