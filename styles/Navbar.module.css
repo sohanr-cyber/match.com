@@ -8,6 +8,7 @@
 .language{padding:8px 10px;font-size:12px;font-weight:600}
 .accountButton{gap:8px;padding:5px 9px;font-size:12px;font-weight:600}
 .accountButton svg{width:14px;height:14px}
+.accountButton svg,.menuButton svg{color:var(--icon-purple)}
 .avatar{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:var(--palette-108);color: var(--text-primary);font-weight:700}
 .signIn,.join{padding:11px 18px;border-radius:10px;background:var(--palette-107);color: var(--text-inverse);font-size:13px;font-weight:600;white-space:nowrap}
 .signIn:hover,.join:hover{background:var(--palette-109)}

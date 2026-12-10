@@ -156,7 +156,7 @@ const Introduction = ({ data: profile, ln }) => {
                   </button>
                 )}
                 {((isClient && userInfo?.profileId == router.query.id) ||
-                  userInfo?.id == router.query.id) && (
+                  userInfo?.id == router.query.id || userInfo?.role === 'admin') && (
                   <button type='button' className={styles.icon} aria-label={ln === 'bn' ? 'প্রোফাইল সম্পাদনা করুন' : 'Edit profile'} onClick={() => router.push(`/profile/update/${profile.profileId}?update=basic`)}>
                     <EditNoteIcon
                       style={{ color: 'var(--text-primary)' }}

@@ -2,6 +2,7 @@ import Drawer from "@mui/material/Drawer";
 import Slider from "@mui/material/Slider";
 import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
 import { professionCategories } from "@/utility/professions";
+import { selectableEducationTypes, educationTypeLabel, getEducationLevels } from "@/utility/education";
 import { getInstituteOptionLabel } from "@/utility/institutes";
 import React, { useEffect, useState } from "react";
 import styles from "../styles/Search.module.css";
@@ -10,8 +11,6 @@ import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import {
   maritalStatuses,
   institutes,
-  educationTypes,
-  educationalStatus,
   categoryFront,
   categoriesBackFront,
   skinColors,
@@ -26,6 +25,7 @@ import { getText } from "@/Translation/search";
 const Search = ({ setOpenFilter, locationData }) => {
   const router = useRouter();
   const [error, setError] = useState("");
+  const [instituteSearch, setInstituteSearch] = useState("");
   const [filters, setFilters] = useState([
     "location",
     "gender",
@@ -157,6 +157,8 @@ const Search = ({ setOpenFilter, locationData }) => {
     });
   };
   const ln = router.locale;
+  const educationLevels = [...new Map(selectableEducationTypes.flatMap(([type]) => getEducationLevels(type)).map(level => [level[0], level])).values()];
+  const matchingInstitutes = institutes.filter(item => `${item} ${getInstituteOptionLabel(item)}`.toLocaleLowerCase().includes(instituteSearch.trim().toLocaleLowerCase()));
   return (
     <Drawer
       open
@@ -597,7 +599,7 @@ const Search = ({ setOpenFilter, locationData }) => {
           className={styles.options}
           style={{ maxHeight: "30vh", overflow: "scroll" }}
         >
-          {educationTypes.map((item, index) => (
+          {selectableEducationTypes.map(([item], index) => (
             <div className={styles.flex} key={index}>
               <div className={styles.icon}>
                 {router.query.educationTypes
@@ -629,7 +631,7 @@ const Search = ({ setOpenFilter, locationData }) => {
                 )}
               </div>
               <div className={styles.value}>
-                <Ln item={item} />{" "}
+                {ln === 'bn' && item === 'Alia' ? 'আলিয়া' : ln === 'bn' && item === 'Koumi' ? 'কওমি' : educationTypeLabel(item, ln)}{" "}
               </div>
             </div>
           ))}
@@ -658,7 +660,7 @@ const Search = ({ setOpenFilter, locationData }) => {
           className={styles.options}
           style={{ maxHeight: "30vh", overflow: "scroll" }}
         >
-          {educationalStatus.map((item, index) => (
+          {educationLevels.map(([item, bnLabel, enLabel], index) => (
             <div className={styles.flex} key={index}>
               <div className={styles.icon}>
                 {router.query.educationalStatuses
@@ -690,7 +692,7 @@ const Search = ({ setOpenFilter, locationData }) => {
                 )}
               </div>
               <div className={styles.value}>
-                <Ln item={item} />{" "}
+                {ln === 'bn' ? bnLabel : enLabel}{" "}
               </div>
             </div>
           ))}
@@ -715,11 +717,13 @@ const Search = ({ setOpenFilter, locationData }) => {
         </button>{" "}
       </div>
       {filters.find((i) => i == "uni") && (
+        <div className={styles.options}>
+          <label htmlFor="institute-search">{ln === 'bn' ? 'শিক্ষাপ্রতিষ্ঠান খুঁজুন' : 'Search institutions'}</label>
+          <input id="institute-search" className={styles.instituteSearch} type="search" value={instituteSearch} onChange={event => setInstituteSearch(event.target.value)} placeholder={ln === 'bn' ? 'নাম বা সংক্ষিপ্ত নাম লিখুন' : 'Search by name or abbreviation'} />
         <div
-          className={styles.options}
-          style={{ maxHeight: "30vh", overflow: "scroll" }}
+          style={{ maxHeight: "30vh", overflowY: "auto" }}
         >
-          {institutes.map((item, index) => (
+          {matchingInstitutes.map((item, index) => (
             <div className={styles.flex} key={index}>
               <div className={styles.icon}>
                 {router.query.universityNames
@@ -753,6 +757,8 @@ const Search = ({ setOpenFilter, locationData }) => {
               <div className={styles.value}>{getInstituteOptionLabel(item)}</div>
             </div>
           ))}
+          {!matchingInstitutes.length && <p>{ln === 'bn' ? 'কোনো প্রতিষ্ঠান পাওয়া যায়নি।' : 'No institutions found.'}</p>}
+        </div>
         </div>
       )}
       {/* Allow Chose Category */}

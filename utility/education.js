@@ -7,6 +7,8 @@ export const educationTypeOptions = [
   ['Technical', 'কারিগরি', 'Technical'],
   ['Other', 'অন্যান্য', 'Other'],
 ];
+// Keep legacy pathways readable without offering them as new selections.
+export const selectableEducationTypes = educationTypeOptions.filter(([value]) => value !== 'English Medium');
 
 // value, Bengali label, English label, subject field, year/session field
 const bachelor = ['Bachelors', 'স্নাতক', 'Bachelor’s', 'department', 'session'];

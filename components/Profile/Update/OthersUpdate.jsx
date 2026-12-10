@@ -28,10 +28,11 @@ const OthersUpdate = ({ profile, setProfile, ln }) => {
   const update = async () => {
     try {
       dispatch(startLoading())
+      const { active, ...profileDetails } = profile
       const { data } = await axios.put(
         '/api/auth/register',
         {
-          ...profile,
+          ...profileDetails,
           targetUserId: profile._id
         },
         {

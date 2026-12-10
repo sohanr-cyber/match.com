@@ -2,8 +2,19 @@
 .item,.active { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; border-radius: 13px; color: var(--text-primary); font-size: 10px; font-weight: 700; line-height: 1.2; text-align: center; }
 .active { background: var(--palette-005); color: var(--text-primary); }
 .item svg,.active svg { width: 21px; height: 21px; fill: currentColor; }
+.item svg { color: var(--icon-purple); }
+.item:nth-child(even) svg, .active svg { color: var(--icon-teal); }
+.biodata svg { width: 30px; height: 30px; padding: 4px; border-radius: 10px; background: var(--btn); color: var(--text-inverse) !important; }
 .item:focus-visible,.active:focus-visible { outline: 2px solid var(--palette-007); outline-offset: -2px; }
 @media (min-width: 769px) { .nav { bottom: 18px; min-height: 72px; width: min(620px, calc(100vw - 48px)); padding: 7px; border-radius: 20px; } .item,.active { font-size: 11px; } .item svg,.active svg { width: 23px; height: 23px; } }
 
+.nav:has(.biodata){display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav:has(.biodata):has(> :nth-child(6)){grid-template-columns:repeat(7,minmax(0,1fr))}
+.nav:has(.biodata):has(> :nth-child(6)) > :nth-child(3){grid-column:4}
+.biodata{position:relative;min-width:0;gap:2px}
+.item.biodata svg,.active.biodata svg{width:38px;height:38px;padding:6px;border-radius:50%;box-shadow:0 4px 12px rgba(var(--brand-cyan-rgb),.25);color:var(--text-inverse)}
+.biodata span{font-size:10px;white-space:nowrap}
+
 /* Mobile app layout */
-@media(max-width:768px){.nav{min-height:68px;bottom:calc(8px + env(safe-area-inset-bottom));background:rgba(var(--theme-white-rgb),.98);backdrop-filter:none}.item,.active{min-height:52px;font-size:11px}.active{background:rgba(var(--brand-green-rgb),.1);box-shadow:inset 0 -3px 0 var(--brand-green)}}
+@media(max-width:768px){.nav{min-height:68px;bottom:calc(8px + env(safe-area-inset-bottom));background:rgba(var(--theme-white-rgb),.98);backdrop-filter:none}.item,.active{min-height:52px;font-size:11px}.active{background:rgba(var(--brand-green-rgb),.1);box-shadow:inset 0 -3px 0 var(--brand-green)}
+}

@@ -1,13 +1,11 @@
 import React, { useRef } from 'react';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import {
-  educationTypeOptions, educationTypeLabel, getEducationLevels, getEducationLevel,
+  selectableEducationTypes, educationTypeLabel, getEducationLevels, getEducationLevel,
   educationFocusLabels, educationGroups, educationGroupLabels, emptyEducationEntry,
 } from '@/utility/education';
 import { instituteOptions } from '@/utility/institutes';
 import styles from '@/styles/Profile/Update/Basic.module.css';
-
-const selectableEducationTypes = educationTypeOptions.filter(([value]) => value !== 'English Medium');
 
 export default function EducationEntries({ entries, onChange, ln }) {
   const bn = ln === 'bn';

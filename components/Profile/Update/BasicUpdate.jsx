@@ -81,7 +81,7 @@ const Basic = ({ profile, setProfile, locationData, ln }) => {
     }
     try {
       dispatch(startLoading());
-      const { education, educationType, institute, session, studyStatus, ...basicDetails } = profile;
+      const { education, educationType, institute, session, studyStatus, active, ...basicDetails } = profile;
       const { data } = await axios.put(
         "/api/auth/register",
         {
