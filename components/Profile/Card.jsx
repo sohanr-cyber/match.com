@@ -51,6 +51,7 @@ export default function Card ({ user, handleLike, variant }) {
         <div className={styles.identity}>
           <span className={styles.eyebrow}>{bn ? 'সদস্য প্রোফাইল' : 'MEMBER PROFILE'}</span>
           <h3 className={styles.profileId}>#{user?.profileId || '—'}</h3>
+          {user?.isDemo && <span className={styles.demoLabel}>{bn ? 'ডেমো প্রোফাইল' : 'Demo profile'}</span>}
           <span className={`${styles.gender} ${user?.gender === 'Male' ? styles.male : user?.gender === 'Female' ? styles.female : ''}`}>
             {user?.gender === 'Male' ? <MaleRoundedIcon aria-hidden='true' /> : user?.gender === 'Female' ? <FemaleRoundedIcon aria-hidden='true' /> : null}
             {user?.gender === 'Male' ? (bn ? 'পাত্র' : 'Groom') : user?.gender === 'Female' ? (bn ? 'পাত্রী' : 'Bride') : (bn ? 'লিঙ্গ উল্লেখ নেই' : 'Gender not specified')}
