@@ -85,7 +85,7 @@ export default function App ({ Component, pageProps }) {
       <Provider store={store}>
         <SnackbarProvider maxSnack={3} autoHideDuration={6500} preventDuplicate anchorOrigin={{ vertical: 'top', horizontal: 'center' }} Components={notificationComponents} style={{ zIndex: 1500 }}>
           {' '}
-          <Layout>
+          <Layout embedded={router.pathname === '/login' && router.query.embedded === '1'}>
             <>
               <NextNProgress />
               <Component {...pageProps} />

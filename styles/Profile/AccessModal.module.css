@@ -1,0 +1,25 @@
+.backdrop{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:24px;background:transparent;overflow-y:auto}
+.dialog{position:relative;width:min(440px,100%);max-height:min(680px,calc(100dvh - 48px));overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--palette-159);border-radius:22px;background:var(--palette-012);color:var(--text-primary);box-shadow:0 24px 75px var(--palette-160)}
+.dialog:focus{outline:none}.dialog :is(button,input,select,a):focus-visible{outline:3px solid var(--palette-170);outline-offset:3px}
+.close{position:absolute;top:14px;right:14px;z-index:3;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--status-error-border);border-radius:10px;background:var(--status-error-surface);color:var(--status-error);font-size:25px;cursor:pointer}
+.form{composes:form from '../Signin.module.css'}
+.field{composes:field from '../Signin.module.css';min-width:0}
+.field>span,.choices legend{color:var(--text-primary);font-size:12px;font-weight:700}
+.field select{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--palette-189);border-radius:10px;background:var(--palette-190);color:var(--text-primary);font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choices{composes:genderField from '../Signin.module.css';display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:flex;align-items:center;gap:9px;padding:8px 11px;min-height:42px;border:1px solid var(--palette-189);border-radius:10px;background:var(--palette-190);color:var(--text-primary);cursor:pointer;font-size:13px;font-weight:600}
+.choices label:has(input:checked){border-color:var(--palette-193);background:var(--palette-197)}
+.choices input{width:15px;height:15px;margin:0;accent-color:var(--palette-028);flex:none}
+.primary{composes:submit from '../Signin.module.css';font-family:inherit}
+.secondary{min-height:42px;padding:9px 12px;border:1px solid var(--palette-189);border-radius:10px;background:var(--palette-190);color:var(--text-primary);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.dialog button:disabled,.dialog input:disabled,.dialog select:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;align-items:center;gap:10px;margin-top:8px}.actions .primary{flex:1;margin-top:0}
+.links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px}.links button,.links a{border:0;background:none;padding:0;color:var(--text-primary);font:inherit;font-weight:700;cursor:pointer}.links button:hover,.links a:hover{text-decoration:underline}
+.error,.notice{font-size:13px;line-height:1.6;border-radius:10px;padding:10px 12px;margin:0 0 14px}.error{background:var(--status-error-surface);color:var(--status-error);border:1px solid var(--status-error-border)}.notice{background:var(--status-success-surface);color:var(--status-success);border:1px solid var(--filter-border)}
+.progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:0 0 20px;gap:6px}.progress li{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:10px;gap:5px;color:var(--text-secondary)}.progress li span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--palette-190);border:1px solid var(--palette-189)}.progress li[aria-current=step],.progress li[data-complete=true]{font-weight:700;color:var(--text-primary)}.progress li[aria-current=step] span,.progress li[data-complete=true] span{background:var(--btn);color:var(--text-inverse);border-color:var(--palette-193)}
+@media(max-width:760px){.backdrop{padding:16px}.dialog{width:min(440px,100%);max-height:calc(100dvh - 32px);border-radius:21px}.close{background:var(--palette-012)}}
+@media(max-width:420px){.backdrop{padding:10px}.dialog{max-height:calc(100dvh - 20px);border-radius:20px}.grid{gap:12px}.progress{margin-bottom:16px}}
+
+.previewTools{padding:12px 48px 12px 20px;border-bottom:1px solid var(--filter-border);background:var(--filter-section);font-size:12px}.previewTools p{margin:0 0 8px;color:var(--text-secondary)}.previewTools button{padding:6px 9px;margin-right:8px;border:1px solid var(--filter-border);border-radius:8px;background:var(--filter-surface);color:var(--text-primary);font:inherit;cursor:pointer}.previewTools button[aria-pressed=true]{border-color:var(--brand-green)}
+.progress button{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer}

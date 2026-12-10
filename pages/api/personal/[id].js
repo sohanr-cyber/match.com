@@ -5,6 +5,7 @@ import resolveProfileUpdateTarget from '@/utility/resolve-profile-update-target'
 import nextConnect from 'next-connect'
 
 const handler = nextConnect()
+handler.use(isAuth)
 
 handler.get(async (req, res) => {
   try {
@@ -17,7 +18,7 @@ handler.get(async (req, res) => {
   }
 })
 
-handler.use(isAuth)
+
 handler.put(async (req, res) => {
   try {
     const service = new PersonalService()

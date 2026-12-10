@@ -4,8 +4,9 @@ import resolveProfileUpdateTarget from '@/utility/resolve-profile-update-target'
 import nextConnect from 'next-connect'
 
 const handler = nextConnect()
-
 handler.use(isAuth)
+
+
 handler.get(async (req, res) => {
   try {
     const service = new AddressService()

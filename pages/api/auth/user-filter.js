@@ -1,4 +1,5 @@
 import { professionCategoryFilter, professionCategoryValues } from '@/utility/professions'
+import { listingRequiresLogin, viewerFromRequest } from '@/utility/profile-access'
 import nextConnect from 'next-connect'
 import User from '@/database/model/User'
 import faker from 'faker'
@@ -23,6 +24,7 @@ const handler = nextConnect()
 
 handler.get(async (req, res) => {
   try {
+    if (listingRequiresLogin() && !viewerFromRequest(req)) return res.status(401).json({ error: 'Sign in to browse profiles.' })
     let {
       name,
       gender,
@@ -131,7 +133,7 @@ handler.get(async (req, res) => {
       .lean()
     ])
     const totalPages = Math.ceil(totalUsers / limit)
-    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300')
+    res.setHeader('Cache-Control', listingRequiresLogin() ? 'private, no-store' : 'public, s-maxage=60, stale-while-revalidate=300')
     return res
       .status(200)
       .json({ users, totalPages, totalUsers, currentPage: page })

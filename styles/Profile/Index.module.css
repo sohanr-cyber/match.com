@@ -28,3 +28,5 @@
 /* Keep the results and filter action reachable while browsing. */
 .resultsBar{position:sticky;top:96px;z-index:20;padding:10px 0;background:var(--filter-surface);border-bottom:1px solid var(--filter-border)}
 @media(max-width:760px){.resultsBar{top:80px;padding:8px 10px;border:1px solid var(--filter-border);border-radius:12px;min-height:60px}}
+.preview{filter:blur(3px);pointer-events:none;user-select:none}
+.accessReopen{display:flex;flex-direction:column;align-items:center;gap:12px;margin:24px auto;text-align:center}

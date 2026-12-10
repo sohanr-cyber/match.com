@@ -19,6 +19,7 @@ import { NextSeo } from 'next-seo'
 import Link from 'next/link'
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
 import ProfilePhotos from '@/components/Profile/ProfilePhotos'
+import { viewerFromRequest, loginRedirect } from '@/utility/profile-access'
 
 const ProfileDetails = ({
   user,
@@ -103,6 +104,8 @@ export default ProfileDetails
 export async function getServerSideProps (context) {
   const { id } = context.query
   const { locale, req } = context
+  if (!viewerFromRequest(req)) return loginRedirect(req)
+  context.res.setHeader('Cache-Control', 'private, no-store')
   let viewerId
   try {
     const cookie = parse(req.headers.cookie || '').userInfo

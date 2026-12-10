@@ -8,7 +8,7 @@ import Chat from './Chat'
 import BottomNav from './BottomNav'
 import { useRouter } from 'next/router'
 
-const Layout = ({ children }) => {
+const Layout = ({ children, embedded = false }) => {
   const loading = useSelector(state => state.state.loading)
   const { enqueueSnackbar, closeSnackbar } = useSnackbar()
   const notistack = useSelector(state => state.notistack.notistack)
@@ -23,11 +23,11 @@ const Layout = ({ children }) => {
 
   return (
     <div>
-      <Navbar />
+      {!embedded && <Navbar />}
       {children}
-      <Footer />
-      <Chat />
-      <BottomNav />
+      {!embedded && <Footer />}
+      {!embedded && <Chat />}
+      {!embedded && <BottomNav />}
       {loading && <Loading />}
     </div>
   )

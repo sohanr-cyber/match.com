@@ -38,7 +38,10 @@ const Login = () => {
       } else {
         dispatch(showSnackBar({ message: bn ? 'সফলভাবে লগইন হয়েছে।' : 'Signed in successfully.', option: { variant: 'success' } }))
         dispatch(login(data))
-        router.push(data.isVerified || data.legacyEmail ? '/profile/' + data.profileId : '/verify')
+        const next = typeof router.query.next === 'string' && router.query.next.startsWith('/') && !router.query.next.startsWith('//') && !router.query.next.includes('\\') ? router.query.next : '/profile/' + data.profileId
+        const destination = data.isVerified || data.legacyEmail ? next : '/verify'
+        if (router.query.embedded === '1' && window.top !== window.self) window.top.location.assign(destination)
+        else router.push(destination)
       }
     } catch (error) {
       dispatch(showSnackBar({ message: bn ? 'লগইন করা যায়নি। আবার চেষ্টা করুন।' : 'Could not sign in. Please try again.', option: { variant: 'error' } }))
@@ -51,7 +54,7 @@ const Login = () => {
   return (
     <>
       <NextSeo title={seoText('loginTitle', ln)} description={seoText('loginDesc', ln)} />
-      <AuthFrame mode='login' locale={ln}>
+      <AuthFrame mode='login' locale={ln} embedded={router.query.embedded === '1'}>
         <div className={styles.heading}>
           <span className={styles.kicker}>{bn ? 'আবার স্বাগতম' : 'WELCOME BACK'}</span>
           <h2 id='auth-title'>{legacyEmail ? (bn ? 'ইমেইল দিয়ে লগইন করুন' : 'Log in with email') : (bn ? 'ফোন নম্বর দিয়ে লগইন করুন' : 'Log in with phone number')}</h2>

@@ -50,7 +50,7 @@
   letter-spacing: .13em;
   text-transform: uppercase;
 }
-.story h1 { margin: 31px 0 20px; font-size: clamp(34px, 3.3vw, 48px); line-height: 1.17; letter-spacing: -.035em; }
+.story :is(h1,h2) { margin: 31px 0 20px; font-size: clamp(34px, 3.3vw, 48px); line-height: 1.17; letter-spacing: -.035em; }
 .story p { max-width: 360px; color: var(--text-inverse); font-size: 15px; line-height: 1.8; }
 .storyRule { width: 45px; height: 2px; margin: 35px 0 18px; background: var(--palette-170); }
 .storySignature { color: var(--text-inverse); font-family: var(--font-display); font-size: 15px; letter-spacing: .03em; }
@@ -99,7 +99,7 @@
   .page { padding: 90px 15px 45px; }
   .shell { max-width: 560px; display: flex; flex-direction: column; border-radius: 21px; }
   .story { min-height: 185px; padding: 28px 30px; }
-  .story h1 { max-width: 400px; margin: 14px 0 0; font-size: 27px; }
+  .story :is(h1,h2) { max-width: 400px; margin: 14px 0 0; font-size: 27px; }
   .story p, .storyRule, .storySignature { display: none; }
   .orbit { right: -235px; bottom: -315px; }
   .formSide { padding: 31px 30px 38px; }
@@ -108,7 +108,7 @@
 @media (max-width: 420px) {
   .page { padding-inline: 9px; }
   .story { padding: 24px; min-height: 165px; }
-  .story h1 { font-size: 23px; }
+  .story :is(h1,h2) { font-size: 23px; }
   .formSide { padding: 26px 21px 32px; }
   .heading { margin: 27px 0 22px; }
   .heading h2 { font-size: 27px; }
@@ -129,4 +129,31 @@
 .legacySwitch { margin: 18px 0 0; text-align: center; }
 
 /* Mobile app layout */
-@media(max-width:600px){.page{padding:88px 12px 28px;place-items:start center}.shell{min-height:0;border-radius:20px}.story{min-height:150px;padding:24px}.story h1{font-size:27px}.eyebrow{padding:6px 10px}.formSide{padding:24px 18px 28px;width:100%}.tabs{margin-top:22px}.tab,.activeTab{min-height:44px}.heading{margin:24px 0 20px}.heading h2{font-size:27px}.field input{min-height:48px}.fieldTop{align-items:flex-start;flex-wrap:wrap}.textLink{min-height:32px;display:inline-flex;align-items:center}.switchPrompt{line-height:1.8}.option,.selectedOption{min-height:48px}.submit{min-height:48px}.wrapper{padding:88px 16px 28px}}
+@media(max-width:600px){.page{padding:88px 12px 28px;place-items:start center}.shell{min-height:0;border-radius:20px}.story{min-height:150px;padding:24px}.story :is(h1,h2){font-size:27px}.eyebrow{padding:6px 10px}.formSide{padding:24px 18px 28px;width:100%}.tabs{margin-top:22px}.tab,.activeTab{min-height:44px}.heading{margin:24px 0 20px}.heading h2{font-size:27px}.field input{min-height:48px}.fieldTop{align-items:flex-start;flex-wrap:wrap}.textLink{min-height:32px;display:inline-flex;align-items:center}.switchPrompt{line-height:1.8}.option,.selectedOption{min-height:48px}.submit{min-height:48px}.wrapper{padding:88px 16px 28px}}
+.embedded{min-height:0;padding:0;background:var(--filter-surface)}
+.embedded .shell{display:block;min-height:0;border:0;border-radius:0;box-shadow:none}
+.embedded .story{display:none}
+.embedded .formSide{min-height:0;padding:24px}
+
+/* The profile dialog uses the same authentication design at a compact size. */
+.tabs button{border:0;font-family:inherit;cursor:pointer}
+.modal{display:block;min-height:0;padding:0;background:none}
+.modal .shell{display:block;width:100%;min-height:0;border:0;border-radius:0;box-shadow:none}
+.modal .story{display:none}
+.modal .story :is(h1,h2){font-size:28px;margin:22px 0 15px}
+.modal .story p{font-size:13px;line-height:1.65}
+.modal .eyebrow{padding:6px 10px;font-size:10px}
+.modal .storyRule{margin:24px 0 14px}
+.modal .formSide{padding:24px}
+.modal .brandMark{padding-right:28px;font-size:13px;gap:8px}
+.modal .brandIcon{width:27px;height:27px;font-size:18px}
+.modal .tabs{margin-top:18px;padding:4px}
+.modal .tab,.modal .activeTab{min-height:36px}
+.modal .heading{margin:20px 0 16px}
+.modal .heading h2{font-size:26px}
+.modal .heading p{font-size:13px;line-height:1.55}
+.modal .form{gap:12px}
+.modal .field{gap:6px}
+.modal .field input{min-height:42px;padding:0 12px}
+.modal .submit{min-height:42px;margin-top:4px}
+@media(max-width:760px){.modal .story{min-height:108px;padding:18px 22px}.modal .story :is(h1,h2){font-size:22px;margin:12px 0 0}.modal .formSide{padding:20px}.modal .shell{max-width:none}.modal .tabs{margin-top:16px}.modal .heading{margin:18px 0 14px}.modal .heading h2{font-size:24px}.modal .field input,.modal .submit,.modal .tab,.modal .activeTab{min-height:44px}}
