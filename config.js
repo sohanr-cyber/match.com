@@ -15,7 +15,7 @@ if (process.env.NODE_ENV !== 'production') {
 } else {
   // BASE_URL = 'https://main.dsxlpz487o1xu.amplifyapp.com'
   // BASE_URL = 'https://www.muslimmatchmaker.xyz'
-  BASE_URL = 'https://www.muslimmatchmaker.life'
+  BASE_URL = 'https://muslimmatchmaker.life'
   GMAIL = process.env.GMAIL_USER
   PASSWORD = process.env.GMAIL_PASS
 }
