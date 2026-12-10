@@ -10,6 +10,9 @@
   --icon-teal: var(--brand-green);
   --icon-purple: var(--brand-cyan);
   --icon-accent: var(--brand-accent);
+  --section-nav-surface: linear-gradient(120deg, rgba(var(--brand-cyan-rgb), .10), rgba(var(--brand-green-rgb), .08)), var(--filter-surface);
+  --section-nav-border: rgba(var(--brand-cyan-rgb), .28);
+  --section-nav-shadow: 0 8px 22px rgba(var(--theme-ink-rgb), .16);
   --gender-male-surface: rgba(var(--brand-green-rgb), .08);
   --gender-male-border: rgba(var(--brand-green-rgb), .3);
   --gender-female-surface: rgba(var(--brand-cyan-rgb), .08);
@@ -56,6 +59,7 @@ html[lang='bn'] {
   --font-display: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
 }
 html, body { max-width: 100vw; overflow-x: hidden; font-family: var(--font-body); background: #f7f5fc; color: var(--text-primary); }
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 /* Use brand accents for informational icons; action icons inherit their button color. */
 main :where(svg.MuiSvgIcon-root):not(button svg):not(a svg):not([role='alert'] svg) { color: var(--icon-teal); }
 main :where(.profile-field-icon) { color: var(--icon-purple); }

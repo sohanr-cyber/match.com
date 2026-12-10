@@ -34,6 +34,7 @@ const proposalSchema = mongoose.Schema(
 proposalSchema.set('toJSON', { transform: (doc, ret) => { delete ret.timeline; return ret } })
 
 proposalSchema.index({ sender: 1, updatedAt: -1 })
+proposalSchema.index({ sender: 1, reciever: 1, status: 1 })
 proposalSchema.index({ reciever: 1, status: 1, updatedAt: -1 })
 
 // Next.js hot reload can retain the model compiled before timeline was added.

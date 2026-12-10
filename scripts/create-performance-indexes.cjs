@@ -9,11 +9,17 @@ async function main () {
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 })
   const users = mongoose.connection.collection('users')
   const proposals = mongoose.connection.collection('proposals')
+  const ensure = async (collection, key) => {
+    const existing = await collection.listIndexes().toArray()
+    if (!existing.some(index => JSON.stringify(index.key) === JSON.stringify(key))) await collection.createIndex(key)
+  }
   await Promise.all([
-    users.createIndex({ active: 1, createdAt: -1 }, { name: 'active_createdAt' }),
-    users.createIndex({ active: 1, gender: 1, createdAt: -1 }, { name: 'active_gender_createdAt' }),
-    proposals.createIndex({ sender: 1, updatedAt: -1 }, { name: 'sender_updatedAt' }),
-    proposals.createIndex({ reciever: 1, status: 1, updatedAt: -1 }, { name: 'reciever_status_updatedAt' })
+    ensure(users, { active: 1, createdAt: -1 }),
+    ensure(users, { active: 1, gender: 1, createdAt: -1 }),
+    ensure(users, { createdAt: -1 }),
+    ensure(proposals, { sender: 1, updatedAt: -1 }),
+    ensure(proposals, { reciever: 1, status: 1, updatedAt: -1 }),
+    ensure(proposals, { sender: 1, reciever: 1, status: 1 })
   ])
   console.log('Member and proposal indexes are ready.')
 }

@@ -124,6 +124,7 @@ const userSchema = mongoose.Schema(
 )
 
 userSchema.index({ active: 1, createdAt: -1 })
+userSchema.index({ createdAt: -1 })
 userSchema.index({ active: 1, gender: 1, createdAt: -1 })
 
 if (mongoose.models.User && !mongoose.models.User.schema.path('connectionCredits')) mongoose.deleteModel('User')

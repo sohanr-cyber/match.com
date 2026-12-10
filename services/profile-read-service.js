@@ -20,7 +20,8 @@ export async function readProfile ({ id, viewerId, update }) {
 
   const userId = user._id
   const ownProfile = Boolean(viewerId && String(userId) === String(viewerId))
-  const viewerAccount = !ownProfile && viewerId && isValidObjectId(String(viewerId))
+  const permissions = (async () => {
+    const viewerAccount = !ownProfile && viewerId && isValidObjectId(String(viewerId))
     ? await User.findById(viewerId).select('role').lean()
     : null
   const admin = viewerAccount?.role === 'admin'
@@ -33,6 +34,8 @@ export async function readProfile ({ id, viewerId, update }) {
         ]
       }))
     : false
+    return { admin, connected }
+  })()
 
   const sections = {
     family: update && update !== 'family' ? Promise.resolve(null) : Family.findOne({ user: userId }).lean(),
@@ -42,7 +45,7 @@ export async function readProfile ({ id, viewerId, update }) {
     education: update && update !== 'education' ? Promise.resolve(null) : Education.findOne({ user: userId }).lean(),
     expectation: update && update !== 'expectation' ? Promise.resolve(null) : Expectation.findOne({ user: userId }).lean()
   }
-  const [family, address, religion, physical, education, expectation] = await Promise.all(Object.values(sections))
+  const [family, address, religion, physical, education, expectation, { admin, connected }] = await Promise.all([...Object.values(sections), permissions])
 
   if (education) {
     education.profession = user.professionCategory ? user.profession || '' : user.profession || education.profession

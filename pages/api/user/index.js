@@ -14,7 +14,7 @@ handler.post(async (req, res) => {
     res.status(200).json(user)
   } catch (error) {
     console.log(error)
-    res.status(400)
+    return res.status(500).json({ error: 'Could not update proposals.' })
   }
 })
 
@@ -28,6 +28,7 @@ handler.put(async (req, res) => {
     res.status(200).json(result)
   } catch (error) {
     console.log(error)
+    return res.status(500).json({ error: 'Could not save profile.' })
   }
 })
 
@@ -40,6 +41,7 @@ handler.get(async (req, res) => {
     res.status(200).json(result)
   } catch (error) {
     console.log(error)
+    return res.status(500).json({ error: 'Could not load saved profiles.' })
   }
 })
 

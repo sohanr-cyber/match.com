@@ -50,3 +50,21 @@
 @media(max-width:600px){.sidebar{top:66px}.steps{padding:8px}.stepsHeading{padding-bottom:7px}.stepsList{gap:6px}.step,.stepActive{width:132px;min-height:60px;padding:7px}}
 /* Mobile app layout */
 @media(max-width:600px){.page{padding:88px 12px 28px}.hero{padding:22px 18px;border-radius:18px}.hero h1{font-size:27px}.hero p,.eyebrow{color:var(--text-inverse)}.viewProfile{margin-top:16px;min-height:44px}.steps{backdrop-filter:none}.sidebar{position:static}.stepsList{scroll-snap-type:x proximity}.step,.stepActive{min-height:64px;width:146px}.layout{margin-top:16px}.breadcrumb{flex-wrap:wrap}.breadcrumb a{min-height:36px;display:inline-flex;align-items:center}}
+
+/* Keep section navigation available while the form scrolls. */
+@media(min-width:851px){.sidebar{position:sticky;top:96px;align-self:start;max-height:calc(100dvh - 110px);overflow-y:auto;z-index:20}.steps{position:static}}
+@media(max-width:850px){.sidebar{position:sticky;top:94px;z-index:30;align-self:start}}
+@media(max-width:760px){.sidebar{top:80px}}
+
+/* Compact section links while keeping a usable touch target. */
+.steps{padding:9px}
+.stepsHeading{padding:5px 8px 8px}
+.stepsList{gap:3px}
+.step,.stepActive{min-height:44px;padding:5px 8px;gap:8px}
+.stepInfo{gap:3px}
+.stepsHeading{font-size:12px}.stepLabel{font-size:13px}.stepCaption{font-size:11px}
+@media(max-width:850px){.steps{padding:7px}.stepsHeading{padding:2px 5px 5px}.stepsList{gap:5px}.step,.stepActive{width:132px;min-height:46px;padding:4px 7px;gap:6px}.stepInfo{gap:3px}.stepCaption{display:none}}
+@media(max-width:850px){.stepLabel{font-size:12px}.stepStatus{font-size:10px}}
+.steps{background:var(--section-nav-surface);border-color:var(--section-nav-border);box-shadow:var(--section-nav-shadow)}
+.stepsHeading{color:var(--brand-ink);font-weight:800}
+.stepActive{border:1px solid var(--section-nav-border)}

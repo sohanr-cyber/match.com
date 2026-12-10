@@ -124,19 +124,7 @@ handler.get(async (req, res) => {
 
     const [totalUsers, users] = await Promise.all([
       User.countDocuments(filters),
-      User.find(
-      // Object.keys(filters).length > 0 ? filters : {}
-      filters,
-      {
-        password: 0,
-        salt: 0,
-        email: 0,
-        categories: 0,
-        proposalAccepted: 0,
-        proposalRecieved: 0,
-        name: 0
-      }
-    )
+      User.find(filters).select(profileCardFields)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
@@ -154,3 +142,4 @@ handler.get(async (req, res) => {
 })
 
 export default handler
+import { profileCardFields } from '@/utility/profile-card-fields'

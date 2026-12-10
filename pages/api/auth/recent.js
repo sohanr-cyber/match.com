@@ -1,42 +1,22 @@
 import nextConnect from 'next-connect'
 import User from '@/database/model/User'
-import faker from 'faker'
 import db from '@/database/connection'
-import {
-  institutes,
-  districts,
-  cities,
-  names,
-  professions,
-  marriageStatus,
-  averageMonthlyIncomes,
-  datesOfBirth,
-  upazillas,
-  skinColors,
-  heights,
-  bodyTypes,
-  sessions,
-  educationTypes,
-  maritalStatuses,
-  educationalStatus
-} from './data'
+import { profileCardFields } from '@/utility/profile-card-fields'
 
 const handler = nextConnect()
 
 handler.get(async (req, res) => {
   try {
     await db.connect()
-    const users = await User.find(
-      { active: true },
-      { name: 0, password: 0, email: 0 }
-    )
-      .sort({ _id: -1 })
+    const users = await User.find({ active: true }).select(profileCardFields)
+      .sort({ createdAt: -1 })
       .limit(5)
       .lean()
+    res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=60')
     res.status(200).json(users)
     await db.disconnect()
   } catch (error) {
-    res.status(400)
+    return res.status(500).json({ error: 'Could not load recent profiles.' })
   }
 })
 
